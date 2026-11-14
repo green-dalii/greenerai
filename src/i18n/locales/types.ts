@@ -70,6 +70,7 @@ export interface Dict {
     proof: string;
     organism: string;
     road: string;
+    blog: string;
     github: string;
     githubHref: string;
     menuLabel: string;
@@ -169,6 +170,50 @@ export interface Dict {
     practices: string[];
     coda: string;
   };
+  /**
+   * Blog / 文章 —— 栏目自身的界面文案。
+   * 正文不在这里：文章是 Content Collection 里的 Markdown，
+   * 这里只放列表页、文章页骨架与交互的文字（组件内仍不写死文案）。
+   */
+  blog: {
+    meta: { title: string; description: string };
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    aboutLabel: string;
+    aboutBody: string;
+    startHere: string;
+    rss: string;
+    rssTitle: string;
+    /** 条目计数（单/复数），如 `entry` / `entries` */
+    entry: string;
+    entries: string;
+    bilingual: string;
+    /** `{n}` 会被替换成分钟数 */
+    readTime: string;
+    published: string;
+    onThisPage: string;
+    anchorLabel: string;
+    backToWriting: string;
+    /** 「另有」+ otherLanguage */
+    alsoIn: string;
+    otherLanguage: string;
+    share: string;
+    copyLink: string;
+    copied: string;
+    shareOnX: string;
+    shareOnLinkedIn: string;
+    shareByEmail: string;
+    filedUnder: string;
+    authorRole: string;
+    authorNote: string;
+    next: string;
+    nextNote: string;
+    empty: string;
+    backHome: string;
+    /** `{n}` 会被替换成两位期号 */
+    issue: string;
+  };
   open: {
     eyebrow: string;
     heading: string;
@@ -187,6 +232,7 @@ export interface Dict {
     tagline: string;
     connectLabel: string;
     langsLabel: string;
+    writing: string;
     github: string;
     studio: string;
     /** 邮箱（mailto 直显地址） */

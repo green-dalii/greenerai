@@ -1,0 +1,682 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from './Base.astro';
+import AuthorCard from '../components/blog/AuthorCard.astro';
+import PostRow from '../components/blog/PostRow.astro';
+import ShareLinks from '../components/blog/ShareLinks.astro';
+import TableOfContents from '../components/blog/TableOfContents.astro';
+import { getDict } from '../i18n';
+import {
+  blogIndexPath,
+  countWords,
+  estimateReadingTime,
+  formatDate,
+  isoDate,
+  postPath,
+  sortByDateDesc,
+  type BlogEntry,
+  type BlogLocale,
+} from '../lib/blog';
+
+interface Props {
+  locale: BlogLocale;
+  entry: BlogEntry;
+}
+
+const { locale, entry } = Astro.props;
+const dict = getDict(locale);
+const isZh = locale === 'zh';
+const blogHref = blogIndexPath(locale);
+const rssHref = isZh ? '/zh/rss.xml' : '/rss.xml';
+
+const posts = isZh
+  ? (await getCollection('blogZh', ({ data }) => !data.draft)).sort(sortByDateDesc)
+  : (await getCollection('blogEn', ({ data }) => !data.draft)).sort(sortByDateDesc);
+
+const order = Math.max(
+  posts.findIndex((post) => post.id === entry.id),
+  0,
+);
+const issueNumber = String(order + 1).padStart(2, '0');
+const issue = dict.blog.issue.replace('{n}', issueNumber);
+
+/* 语言配对：同名文件即同一篇文章的另一版；没有译文时退回对应语言的栏目页，
+   而不是把读者扔回首页。 */
+const otherPosts = isZh
+  ? await getCollection('blogEn', ({ data }) => !data.draft)
+  : await getCollection('blogZh', ({ data }) => !data.draft);
+const translation = otherPosts.find((post) => post.id === entry.id);
+
+const enHref = isZh
+  ? translation
+    ? postPath('en', translation.id)
+    : '/blog/'
+  : postPath('en', entry.id);
+const zhHref = isZh
+  ? postPath('zh', entry.id)
+  : translation
+    ? postPath('zh', translation.id)
+    : '/zh/blog/';
+const alternates = { en: enHref, zh: zhHref };
+
+const { Content, headings } = await render(entry);
+const readTime = dict.blog.readTime.replace(
+  '{n}',
+  String(estimateReadingTime(entry.body, locale)),
+);
+const description = entry.data.seoDescription ?? entry.data.dek;
+const titleTag = `${entry.data.seoTitle ?? entry.data.title} · ${isZh ? '格润达理' : 'Greener-Dalii'}`;
+
+const siteRoot = new URL('/', Astro.site).toString();
+const postUrl = new URL(postPath(locale, entry.id), Astro.site).toString();
+const blogUrl = new URL(blogHref, Astro.site).toString();
+const isoPublished = isoDate(entry.data.publishedAt);
+const isoModified = isoDate(entry.data.updatedAt ?? entry.data.publishedAt);
+const ogImage = entry.data.ogImage ?? (isZh ? '/og-image-zh.jpg' : '/og-image.jpg');
+
+/* 只留一篇的「下一篇」：上下都可，优先更旧的那篇（读者顺着时间往前读）。
+   只有一篇时返回 undefined，页面落回 RSS 提示。 */
+const candidate = posts[order + 1] ?? posts[order - 1];
+const nextPost = candidate && candidate.id !== entry.id ? candidate : undefined;
+const nextIndex = nextPost ? posts.findIndex((post) => post.id === nextPost.id) : 0;
+
+const blogPostingLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: entry.data.title,
+  description,
+  datePublished: isoPublished,
+  dateModified: isoModified,
+  inLanguage: isZh ? 'zh-CN' : 'en-US',
+  author: { '@type': 'Organization', name: entry.data.author, url: siteRoot },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Greener-Dalii',
+    logo: { '@type': 'ImageObject', url: new URL('/logomark.svg', Astro.site).toString() },
+  },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
+  image: new URL(ogImage, Astro.site).toString(),
+  articleSection: entry.data.category,
+  keywords: entry.data.tags.join(', '),
+  wordCount: countWords(entry.body, locale),
+  isAccessibleForFree: true,
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: isZh ? '首页' : 'Home',
+      item: siteRoot,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: dict.blog.eyebrow,
+      item: blogUrl,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: entry.data.title,
+      item: postUrl,
+    },
+  ],
+};
+---
+
+<Base
+  title={titleTag}
+  description={description}
+  ogTitle={entry.data.title}
+  ogDescription={description}
+  ogImage={ogImage}
+  ogType="article"
+  article={{
+    publishedTime: isoPublished,
+    modifiedTime: isoModified,
+    author: entry.data.author,
+    section: entry.data.category,
+    tags: entry.data.tags,
+  }}
+  alternates={alternates}
+  langHrefs={alternates}
+  jsonLd={[blogPostingLd, breadcrumbLd]}
+  includeProductLd={false}
+  rssHref={rssHref}
+>
+  <article class="post">
+    <header class="post-header">
+      <div class="container-site pt-24 md:pt-28">
+        <div class="post-topline" data-reveal>
+          <a class="post-back" href={blogHref}>← {dict.blog.backToWriting}</a>
+        </div>
+
+        <div class="post-head-grid mt-8 md:mt-10">
+          <div class="post-head-main">
+            <div class="post-kicker" data-reveal data-reveal-delay="40">
+              <span class="eyebrow">{entry.data.category}</span>
+              <span class="mono-label text-muted">
+                {formatDate(entry.data.publishedAt, locale)}
+              </span>
+              <!-- 桌面用右上角的幽灵期号；窄屏没有幽灵号，就在这里补回来 -->
+              <span class="mono-label text-muted xl:hidden">{issue}</span>
+            </div>
+
+            <h1 class="post-title" data-reveal data-reveal-delay="80">
+              {entry.data.title}
+            </h1>
+
+            <p class="post-dek" data-reveal data-reveal-delay="140">{entry.data.dek}</p>
+          </div>
+
+          <div class="post-ghost" aria-hidden="true" data-reveal data-reveal-delay="60">
+            {issueNumber}
+          </div>
+        </div>
+
+        <div class="post-byline" data-reveal data-reveal-delay="200">
+          <div class="post-byline-main">
+            <span class="post-byline-author">{entry.data.author}</span>
+            <span aria-hidden="true">·</span>
+            <time datetime={isoPublished}>{formatDate(entry.data.publishedAt, locale)}</time>
+            <span aria-hidden="true">·</span>
+            <span>{readTime}</span>
+          </div>
+          <a
+            class="post-byline-alt"
+            href={isZh ? enHref : zhHref}
+            hreflang={isZh ? 'en' : 'zh-CN'}
+          >
+            {dict.blog.alsoIn} {dict.blog.otherLanguage}
+          </a>
+        </div>
+      </div>
+    </header>
+
+    {
+      entry.data.pullquote && (
+        <figure class="post-plate">
+          <div class="container-site">
+            <blockquote>
+              <p>{entry.data.pullquote}</p>
+            </blockquote>
+          </div>
+        </figure>
+      )
+    }
+
+    <div class="container-site post-body">
+      <div class="post-grid">
+        <aside class="post-rail" aria-label={dict.blog.onThisPage}>
+          <div class="post-rail-sticky">
+            <TableOfContents headings={headings} locale={locale} />
+
+            {
+              entry.data.tags.length > 0 && (
+                <div class="post-rail-block">
+                  <p class="mono-label text-muted">{dict.blog.filedUnder}</p>
+                  <p class="post-rail-tags">{entry.data.tags.join(' / ')}</p>
+                </div>
+              )
+            }
+
+            <div class="post-rail-block">
+              <ShareLinks url={postUrl} title={entry.data.title} locale={locale} />
+            </div>
+          </div>
+        </aside>
+
+        <div class="post-content">
+          <details class="post-toc-mobile">
+            <summary>
+              <span>{dict.blog.onThisPage}</span>
+              <span aria-hidden="true">+</span>
+            </summary>
+            <TableOfContents headings={headings} locale={locale} variant="inline" />
+          </details>
+
+          <div class="prose-blog" data-anchor-label={dict.blog.anchorLabel}>
+            <Content />
+          </div>
+
+          <div class="post-endmark" aria-hidden="true"><span></span></div>
+
+          <AuthorCard locale={locale} author={entry.data.author} />
+
+          <div class="post-footer-share">
+            <ShareLinks url={postUrl} title={entry.data.title} locale={locale} />
+          </div>
+
+          {
+            nextPost ? (
+              <section class="post-next" aria-labelledby="post-next-label">
+                <p id="post-next-label" class="mono-label text-muted">
+                  {dict.blog.next}
+                </p>
+                <PostRow entry={nextPost} locale={locale} index={nextIndex} />
+              </section>
+            ) : (
+              <p class="post-next-note t-note">
+                {dict.blog.nextNote}{' '}
+                <a href={rssHref}>{dict.blog.rss} ↗</a>
+              </p>
+            )
+          }
+
+          <a class="post-back-bottom" href={blogHref}>← {dict.blog.backToWriting}</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<script>
+  /* ---- 标题锚点：服务端已有 id，这里只补一个可复制的链接（渐进增强） ---- */
+  const prose = document.querySelector<HTMLElement>('.prose-blog');
+  const anchorLabel = prose?.dataset.anchorLabel ?? '#';
+  prose?.querySelectorAll<HTMLElement>('h2[id], h3[id]').forEach((heading) => {
+    if (heading.querySelector('.heading-anchor')) return;
+    const anchor = document.createElement('a');
+    anchor.className = 'heading-anchor';
+    anchor.href = `#${heading.id}`;
+    anchor.setAttribute('aria-label', anchorLabel);
+    anchor.textContent = '#';
+    heading.append(anchor);
+  });
+
+  /* ---- 目录当前节：IntersectionObserver，零滚动监听 ---- */
+  const tocLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'),
+  );
+  if (tocLinks.length) {
+    const byId = new Map<string, HTMLAnchorElement>();
+    tocLinks.forEach((link) => byId.set(link.dataset.tocLink ?? '', link));
+    const targets = Array.from(byId.keys())
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => !!el);
+
+    const clear = () => tocLinks.forEach((link) => link.removeAttribute('data-active'));
+    const activate = (id: string) => {
+      clear();
+      byId.get(id)?.setAttribute('data-active', '');
+    };
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) activate(entry.target.id);
+          }
+        },
+        { rootMargin: '-12% 0px -72% 0px', threshold: 0 },
+      );
+      targets.forEach((target) => io.observe(target));
+    }
+
+    /* 页面顶部时还没有任何小节进入判定带：默认标第一项，
+       读者不会看到一条「全部未选中」的目录。 */
+    if (!tocLinks.some((link) => link.hasAttribute('data-active'))) {
+      tocLinks[0]?.setAttribute('data-active', '');
+    }
+  }
+
+  /* ---- 复制链接：无 JS 时按钮保持 hidden，不让一个点了没反应的控件出现在页面上 ---- */
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-link]').forEach((button) => {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const label = button.dataset.copiedLabel ?? button.textContent ?? '';
+      const original = button.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        button.textContent = label;
+        const status = button.parentElement?.querySelector<HTMLElement>('[data-copy-status]');
+        if (status) status.textContent = label;
+        window.setTimeout(() => {
+          button.textContent = original;
+          if (status) status.textContent = '';
+        }, 1800);
+      } catch {
+        /* 没有 clipboard 权限：用户仍可手动复制地址栏 */
+      }
+    });
+  });
+</script>
+
+<style>
+  .post-header {
+    background: var(--color-paper);
+  }
+
+  .post-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .post-back {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    transition: color 0.2s ease;
+  }
+  .post-back:hover {
+    color: var(--color-primary);
+  }
+  html[lang^='zh'] .post-back {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+
+  .post-head-grid {
+    position: relative;
+  }
+  .post-head-main {
+    position: relative;
+    z-index: 1;
+  }
+
+  .post-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.1rem;
+  }
+
+  .post-title {
+    margin-top: 1.1rem;
+    max-width: 48rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.024em;
+    text-wrap: balance;
+  }
+  html[lang^='zh'] .post-title {
+    font-size: clamp(2.25rem, 5.2vw, 4.25rem);
+    line-height: 1.26;
+    letter-spacing: -0.004em;
+  }
+
+  .post-dek {
+    margin-top: 1.5rem;
+    max-width: 38rem;
+    font-size: 1.1875rem;
+    line-height: 1.65;
+    color: color-mix(in oklab, var(--color-ink) 86%, white);
+  }
+  html[lang^='zh'] .post-dek {
+    line-height: 1.85;
+  }
+
+  .post-ghost {
+    display: none;
+  }
+  @media (min-width: 1280px) {
+    .post-ghost {
+      display: block;
+      position: absolute;
+      top: -1.6rem;
+      right: 0;
+      z-index: 0;
+      font-family: var(--font-display);
+      font-size: clamp(6rem, 9vw, 9rem);
+      line-height: 0.78;
+      letter-spacing: -0.03em;
+      color: color-mix(in oklab, var(--color-primary) 9%, white);
+      user-select: none;
+      pointer-events: none;
+    }
+  }
+
+  .post-byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem 1.5rem;
+    margin-top: 2.75rem;
+    border-top: 1px solid var(--color-rule);
+    padding-top: 1rem;
+  }
+  .post-byline-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.6;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .post-byline-author {
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+  .post-byline-alt {
+    flex: none;
+    white-space: nowrap;
+    font-size: 0.8125rem;
+    color: var(--color-primary);
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 0.28em;
+  }
+  html[lang^='zh'] .post-byline-main {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+
+  .post-plate {
+    margin: 0;
+    padding: 3rem 0;
+    background: var(--color-paper-tint);
+    border-block: 1px solid var(--color-rule);
+  }
+  .post-plate blockquote {
+    margin: 0;
+    max-width: 54rem;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--color-primary);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.375rem);
+    line-height: 1.24;
+    letter-spacing: -0.014em;
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+  .post-plate p {
+    margin: 0;
+  }
+  html[lang^='zh'] .post-plate blockquote {
+    font-family:
+      'Instrument Serif',
+      'PingFang SC',
+      'Hiragino Sans GB',
+      'Microsoft YaHei',
+      'Noto Sans CJK SC',
+      'Source Han Sans SC',
+      sans-serif;
+    line-height: 1.58;
+    letter-spacing: -0.004em;
+  }
+  @media (min-width: 768px) {
+    .post-plate {
+      padding: 3.75rem 0;
+    }
+  }
+
+  .post-body {
+    padding-top: 3.5rem;
+    padding-bottom: 6rem;
+  }
+  @media (min-width: 768px) {
+    .post-body {
+      padding-bottom: 7rem;
+    }
+  }
+
+  .post-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (min-width: 1024px) {
+    .post-grid {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) minmax(0, 2fr);
+      gap: 0 2.5rem;
+    }
+    .post-rail {
+      grid-column: 1;
+    }
+    .post-content {
+      grid-column: 2;
+      min-width: 0;
+    }
+  }
+
+  .post-rail {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .post-rail {
+      display: block;
+    }
+  }
+  .post-rail-sticky {
+    position: sticky;
+    top: 6rem;
+  }
+  .post-rail-block {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-rule);
+  }
+  .post-rail-tags {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: color-mix(in oklab, var(--color-ink) 72%, white);
+  }
+
+  .post-toc-mobile {
+    margin-bottom: 2.25rem;
+    border-top: 1px solid var(--color-rule);
+    border-bottom: 1px solid var(--color-rule);
+    padding: 0.95rem 0;
+  }
+  .post-toc-mobile summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .post-toc-mobile summary::-webkit-details-marker {
+    display: none;
+  }
+  .post-toc-mobile summary > span:last-child {
+    font-size: 1rem;
+    color: var(--color-primary);
+  }
+  .post-toc-mobile[open] summary {
+    margin-bottom: 0.75rem;
+  }
+  .post-toc-mobile :global(.post-toc) {
+    border: 0;
+    padding: 0;
+  }
+  .post-toc-mobile :global(.post-toc > .mono-label) {
+    display: none;
+  }
+  .post-toc-mobile :global(.post-toc-list) {
+    margin-top: 0;
+    border-left: 0;
+  }
+  .post-toc-mobile :global(.post-toc-list a) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  html[lang^='zh'] .post-toc-mobile summary {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+  @media (min-width: 1024px) {
+    .post-toc-mobile {
+      display: none;
+    }
+  }
+
+  .post-endmark {
+    margin-top: 3.5rem;
+  }
+  .post-endmark span {
+    display: block;
+    width: 10px;
+    height: 10px;
+    background: var(--color-primary);
+  }
+
+  .post-footer-share {
+    margin-top: 2.25rem;
+  }
+
+  .post-next {
+    margin-top: 4.5rem;
+  }
+  .post-next > .mono-label {
+    margin-bottom: 0.5rem;
+  }
+
+  .post-next-note {
+    max-width: 36rem;
+    margin-top: 3.5rem;
+    border-top: 1px solid var(--color-rule);
+    padding-top: 1.25rem;
+    color: var(--color-muted);
+  }
+  .post-next-note a {
+    color: var(--color-primary);
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 0.28em;
+  }
+
+  .post-back-bottom {
+    display: inline-block;
+    margin-top: 2.5rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    transition: color 0.2s ease;
+  }
+  .post-back-bottom:hover {
+    color: var(--color-primary);
+  }
+  html[lang^='zh'] .post-back-bottom {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+</style>

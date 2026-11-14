@@ -1,5 +1,12 @@
 ---
 import { getDict } from '../i18n';
+
+interface Props {
+  /** 当前页面的语言配对路径；缺省时回到两个语言的首页 */
+  enHref?: string;
+  zhHref?: string;
+}
+const { enHref = '/', zhHref = '/zh/' } = Astro.props;
 const dict = getDict(Astro.currentLocale);
 const current = Astro.currentLocale;
 ---
@@ -11,14 +18,16 @@ const current = Astro.currentLocale;
 -->
 <nav class="lang-switch" aria-label={dict.langSwitch.label}>
   <a
-    href="/"
+    href={enHref}
+    hreflang="en"
     aria-current={current === 'en' ? 'page' : undefined}
     class:list={['lang-switch-item', current === 'en' && 'is-current']}
   >
     EN
   </a>
   <a
-    href="/zh/"
+    href={zhHref}
+    hreflang="zh-CN"
     aria-current={current === 'zh' ? 'page' : undefined}
     class:list={['lang-switch-item', current === 'zh' && 'is-current']}
   >

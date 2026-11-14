@@ -1,0 +1,188 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getDict } from '../../i18n';
+import { estimateReadingTime, formatDate, isoDate, postPath, type BlogLocale } from '../../lib/blog';
+
+interface Props {
+  entry: CollectionEntry<'blogEn'> | CollectionEntry<'blogZh'>;
+  locale: BlogLocale;
+  index: number;
+  featured?: boolean;
+}
+
+const { entry, locale, index, featured = false } = Astro.props;
+const dict = getDict(locale);
+const readTime = dict.blog.readTime.replace(
+  '{n}',
+  String(estimateReadingTime(entry.body, locale)),
+);
+const number = String(index + 1).padStart(2, '0');
+---
+
+<!--
+  条目即一行目录，不是卡片：日期/期号在左，标题在中，箭头在右。
+  整行是一个链接（触控目标大），悬停只改变标题颜色与箭头位置 —— 无位移、无投影。
+-->
+<article class:list={['post-row', featured && 'post-row--featured']} data-reveal data-reveal-delay={index * 70}>
+  <a class="post-row-link" href={postPath(locale, entry.id)}>
+    <span class="post-row-index mono-label" aria-hidden="true">{number}</span>
+
+    <div class="post-row-body">
+      <div class="post-row-kicker">
+        <span>{entry.data.category}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime={isoDate(entry.data.publishedAt)}>
+          {formatDate(entry.data.publishedAt, locale)}
+        </time>
+      </div>
+
+      <h2 class="post-row-title">{entry.data.title}</h2>
+      <p class="post-row-dek">{entry.data.dek}</p>
+
+      <div class="post-row-meta">
+        <span>{readTime}</span>
+        {entry.data.tags.length > 0 && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span>{entry.data.tags.join(' / ')}</span>
+          </>
+        )}
+      </div>
+    </div>
+
+    <span class="post-row-arrow" aria-hidden="true">↗</span>
+  </a>
+</article>
+
+<style>
+  .post-row {
+    border-top: 1px solid var(--color-rule);
+  }
+  .post-row:last-child {
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .post-row-link {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) 1.5rem;
+    gap: 0 1rem;
+    align-items: start;
+    padding: 1.75rem 0;
+  }
+
+  .post-row-index {
+    padding-top: 0.4rem;
+    color: var(--color-muted);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+
+  .post-row-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.5;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .post-row-title {
+    margin-top: 0.55rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+    line-height: 1.14;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+    text-wrap: balance;
+    transition: color 0.2s ease;
+  }
+
+  .post-row-dek {
+    margin-top: 0.7rem;
+    max-width: 36rem;
+    font-size: 0.9375rem;
+    line-height: 1.68;
+    color: color-mix(in oklab, var(--color-ink) 82%, white);
+  }
+
+  .post-row-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.55rem;
+    margin-top: 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.6;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .post-row-arrow {
+    padding-top: 0.35rem;
+    font-size: 1.0625rem;
+    line-height: 1;
+    color: var(--color-muted);
+    transition:
+      transform 0.3s var(--ease-signature),
+      color 0.2s ease;
+  }
+
+  .post-row-link:hover .post-row-title,
+  .post-row-link:focus-visible .post-row-title {
+    color: var(--color-primary);
+  }
+  .post-row-link:hover .post-row-arrow,
+  .post-row-link:focus-visible .post-row-arrow {
+    transform: translate(2px, -2px);
+    color: var(--color-primary);
+  }
+
+  .post-row--featured .post-row-title {
+    font-size: clamp(1.875rem, 3.4vw, 2.875rem);
+    line-height: 1.1;
+  }
+  .post-row--featured .post-row-dek {
+    font-size: 1rem;
+    max-width: 34rem;
+  }
+
+  @media (min-width: 768px) {
+    .post-row-link {
+      grid-template-columns: 4rem minmax(0, 1fr) 2rem;
+      gap: 0 1.75rem;
+      padding: 2.25rem 0;
+    }
+    .post-row-index {
+      padding-top: 0.5rem;
+      font-size: 11px;
+    }
+  }
+
+  html[lang^='zh'] .post-row-kicker,
+  html[lang^='zh'] .post-row-meta {
+    font-family: var(--font-sans);
+    letter-spacing: 0.04em;
+    text-transform: none;
+    font-size: 12px;
+  }
+  html[lang^='zh'] .post-row-title {
+    line-height: 1.32;
+    letter-spacing: -0.004em;
+  }
+  html[lang^='zh'] .post-row-dek {
+    line-height: 1.8;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-row-title,
+    .post-row-arrow {
+      transition: none;
+    }
+  }
+</style>

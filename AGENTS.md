@@ -31,10 +31,11 @@
 ## 技术栈与命令
 
 - pnpm + Astro（static output）+ TailwindCSS v4（`@tailwindcss/vite`，CSS-first tokens）
-- 字体：Instrument Serif（display）/ Inter（UI）/ JetBrains Mono（code），Google Fonts
-- 动效：GSAP + ScrollTrigger，契约在 `src/scripts/motion.ts`（data-reveal / data-reveal-delay / data-count / data-count-to / data-count-suffix / data-hero-line / data-hero-stack；尊重 prefers-reduced-motion）
+- 内容：Markdown 走 Astro Content Collections（`src/content.config.ts`，`blogEn` / `blogZh` 两个集合）
+- 字体：Instrument Serif（display）/ Inter（UI）/ JetBrains Mono（code），`@fontsource` 自托管（latin 子集）
+- 动效：GSAP + IntersectionObserver（不再使用 ScrollTrigger），契约在 `src/scripts/motion.ts`（data-reveal / data-reveal-delay / data-count / data-count-to / data-count-suffix / data-hero-line / data-hero-stack；尊重 prefers-reduced-motion）
 - i18n：Astro 内置 i18n，`defaultLocale: 'en'`（无前缀 `/`）+ `zh`（`/zh/`）；字典在 `src/i18n/locales/{en,zh}.ts`
-- 命令：`pnpm dev` / `pnpm build` / `pnpm preview` / `pnpm astro`
+- 命令：`pnpm dev` / `pnpm build` / `pnpm preview` / `pnpm typecheck` / `pnpm astro`
 
 ## 品牌与文案红线
 
@@ -64,13 +65,34 @@
 
 ```
 src/
-  i18n/locales/{en,zh}.ts   全站文案字典（唯一文案来源，组件内不写死文案）
-  layouts/Base.astro        根布局（font、meta、nav/footer）
-  components/               Hero / Thesis / Proof / Organism / Road / Open / Nav / Footer / LanguageSwitch
-  pages/index.astro         EN 首页（无前缀）
-  pages/zh/index.astro      ZH 首页（/zh/）
-  styles/global.css         Tailwind 4 @theme tokens
+  content.config.ts           Content Collections（blogEn / blogZh）
+  content/blog/{en,zh}/       文章 Markdown；同名文件 = 同一篇的两语版本
+  i18n/locales/{en,zh}.ts     全站文案字典（唯一文案来源，组件内不写死文案）
+  layouts/Base.astro          根布局（font、meta、nav/footer）
+  layouts/BlogIndexLayout.astro / BlogPostLayout.astro
+  lib/blog.ts                 阅读时长、日期、路径、排序（页面 / RSS 共用）
+  components/                 Hero / Thesis / Proof / Organism / Road / Open / Nav / Footer / LanguageSwitch
+  components/blog/            PostRow / TableOfContents / ShareLinks / AuthorCard
+  pages/index.astro           EN 首页（无前缀）
+  pages/zh/index.astro        ZH 首页（/zh/）
+  pages/blog/index.astro      EN 文章列表
+  pages/blog/[slug].astro     EN 文章页
+  pages/zh/blog/index.astro   ZH 文章列表
+  pages/zh/blog/[slug].astro  ZH 文章页
+  pages/rss.xml.ts            英文 RSS；/zh/rss.xml.ts 中文 RSS
+  styles/global.css           Tailwind 4 @theme tokens + .prose-blog
 ```
+
+## Blog 栏目（2026-11 新增）
+
+- **路由**：`/blog/`、`/blog/[slug]/`、`/zh/blog/`、`/zh/blog/[slug]/`，另有 `/rss.xml`、`/zh/rss.xml`。
+- **内容契约**：文章只放 `src/content/blog/{en,zh}/`，不写进字典；界面文案只放字典 `blog` 命名空间。
+- **同篇配对**：两种语言用**同一个文件名**（slug）。缺译文时语言切换回退到对应语言的栏目页，不回首页。
+- **双语独立创作**：中文不是英文的逐句翻译；结构、标题、节奏各自成立（同 SPEC §0）。
+- **Scope 定律在文章里的落法**：正文主语仍是「我们（这家团队）」；产品名只出现在「头两个工具 / 我们造什么」这一节，作为证据，不作为论点本身。文章不复述口号，不出现 Trust/Judge 展示词。
+- **首篇**：`lever-not-headcount`（EN *A company is a lever, not a headcount.* / ZH《把人头换成杠杆》），2026-11-14。
+- **新增一篇的检查单**：两个语言同名文件 → `pnpm build` → `pnpm typecheck`（0/0/0）→ `pnpm build && sh scripts/check-scope.sh` → 检查 RSS / sitemap / hreflang / OG。
+- **Markdown 排版**：`.prose-blog`（`src/styles/global.css`）是唯一契约；代码块 Shiki 用 `github-light`，不要另起一套正文样式。
 
 ## 开发服务器管理（重要）
 

@@ -2,13 +2,31 @@
 import Brand from './Brand.astro';
 import LanguageSwitch from './LanguageSwitch.astro';
 import { getDict } from '../i18n';
-const dict = getDict(Astro.currentLocale);
 
+interface Props {
+  /** 语言配对路径（由 Base 从页面传入）；缺省时回到两个语言的首页 */
+  langHrefs?: { en: string; zh: string };
+}
+const { langHrefs } = Astro.props;
+const dict = getDict(Astro.currentLocale);
+const isZh = Astro.currentLocale === 'zh';
+const pathname = Astro.url.pathname;
+const isHome = pathname === '/' || pathname === '/zh/';
+const isBlog =
+  pathname === '/blog' ||
+  pathname.startsWith('/blog/') ||
+  pathname === '/zh/blog' ||
+  pathname.startsWith('/zh/blog/');
+const root = isZh ? '/zh' : '';
+
+/* 首页用页内锚点；其他页面必须回到对应语言首页再定位，
+   否则 /blog/ 上的 #thesis 会变成「当前页找不到的锚点」。 */
 const links = [
-  { href: '#thesis', label: dict.nav.thesis },
-  { href: '#proof', label: dict.nav.proof },
-  { href: '#organism', label: dict.nav.organism },
-  { href: '#road', label: dict.nav.road },
+  { href: isHome ? '#thesis' : `${root}/#thesis`, label: dict.nav.thesis, id: '#thesis' },
+  { href: isHome ? '#proof' : `${root}/#proof`, label: dict.nav.proof, id: '#proof' },
+  { href: isHome ? '#organism' : `${root}/#organism`, label: dict.nav.organism, id: '#organism' },
+  { href: isHome ? '#road' : `${root}/#road`, label: dict.nav.road, id: '#road' },
+  { href: `${root}/blog/`, label: dict.nav.blog, id: null },
 ];
 ---
 
@@ -27,7 +45,8 @@ const links = [
           links.map((l) => (
             <a
               href={l.href}
-              data-nav-link={l.href}
+              data-nav-link={l.id ?? undefined}
+              aria-current={l.id === null && isBlog ? 'page' : undefined}
               class="nav-link"
             >
               {l.label}
@@ -45,7 +64,7 @@ const links = [
         >
           {dict.nav.github}
         </a>
-        <LanguageSwitch />
+        <LanguageSwitch enHref={langHrefs?.en} zhHref={langHrefs?.zh} />
         <button
           type="button"
           class="grid h-9 w-9 place-items-center rounded-btn border border-rule text-muted transition-colors duration-200 hover:border-rule-strong hover:text-ink lg:hidden"
@@ -85,7 +104,11 @@ const links = [
         links.map((l) => (
           <a
             href={l.href}
-            class="border-b border-rule py-3 text-sm text-muted last:border-b-0 hover:text-ink"
+            aria-current={l.id === null && isBlog ? 'page' : undefined}
+            class:list={[
+              'border-b border-rule py-3 text-sm last:border-b-0',
+              l.id === null && isBlog ? 'font-medium text-ink' : 'text-muted hover:text-ink',
+            ]}
           >
             {l.label}
           </a>
@@ -120,7 +143,7 @@ const links = [
     toggle.addEventListener('click', () => {
       menu.classList.contains('hidden') ? openMenu() : closeMenu();
     });
-    menu.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', closeMenu));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
     document.addEventListener('click', (e) => {
       const t = e.target as Node;
       if (!menu.contains(t) && !toggle.contains(t)) closeMenu();
@@ -211,7 +234,8 @@ const links = [
   .nav-link:hover {
     color: var(--color-ink);
   }
-  .nav-link[data-active] {
+  .nav-link[data-active],
+  .nav-link[aria-current='page'] {
     color: var(--color-ink);
   }
   .nav-link::after {
@@ -226,7 +250,8 @@ const links = [
     transform-origin: left center;
     transition: transform 0.32s var(--ease-signature, ease);
   }
-  .nav-link[data-active]::after {
+  .nav-link[data-active]::after,
+  .nav-link[aria-current='page']::after {
     transform: scaleX(1);
   }
 

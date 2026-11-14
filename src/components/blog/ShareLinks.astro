@@ -1,0 +1,74 @@
+---
+import { getDict } from '../../i18n';
+import type { BlogLocale } from '../../lib/blog';
+
+interface Props {
+  url: string;
+  title: string;
+  locale: BlogLocale;
+}
+
+const { url, title, locale } = Astro.props;
+const dict = getDict(locale);
+const enc = encodeURIComponent;
+
+const xHref = `https://x.com/intent/tweet?text=${enc(title)}&url=${enc(url)}`;
+const linkedinHref = `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`;
+const mailHref = `mailto:?subject=${enc(title)}&body=${enc(url)}`;
+---
+
+<!-- 分享 = 四个文字动作，不是一排图标按钮。复制链接有 JS 增强，无 JS 时仍是可选的 -->
+<div class="post-share">
+  <span class="mono-label text-muted">{dict.blog.share}</span>
+  <a href={xHref} target="_blank" rel="noreferrer">{dict.blog.shareOnX} ↗</a>
+  <a href={linkedinHref} target="_blank" rel="noreferrer">{dict.blog.shareOnLinkedIn} ↗</a>
+  <a href={mailHref}>{dict.blog.shareByEmail} ↗</a>
+  <button type="button" data-copy-link data-copied-label={dict.blog.copied} hidden>
+    {dict.blog.copyLink}
+  </button>
+  <span class="sr-only" aria-live="polite" data-copy-status></span>
+</div>
+
+<style>
+  .post-share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.9rem;
+  }
+  .post-share .mono-label {
+    flex: 0 0 100%;
+  }
+  .post-share a,
+  .post-share button {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--color-muted);
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: color-mix(in oklab, var(--color-primary) 40%, transparent);
+    text-underline-offset: 0.28em;
+    transition:
+      color 0.2s ease,
+      text-decoration-color 0.2s ease;
+    cursor: pointer;
+  }
+  .post-share a:hover,
+  .post-share button:hover,
+  .post-share a:focus-visible,
+  .post-share button:focus-visible {
+    color: var(--color-primary);
+    text-decoration-style: solid;
+    text-decoration-color: var(--color-primary);
+  }
+  .post-share button {
+    padding: 0;
+    background: none;
+    border: 0;
+    font-family: inherit;
+  }
+  html[lang^='zh'] .post-share a,
+  html[lang^='zh'] .post-share button {
+    font-size: 0.875rem;
+  }
+</style>

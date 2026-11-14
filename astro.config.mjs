@@ -16,16 +16,23 @@ export default defineConfig({
       // /og-card 是分享卡的渲染源（供截图用）、/404 本身是 noindex —— 都不进 sitemap
       filter: (page) => !page.includes('/og-card') && !page.includes('/404'),
       // @astrojs/sitemap 的 i18n 只按 locales 生成 alternate，不含 x-default。
-      // 页面 head 里已经声明了 x-default，sitemap 不补就与页面不一致。
+      // 页面 head 已声明 x-default，sitemap 必须与页面一致；且 x-default 要指向
+      // 该页自己的英文版，而不是永远指向首页（博客页会因此丢掉正确的默认语言）。
       serialize(item) {
         const links = Array.isArray(item.links) ? item.links : [];
-        if (!links.some((l) => l.lang === 'x-default')) {
-          item.links = [...links, { lang: 'x-default', url: 'https://greenerai.top/' }];
-        }
+        const enUrl = links.find((l) => l.lang === 'en')?.url ?? item.url;
+        item.links = [
+          ...links.filter((l) => l.lang !== 'x-default'),
+          { lang: 'x-default', url: enUrl },
+        ];
         return item;
       },
     }),
   ],
+  markdown: {
+    // 代码块跟随站点亮色纸面，不用默认暗色主题
+    shikiConfig: { theme: 'github-light' },
+  },
   vite: {
     plugins: [tailwindcss()],
   },

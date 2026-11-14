@@ -1,0 +1,9 @@
+---
+import { getCollection } from 'astro:content';
+import BlogIndexLayout from '../../../layouts/BlogIndexLayout.astro';
+import { sortByDateDesc } from '../../../lib/blog';
+
+const posts = (await getCollection('blogZh', ({ data }) => !data.draft)).sort(sortByDateDesc);
+---
+
+<BlogIndexLayout locale="zh" posts={posts} />
