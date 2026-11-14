@@ -71,7 +71,7 @@ A task-level router for coding agents. It runs inside the agent harness, watches
   - **For Pi (the coding agent)**: https://www.npmjs.com/package/pi-shift-router · repository https://github.com/green-dalii/pi-shift-router
   - **For DeepSeek Harness**: repository https://github.com/green-dalii/dsh-shift-router
 
-## Writing
+## Blog
 
 The blog is where we publish the long-form argument: what changed, what we built, what we got wrong. English and Chinese are written as independent pieces, not literal translations.
 

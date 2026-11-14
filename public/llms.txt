@@ -11,11 +11,11 @@
 - [Why we build](https://greenerai.top/#thesis): The full belief — intelligence is no longer scarce, so the moat moved to what you know, how you choose, and what you finish.
 - [Our story](https://greenerai.top/#organism): Same people, two brands, one way of working — Greener-Dalii (the AI-native track) and Greener-Dalii Studio (the design track).
 
-## Writing
+## Blog
 
-- [Writing · Greener-Dalii](https://greenerai.top/blog/): Essays on leverage, judgment, and the instruments a few people need to carry a department's work.
+- [Blog · Greener-Dalii](https://greenerai.top/blog/): Essays on leverage, judgment, and the instruments a few people need to carry a department's work.
 - [A company is a lever, not a headcount.](https://greenerai.top/blog/lever-not-headcount/): The first essay — why a small group building its own instruments is a company, not a headcount; what we have shipped and what we still owe.
-- [文章 · 格润达理](https://greenerai.top/zh/blog/): 中文文章，独立写作，不是英文版的逐句翻译。
+- [博客 · 格润达理](https://greenerai.top/zh/blog/): 中文文章，独立写作，不是英文版的逐句翻译。
 - [RSS · EN](https://greenerai.top/rss.xml) / [RSS · 中文](https://greenerai.top/zh/rss.xml): New writing, no cadence.
 
 ## Products

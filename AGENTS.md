@@ -41,7 +41,7 @@
 
 - **LOGO**：必须沿用 greenerdalii.studio 官方 `logomark.svg`（本仓库 `public/logomark.svg` 同源；Brand.astro 内联渲染）。禁止自行生成品牌标。
 - **zh.ts 文案**：必须是母语级中文，禁止翻译腔（词序生硬、'的'堆叠、英式绕弯）。写完后逐句朗读自查。
-- **导航词**：用自然人话（Why/Practice/About/Next · 信念/实践/我们/下一步），禁止生僻名词堆叠。锚点 id 保持 `#thesis #proof #organism #road` 稳定。
+- **导航词**：用自然人话（Why/Practice/About/Next/Blog · 信念/实践/我们/下一步/博客），禁止生僻名词堆叠。锚点 id 保持 `#thesis #proof #organism #road` 稳定。
 - Hero 右侧视觉为轻量状态面板（HeroStack.astro，**知/品/行**三行 + 一句话注解 + 杠杆线，**无状态徽章、无 legend**，**产品名不进 Hero**），不得替换为单个产品的终端/截图，也不得用重色/密集图形。
 
 ## 设计系统（详见 SPEC.md）

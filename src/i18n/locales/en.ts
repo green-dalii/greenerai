@@ -38,7 +38,7 @@ export const en: Dict = {
     proof: 'Practice',
     organism: 'About',
     road: 'Next',
-    blog: 'Writing',
+    blog: 'Blog',
     github: 'GitHub',
     githubHref: 'https://github.com/green-dalii',
     menuLabel: 'Menu',
@@ -299,11 +299,11 @@ export const en: Dict = {
 
   blog: {
     meta: {
-      title: 'Writing · Greener-Dalii',
+      title: 'Blog · Greener-Dalii',
       description:
         "Essays on leverage, judgment, and the instruments a few people need to carry a department's work.",
     },
-    eyebrow: 'Writing',
+    eyebrow: 'Blog',
     heading: 'Notes on leverage.',
     intro:
       'Essays on the parts that do not fit in a prompt: what we know, what we choose, what we finish — and the instruments we build to close the distance between them.',
@@ -312,7 +312,7 @@ export const en: Dict = {
       'We publish when there is something we can stand behind: a judgment we changed, a thing we shipped, a mistake we can name. No cadence. No growth hacks.',
     startHere: 'Start with the front page',
     rss: 'RSS feed',
-    rssTitle: 'Greener-Dalii · Writing',
+    rssTitle: 'Greener-Dalii · Blog',
     entry: 'entry',
     entries: 'entries',
     bilingual: 'English + 中文',
@@ -358,7 +358,7 @@ export const en: Dict = {
     tagline: 'We turn what you know into leverage.',
     connectLabel: 'Connect',
     langsLabel: 'Language',
-    writing: 'Writing',
+    writing: 'Blog',
     github: 'GitHub',
     studio: 'Design Studio',
     email: 'hi@greenerai.top',

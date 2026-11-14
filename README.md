@@ -86,7 +86,7 @@ public/
 - `<link rel="canonical">` + `hreflang="en" / "zh-CN" / "x-default"`; article pages add `og:type=article` + `article:*`.
 - RSS 2.0 feeds at `/rss.xml` and `/zh/rss.xml`.
 - `robots.txt` explicitly allow-lists the major AI crawlers.
-- `llms.txt` and `llms-full.txt` follow [llmstxt.org](https://llmstxt.org) format and list the writing section.
+- `llms.txt` and `llms-full.txt` follow [llmstxt.org](https://llmstxt.org) format and list the blog section.
 
 ## Deployment
 

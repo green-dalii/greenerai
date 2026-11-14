@@ -37,7 +37,7 @@ export const zh: Dict = {
     proof: '实践',
     organism: '我们',
     road: '下一步',
-    blog: '文章',
+    blog: '博客',
     github: 'GitHub',
     githubHref: 'https://github.com/green-dalii',
     menuLabel: '菜单',
@@ -289,10 +289,10 @@ export const zh: Dict = {
 
   blog: {
     meta: {
-      title: '文章 · 格润达理',
+      title: '博客 · 格润达理',
       description: '关于杠杆、判断，以及几个人怎么干完一个部门的活的文章。',
     },
-    eyebrow: '文章',
+    eyebrow: '博客',
     heading: '把杠杆写清楚。',
     intro:
       '写那些塞不进一条提示词的东西：我们知道的、我们选的、我们做完的，以及为了缩短这三者之间的距离而造的工具。',
@@ -301,7 +301,7 @@ export const zh: Dict = {
       '有话可讲、有东西能拿出来时才写：改过的判断，做完的东西，肯认的错。不追频率，不做流量。',
     startHere: '先看首页',
     rss: 'RSS 订阅',
-    rssTitle: '格润达理 · 文章',
+    rssTitle: '格润达理 · 博客',
     entry: '篇',
     entries: '篇',
     bilingual: '中英双语',
@@ -346,7 +346,7 @@ export const zh: Dict = {
     tagline: '我们把所知，变成杠杆。',
     connectLabel: '连接',
     langsLabel: '语言',
-    writing: '文章',
+    writing: '博客',
     github: 'GitHub',
     studio: '设计工作室',
     email: 'hi@greenerai.top',
