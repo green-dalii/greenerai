@@ -15,12 +15,13 @@
 
 - [Blog · Greener-Dalii](https://greenerai.top/blog/): Notes on the loop as it runs — research, design, build, ship, verify — and where it does not.
 - [A company is a lever, not a headcount.](https://greenerai.top/blog/lever-not-headcount/): The first essay — the department as a map of handoffs, one person running the whole loop, and the method behind it.
+- [A voice that fits in 8 MB.](https://greenerai.top/blog/a-voice-in-8mb/): A field note on compressing a bilingual TTS teacher into 8.46 MB — the gates, the failures, and what is left.
 - [博客 · 格润达理](https://greenerai.top/zh/blog/): 中文文章，独立写作，不是英文版的逐句翻译。
 - [RSS · EN](https://greenerai.top/rss.xml) / [RSS · 中文](https://greenerai.top/zh/rss.xml): New writing, no cadence.
 
 ## Work
 
-- [Paradee-zh](https://greenerai.top/blog/lever-not-headcount/): An 8.46 MB bilingual TTS model (7.885M params, int8, 33.2× real time on one CPU thread); in progress, not open yet.
+- [Paradee-zh](https://greenerai.top/blog/a-voice-in-8mb/): An 8.46 MB bilingual TTS model (7.885M params, int8, 33.2× real time on one CPU thread); in progress, not open yet.
 - [OpenTTD agent](https://github.com/green-dalii/openttd-agent): An LLM agent harness for a live simulation — facts, mechanisms and protocol, never strategy. MIT.
 
 ## Products

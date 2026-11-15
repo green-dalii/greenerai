@@ -227,8 +227,8 @@ export const en: Dict = {
           { value: '33.2×', label: 'real time, one CPU thread' },
           { value: '6/6', label: 'release checks' },
         ],
-        cta: 'Read the argument',
-        href: '/blog/lever-not-headcount/',
+        cta: 'Read the note',
+        href: '/blog/a-voice-in-8mb/',
       },
       {
         tag: 'Build',

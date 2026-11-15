@@ -217,7 +217,7 @@ export const zh: Dict = {
           { value: '6/6', label: '交付检查' },
         ],
         cta: '读这篇',
-        href: '/zh/blog/lever-not-headcount/',
+        href: '/zh/blog/a-voice-in-8mb/',
       },
       {
         tag: '构建',

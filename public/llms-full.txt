@@ -106,6 +106,9 @@ The blog is where we publish the long-form argument: what changed, what we built
 - **A company is a lever, not a headcount.** — the first essay, rewritten 2026-11-15. A department is a map of handoffs; AI collapses the cost of those handoffs; one person can run the whole loop (research → design → build → ship → verify). It covers the loop, the four work instances, the method (claim → gate → build → receipt), the honest limits of one person, and the proof layer that does not exist yet.
   - EN: https://greenerai.top/blog/lever-not-headcount/
   - 中文: https://greenerai.top/zh/blog/lever-not-headcount/
+- **A voice that fits in 8 MB.** — a field note on the Paradee-zh compression: 82M teacher → 7.885M student → 8.46 MB int8; 33.2× on one CPU thread; release check 6/6, broader evaluation 3/5, 0.22 MOS gap; two rejected experiments.
+  - EN: https://greenerai.top/blog/a-voice-in-8mb/
+  - 中文: https://greenerai.top/zh/blog/a-voice-in-8mb/
 - **Index**: https://greenerai.top/blog/ · https://greenerai.top/zh/blog/
 - **Feeds**: https://greenerai.top/rss.xml · https://greenerai.top/zh/rss.xml
 
