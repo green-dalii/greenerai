@@ -98,8 +98,9 @@ const zhH1b = compressPunct(d.h1b);
           <a
             class="btn-secondary"
             href={d.ctaSecondaryHref}
-            target="_blank"
-            rel="noreferrer">{d.ctaSecondary}</a
+            target={d.ctaSecondaryHref.startsWith('http') ? '_blank' : undefined}
+            rel={d.ctaSecondaryHref.startsWith('http') ? 'noreferrer' : undefined}
+            >{d.ctaSecondary}</a
           >
         </div>
 

@@ -4,32 +4,29 @@
 
 ## 定位与叙事（不可偏离）
 
-- **命题（两行口号，锁定）**：`Intelligence is no longer scarce. Leverage is the new company.` ｜ `智力不再稀缺。拼的不再是人头，是杠杆。`（ZH 为母语重铸，非直译；「公司」全站 ≤2 次）（原第三句 "Trust is the new currency." 已退役；口号全站仅 Hero H1 与 ogTitle 两处）
+- **命题（两行口号，锁定）**：`Intelligence is no longer scarce. Leverage is the new company.` ｜ `智力不再稀缺。拼的不再是人头，是杠杆。`（ZH 为母语重铸，非直译；口号全站仅 Hero H1 与 ogTitle 两处）
 - **品类句（全站唯一自我描述）**：EN `We turn what you know into leverage.` ｜ ZH `我们把所知，变成杠杆。`——meta/OG/footer 一律用它或其短变体。
-- **公司是什么**：把个人的积累变成公司的杠杆——造这些杠杆，也运行在这些杠杆上。组织形态主张 = **小团队 + 高杠杆**（杠杆替代人头；**不用 OPC/一人公司作为主张**，那与真实的几人团队脱节）。
-- **稀缺性翻转（全站主线）**：智力不再稀缺 → 稀缺的是**人性的部分**，即三连词 **Know · Taste · Do / 知 · 品 · 行**（输入→选择→输出的完成管线）：知=你积累了什么（买不到抄不走）；品=你怎么选（生成越廉价取舍越值钱，核心信念）；行=你交付了什么（做完才是证明）。展示位用短形态 `知/品/行`，正文可展开「所知、品味、所行」。
-- **可信的来源（内部哲学注脚：构造式信任）**：当人人都能生成一切，承诺不再值钱，可信只能靠**机制**制造：人人可查的声称、自带出处的作品、诚实比违约更便宜的组织（比特币式：机制让诚实成为均衡）。**品牌 = 可查验的积累**。展示层**禁用 Trust / Judge / Judgement 词**——只呈现机制（出处可查、件件有源、经得起核），不命名、不喊词。开放不是口号，是铸币方式。
-- **双轨结构**：同一批人、两个牌子、两条平行轨道——AI 原生轨道（本站）与**格润达理工作室**（greenerdalii.top）是两条**平行**轨道。**不是"脱胎于"、不是副业**；设计工作室 = 品味的日常训练场。双向链接。
-- **产品定位**：现有工具是**开胃菜**——信念的练习场，不是主体、不是未来核心。读者 = 未来的协作者/加入者（用世界观与工作方式吸引同道，**不是招聘**）。
+- **公司是什么**：一个人的公司，两种手艺（AI 原生 + 设计工作室），一套工具。当前形态就是**一个人 + 高杠杆**：不靠人头，靠流程与工具；不再用「小团队」遮掩，也不把「一人公司」当生活方式卖点——它是**生产单位**的实验。
+- **生产流程（全站主叙事）**：`研究 → 设计 → 构建 → 上线 → 验证`（research → design → build → ship → verify）。部门是「每一段都用人」的旧跑法；AI 压掉了交接成本，一个人可以跑完整条 loop。**公司是作品，工具是每一段的设备。**
+- **稀缺性翻转**：智力不再稀缺 → 稀缺的是判断、上下文、信任；对应 **Know · Taste · Do / 知 · 品 · 行**（输入→选择→交付），验证（Verify）是第四道，也是让前三道站得住的那一道。展示位用短形态 `知/品/行`，正文可展开「所知、品味、所行」。
+- **可信的来源（内部哲学注脚：构造式信任）**：当人人都能生成一切，承诺不再值钱，可信只能靠**机制**制造：人人可查的声称、自带出处的作品、诚实比违约更便宜的组织。**品牌 = 可查验的积累**。展示层**禁用 Trust / Judge / Judgement 词**——只呈现机制（出处可查、件件有源、经得起核），不命名、不喊词。
+- **双轨结构**：同一个人、两个牌子、两条平行轨道——AI 原生轨道（本站）与**格润达理工作室**（greenerdalii.top）。**不是"脱胎于"、不是副业**；设计工作室 = 品味的日常训练场。双向链接。
+- **读者与商业**：**客户优先**（端到端 AI 产品：模型、agent、界面、部署）；投资人是一个低调入口（footer `For investors`），不是首页 CTA；不招聘。读者不是来听世界观，是来判断「你能不能把整条流程跑完」。
+- **产品定位**：工具是**流程每一段的设备**，不是主体、不是未来核心；产品会换，loop 不变。四个案例（TTS / OpenTTD / Wiki / Router）只在 Work 里作证据。
 - **技术栈分层（内部模型）**：
   - Context（知识层 → Know·知）→ Karpathy LLM Wiki（已交付）
   - Execution（执行层 → Do·行）→ Shift-Router 系列（已交付）
   - Tooling（造杠杆 → 工具的工具）→ dsh-plugin-dev-skill（已交付，不是产品）
-  - Proof（可查证层 → 品行合一的外显）→ 研究中（Road 上只写方向，不写承诺；主题 = 让作品自己开口）
-- **叙事禁区**：不夸大（不承诺"改变人类"）、不自限（不写成"几个小工具"）；不采用大公司八股（客户 logo 墙、公司规模炫耀、VC 背书）；**不表现招人**；**不锁死产品词**（笔记/路由/Obsidian/Dify 只作注脚）；**不说"脱胎于设计工作室"**；**无产品测试**——主叙事删掉全部产品名后依然完整成立，产品只出现在 Practice 卡 / Open 入口，主叙事不得用产品充当论据（官网不是产品介绍页）。
-- **重复定律**：每个论点只在 Thesis 完整讲一次，其余章节最多一句回指；同一比喻全站最多出现一次。
-- **Scope 定律（2026-11-04 立，违反过一次）**：本站是**公司官网**，不是产品官网。
-  - **主语必须是公司**：Hero 及全部主叙事的第一主语是「我们（这家公司）」，**不得是产品**。
-  - **产品只能以序数出现**：`the first two` /「头两个」——这个措辞本身承担「后面还有」，
-    并且天然说明产品是**杠杆的产物**，不是杠杆本身。
-  - **第三件不是产品**：`dsh-plugin-dev-skill` 是造工具用的说明，在 `#proof` 以**轻量条目**出现
-    （不占旗舰卡、不放数字），措辞固定为 `Also open` /「另外」；它不参与「头两个」的计数。
-  - **产品名只允许出现在 `#proof`（展品）与 `#open`（入口）**。
-    Hero / Thesis / Organism / Road / Ledger 一旦出现产品名即为违规。
-    检查：`grep -oE "Karpathy|Shift-Router|Obsidian" dist/index.html` 只应命中 proof + open 段。
-  - **不要用一个正在做的产品去解释公司**：产品会换、会停、会不止两个；
-    能被这两句话收敛的只有 `我们造杠杆` + `我们自己先跑在上面`。
-- **联系方式**：hi@greenerai.top（Open 区 mailto + Footer Connect）。
+  - Proof（可查证层 → 验证）→ 研究中（让作品自己开口）
+- **叙事禁区**：不夸大（不承诺"改变人类"）、不自限（不写成"几个小工具"）；不采用大公司八股（客户 logo 墙、公司规模炫耀、VC 背书）；**不表现招人**；**不锁死产品词**；**不说"脱胎于设计工作室"**；**主叙事删掉全部产品名后依然成立**，产品只出现在 Work / Open / footer。
+- **重复定律**：每个论点只在 How 或文章里完整讲一次，其余章节最多一句回指；同一比喻全站最多出现一次。
+- **Scope 定律（2026-11-15 改写）**：本站是**公司官网**，不是产品官网。
+  - **主语必须是公司/流程**：Hero、How、About、Work with us 的第一主语是「一个人/我们」，不得是产品。
+  - **产品名只允许出现在 `#proof`（Work）、`#open`（Work with us）与 footer 项目带**。
+    Hero / How / About 一旦出现产品名即为违规。
+  - **工具不是论点**：四个案例是 loop 跑过的证据，不是网站结构；加/减项目不改 IA。
+  - **锚点**：`#how`（含 `#thesis` 别名）、`#proof`（含 `#work` 别名）、`#organism`、`#open`；旧的 `#thesis #road` 保留隐藏别名，避免外链断。
+- **联系方式**：hi@greenerai.top（Work with us mailto + Footer Connect）。
 
 ## 技术栈与命令
 
@@ -44,7 +41,7 @@
 
 - **LOGO**：必须沿用 greenerdalii.studio 官方 `logomark.svg`（本仓库 `public/logomark.svg` 同源；Brand.astro 内联渲染）。禁止自行生成品牌标。
 - **zh.ts 文案**：必须是母语级中文，禁止翻译腔（词序生硬、'的'堆叠、英式绕弯）。写完后逐句朗读自查。
-- **导航词**：用自然人话（Why/Practice/About/Next/Blog · 信念/实践/我们/下一步/博客），禁止生僻名词堆叠。锚点 id 保持 `#thesis #proof #organism #road` 稳定。
+- **导航词**：用自然人话（How/Work/About/Blog · 怎么做/作品/我们/博客），禁止生僻名词堆叠。锚点 id 保持 `#how #proof #organism #open` 稳定（旧 `#thesis #road` 留隐藏别名）。
 - Hero 右侧视觉为轻量状态面板（HeroStack.astro，**知/品/行**三行 + 一句话注解 + 杠杆线，**无状态徽章、无 legend**，**产品名不进 Hero**），不得替换为单个产品的终端/截图，也不得用重色/密集图形。
 
 ## 设计系统（详见 SPEC.md）
@@ -52,17 +49,18 @@
 - 视觉结构参考 `DESIGN-mistral.ai.md`（编辑感衬线大标题 + 亮色底 + 8px 按钮/12px 卡片 + 底部签名渐变带），**主色改为 Studio 绿色系**（#0a6c4b 深绿 CTA / #34d399 mint / #f0faf5 薄荷面）
 - 圆形度：按钮 8px、卡片 12px，**不用胶囊按钮**；衬线/sans 对比即品牌声线
 
-## 数据源（Proof 区数字必须来自权威源）
+## 数据源（Work 区数字必须来自权威源）
 
 | 数字 | 权威源 |
 |---|---|
-| Karpathy LLM Wiki 下载 67,153（产品名；仓库 obsidian-llm-wiki） | `obsidianmd/obsidian-releases` community-plugin-stats.json（`karpathywiki.downloads`） |
-| Karpathy LLM Wiki 768★ | GitHub API（仓库已迁至 `GD4AI/obsidian-llm-wiki`） |
-| Shift-Router 月下载 2,293（pi 685 + dsh 1,608） | npm `api.npmjs.org/downloads/point/last-month/{pi,dsh}-shift-router` |
-| pi-shift-router 0 依赖 / 636 kB unpacked | npm registry `dependencies` / `dist.unpackedSize` |
+| Karpathy LLM Wiki 下载 71,371 / 794★ | `obsidianmd/obsidian-releases` community-plugin-stats.json + GitHub API（2026-11-15） |
+| Shift-Router 月下载 2,110（pi 882 + dsh 1,228） | npm `api.npmjs.org/downloads/point/last-month/{pi,dsh}-shift-router`（2026-10-16→11-14） |
+| pi-shift-router 0 依赖 / 669 kB unpacked | npm registry `dependencies` / `dist.unpackedSize` |
+| Paradee-zh 8.46 MB / 33.2× 1T / 6/6 / 3/5 / 0.22 MOS | `paradee-zh` README + ROADMAP + `baseline/v1.0_manifest.json`（内部，未开源） |
+| OpenTTD agent 8–20% 功效 / 70% 无交付 / 0 盈利策略 | `openttd-agent` README + SPEC（公开仓库，MIT） |
 
 数字为构建时常量（写入字典），改动需核对上表源，并同步 `src/i18n/locales/*.ts` 的 `VERIFIED`。
-核对日期：2026-11-03。
+核对日期：2026-11-15。
 
 ## 目录约定
 
@@ -74,7 +72,8 @@ src/
   layouts/Base.astro          根布局（font、meta、nav/footer）
   layouts/BlogIndexLayout.astro / BlogPostLayout.astro
   lib/blog.ts                 阅读时长、日期、路径、排序（页面 / RSS 共用）
-  components/                 Hero / Thesis / Proof / Organism / Road / Open / Nav / Footer / LanguageSwitch
+  components/                 Hero / How / Proof / Organism / Open / Nav / Footer
+                              ProofCard / ModelCard / HarnessFlow / Ledger / LanguageSwitch
   components/blog/            PostRow / TableOfContents / ShareLinks / AuthorCard
   pages/index.astro           EN 首页（无前缀）
   pages/zh/index.astro        ZH 首页（/zh/）
@@ -82,6 +81,8 @@ src/
   pages/blog/[slug].astro     EN 文章页
   pages/zh/blog/index.astro   ZH 文章列表
   pages/zh/blog/[slug].astro  ZH 文章页
+  pages/investors.astro       EN 投资人短笺（footer 低调入口）
+  pages/zh/investors.astro    ZH 投资人短笺
   pages/rss.xml.ts            英文 RSS；/zh/rss.xml.ts 中文 RSS
   styles/global.css           Tailwind 4 @theme tokens + .prose-blog
 ```
@@ -92,8 +93,8 @@ src/
 - **内容契约**：文章只放 `src/content/blog/{en,zh}/`，不写进字典；界面文案只放字典 `blog` 命名空间。
 - **同篇配对**：两种语言用**同一个文件名**（slug）。缺译文时语言切换回退到对应语言的栏目页，不回首页。
 - **双语独立创作**：中文不是英文的逐句翻译；结构、标题、节奏各自成立（同 SPEC §0）。
-- **Scope 定律在文章里的落法**：正文主语仍是「我们（这家团队）」；产品名只出现在「头两个工具 / 我们造什么」这一节，作为证据，不作为论点本身。文章不复述口号，不出现 Trust/Judge 展示词。
-- **首篇**：`lever-not-headcount`（EN *A company is a lever, not a headcount.* / ZH《把人头换成杠杆》），2026-11-14。
+- **Scope 定律在文章里的落法**：正文主语是「一个人 / 我们」；产品名只出现在 Work 证据节（TTS、OpenTTD、Wiki、Router），作为证据，不作为论点本身。文章不复述口号，不出现 Trust/Judge 展示词；「公司」只允许出现在命题、组织形态与投资人语境。
+- **首篇**：`lever-not-headcount`（EN *A company is a lever, not a headcount.* / ZH《把人头换成杠杆》），2026-11-14；2026-11-15 重写为「部门是交接地图 / 一个人跑整条 loop」的基准稿。
 - **新增一篇的检查单**：两个语言同名文件 → `pnpm build` → `pnpm typecheck`（0/0/0）→ `pnpm build && sh scripts/check-scope.sh` → 检查 RSS / sitemap / hreflang / OG。
 - **Markdown 排版**：`.prose-blog`（`src/styles/global.css`）是唯一契约；代码块 Shiki 用 `github-light`，不要另起一套正文样式。文章 H1/引文带用衬线，正文 H2/H3 与正文同为 Inter（中文 PingFang）。
 - **目录高亮**：以视口 28% 阅读线判定当前节；桌面 rail 与移动 details 两份目录必须成组同步 `data-active`（不能只点亮其中一份）。

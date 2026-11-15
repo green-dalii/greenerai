@@ -7,7 +7,7 @@ This is the long-form companion to `/llms.txt`. Use it when you want richer cont
 
 ## About the company
 
-Greener-Dalii (格润达理) is a few people building the instruments that let them carry a department's work, and running on them. We believe that as AI makes raw intelligence cheap, what becomes scarce — and therefore valuable — is the human part: **what you know**, **how you choose**, and **what you finish**.
+Greener-Dalii (格润达理) is one person, two practices, and a stack of instruments. The department is a map of handoffs; AI collapses the cost of those handoffs, so one person can run the whole loop — research, design, build, ship, verify. What becomes scarce is judgment, context, and trust: **what you know**, **how you choose**, **what you finish**, and whether a stranger can check it.
 
 We are not predicting how organizations will change. We are one of the answers: a handful of people, tools we built ourselves, already running on our own stack. Everything we ship is open source. Every number on this site is public and traceable to a source.
 
@@ -25,18 +25,36 @@ In five lines:
 2. **What you know is the moat.** Decisions made, tuition paid, instincts honed over years — none of it can be bought, scraped, or copied. It is yours alone.
 3. **What you choose is the edge.** When anyone can generate anything, the difference comes down to taste — knowing what deserves to exist. We keep a design studio at hand for exactly this training.
 4. **What you finish is the proof.** Ideas are a dime a dozen. Shipping is the proof. Tools do the grinding; people make the calls.
-5. **Leverage turns all three into a company.** Know, taste, do — each one compounds through the right tool. A handful of people now carries the weight a company used to.
+5. **Leverage turns all three into a company.** Know, taste, do — each one compounds through the right tool. One person now carries the weight a department used to.
 
 ### How we operate
 
-We are not a one-person company, and we are not a 500-person platform either. A few people plus a high-leverage stack. The leverage replaces headcount. The same team runs two parallel tracks:
+We are not a 500-person platform, and we are not a lifestyle one-person brand either. One person plus a high-leverage stack; the leverage replaces headcount. The same person runs two parallel tracks:
 
 - **Greener-Dalii** — the AI-native track you are on now.
-- **Greener-Dalii Studio** (greenerdalii.top) — a working design studio. Same people, daily practice of taste, separate the work, in the same eyes.
+- **Greener-Dalii Studio** (greenerdalii.top) — the design track. Same person, daily practice of taste.
 
 Trust is not a word we use on this page. What we offer instead is mechanism: claims are checkable, work carries its sources, and the cost of honesty is lower than the cost of broken promises. The brand is the cumulative, verifiable record.
 
-## Products
+## Work & products
+
+### Paradee-zh
+
+An 8M-parameter bilingual (Chinese + English, including intra-sentence code-switching) TTS model, distilled from Kokoro-82M-v1.1-zh into one int8 ONNX file.
+
+- **What it is**: 7.885M params, 8.46 MB int8, 33.2× real time on one CPU thread at the release check.
+- **Gates**: release check 6/6; the broader evaluation 3/5, with two failures on the record (calibration, not the model). Chinese naturalness 0.22 MOS below the teacher.
+- **Status**: internal, not open yet; the model card and weights will be published together.
+- **Why it matters**: a voice model small enough to live inside a product, not on a server.
+
+### OpenTTD agent
+
+An LLM agent harness for a continuous simulation. The harness supplies facts, mechanisms and protocol; every plan is the model's own.
+
+- **What it does**: an in-game Admin Port bridge, typed Game-Script events, a decision loop with memory, and a dashboard. Every run keeps its savegame.
+- **Method**: pre-registered A/B experiments, power reported (8–20% in earlier comparisons), negative results published. About 70% of 500-second runs deliver nothing; no profitable policy yet.
+- **License**: MIT
+- **Repository**: https://github.com/green-dalii/openttd-agent
 
 ### Karpathy LLM Wiki
 
@@ -46,8 +64,8 @@ Karpathy's LLM Wiki, rebuilt as an Obsidian plugin. Your notes become a connecte
 - **Why it matters**: most AI knowledge tools send your private notes to a remote server. Karpathy LLM Wiki is local-first — your notes never leave your machine.
 - **Distribution**: published through the official Obsidian community plugins directory under the id `karpathywiki`.
 - **Numbers (public, sourced)**:
-  - 67,153 downloads — from the Obsidian community-plugin-stats feed.
-  - 768 stars — from the GitHub repository.
+  - 71,371 downloads — from the Obsidian community-plugin-stats feed (2026-11-15).
+  - 794 stars — from the GitHub repository (2026-11-15).
 - **License**: Apache-2.0
 - **Official site**: https://llmwiki.greenerai.top/
 - **Repository**: https://github.com/GD4AI/obsidian-llm-wiki
@@ -63,8 +81,8 @@ A task-level router for coding agents. It runs inside the agent harness, watches
   3. **Task-level orchestration** — for complex tasks, the strong tier plans like a CTO and dispatches fast workers for sub-steps; the strong tier then verifies the result.
 - **Why it matters**: lets you mix a cheap fast model for everyday turns with a stronger model for hard steps, without paying the strong-model price on every turn or losing context when the strong model is needed.
 - **Numbers (public, sourced)**:
-  - 2,293 monthly downloads across both npm distributions (Pi 685 + DeepSeek Harness 1,608, last 30 days).
-  - Zero runtime dependencies; 636 kB unpacked (npm registry `dist.unpackedSize`).
+  - 2,110 monthly downloads across both npm distributions (Pi 882 + DeepSeek Harness 1,228, 2026-10-16 → 11-14).
+  - Zero runtime dependencies; 669 kB unpacked (npm registry `dist.unpackedSize`).
 - **License**: MIT
 - **Official site**: https://shiftrouter.greenerai.top/
 - **One brand, two hosts**:
@@ -85,7 +103,7 @@ An agent skill for developing DeepSeek Harness (DSH) plugins. It is not a produc
 
 The blog is where we publish the long-form argument: what changed, what we built, what we got wrong. English and Chinese are written as independent pieces, not literal translations.
 
-- **A company is a lever, not a headcount.** — the first essay. A small group building its own instruments is not a smaller version of a large company; it is a different unit of leverage. It covers the collapsed price of intelligence, the three things a model cannot hold (know / taste / do), the two open-source products plus the manual for building more, three working rules, and the proof layer that does not exist yet.
+- **A company is a lever, not a headcount.** — the first essay, rewritten 2026-11-15. A department is a map of handoffs; AI collapses the cost of those handoffs; one person can run the whole loop (research → design → build → ship → verify). It covers the loop, the four work instances, the method (claim → gate → build → receipt), the honest limits of one person, and the proof layer that does not exist yet.
   - EN: https://greenerai.top/blog/lever-not-headcount/
   - 中文: https://greenerai.top/zh/blog/lever-not-headcount/
 - **Index**: https://greenerai.top/blog/ · https://greenerai.top/zh/blog/

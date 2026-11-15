@@ -1,0 +1,69 @@
+---
+import { getDict } from '../i18n';
+const h = getDict(Astro.currentLocale).evidence.harness;
+---
+
+<div class="harness">
+  <span class="mono-label text-muted">{h.label}</span>
+
+  <dl class="hf-rows">
+    {
+      h.rows.map((r) => (
+        <div class="hf-row">
+          <dt>{r.k}</dt>
+          <dd>{r.v}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <p class="t-note hf-caption">{h.caption}</p>
+</div>
+
+<style>
+  .harness {
+    border: 1px solid var(--color-rule);
+    border-radius: 12px;
+    background: var(--color-paper);
+    padding: 1rem 1.15rem 0.85rem;
+  }
+
+  .hf-rows {
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--color-rule);
+  }
+  .hf-row {
+    display: grid;
+    grid-template-columns: 4.2rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .hf-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .hf-row dt {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    padding-top: 0.15rem;
+  }
+  .hf-row dd {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: var(--color-ink);
+    overflow-wrap: anywhere;
+  }
+  .hf-caption {
+    margin-top: 0.7rem;
+    color: var(--color-muted);
+  }
+  html[lang^='zh'] .hf-row dt {
+    font-family: var(--font-sans);
+    letter-spacing: 0.06em;
+  }
+</style>

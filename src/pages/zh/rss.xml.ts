@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { sortByDateDesc } from '../../lib/blog';
+import { getDict } from '../../i18n';
 
 export const prerender = true;
 
@@ -13,6 +14,8 @@ const escapeXml = (value: string): string =>
     .replace(/'/g, '&apos;');
 
 /** ZH feed，与 /rss.xml 结构一致，只有语言与路径不同。 */
+const dict = getDict('zh');
+
 export const GET: APIRoute = async ({ site }) => {
   const base = site ?? new URL('https://greenerai.top');
   const posts = (await getCollection('blogZh', ({ data }) => !data.draft)).sort(sortByDateDesc);
@@ -41,9 +44,9 @@ ${tags}
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>格润达理 · 文章</title>
+    <title>${escapeXml(dict.blog.rssTitle)}</title>
     <link>${blogUrl}</link>
-    <description>关于杠杆、判断，以及几个人怎么干完一个部门的活的文章。</description>
+    <description>${escapeXml(dict.blog.meta.description)}</description>
     <language>zh-CN</language>
     <lastBuildDate>${lastBuild}</lastBuildDate>
     <atom:link href="${feedUrl}" rel="self" type="application/rss+xml" />

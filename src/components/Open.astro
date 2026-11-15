@@ -1,12 +1,6 @@
 ---
 import { getDict } from '../i18n';
 const o = getDict(Astro.currentLocale).open;
-const links = [
-  { label: o.cta1, href: o.cta1Href },
-  { label: o.cta2, href: o.cta2Href },
-  { label: o.cta3, href: o.cta3Href },
-  { label: o.cta4, href: o.cta4Href },
-];
 ---
 
 <!--
@@ -19,30 +13,12 @@ const links = [
       <span class="eyebrow block" data-reveal>{o.eyebrow}</span>
       <h2 class="t-h2 mt-5 text-ink" data-reveal data-reveal-delay="80">{o.heading}</h2>
       <p class="t-lead mt-6 text-ink/85" data-reveal data-reveal-delay="160">{o.body}</p>
-    </div>
-
-    <!-- 链接行：读源码 / 查数字 / 跑起来（编辑式列表，无图标按钮） -->
-    <div class="mx-auto mt-14 max-w-xl" data-reveal data-reveal-delay="240">
-      {
-        links.map((l) => (
-          <a
-            href={l.href}
-            target="_blank"
-            rel="noreferrer"
-            class="group flex items-center justify-between gap-4 border-b border-rule-strong/60 py-4 transition-colors first:border-t hover:border-primary"
-          >
-            <span class="t-body font-medium text-ink transition-colors group-hover:text-primary">
-              {l.label}
-            </span>
-            <span
-              class="text-sm text-muted transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-primary"
-              aria-hidden="true"
-            >
-              ↗
-            </span>
-          </a>
-        ))
-      }
+      <a
+        href={o.secondary.href}
+        class="link-underline t-note mt-7 inline-block text-muted transition-colors duration-200 hover:text-primary"
+        data-reveal
+        data-reveal-delay="220">{o.secondary.label} →</a
+      >
     </div>
 
     <!-- 写信：地址本身就是按钮。

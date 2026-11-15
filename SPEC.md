@@ -19,55 +19,54 @@
   | Know · 知 | 你积累了什么 | 历史、判断、经验——买不到抄不走 |
   | Taste · 品 | 你怎么选 | 人人都能生成，选什么做才是分野；生成越廉价，取舍越值钱 |
   | Do · 行 | 你交付了什么 | 点子廉价，做完才是证明 |
-  展示位（Hero 面板行、卡片 tag、Road key）用短形态 `Know/Taste/Do · 知/品/行`；正文行文可自然展开为「所知、品味、所行」。
+  展示位（Hero 面板行、卡片 tag、How 的验证段）用短形态 `Know/Taste/Do · 知/品/行`；正文行文可自然展开为「所知、品味、所行」。
 
 - **品类句（全站唯一自我描述，锁定）**：
   - EN: `We turn what you know into leverage.`
   - ZH: `我们把所知，变成杠杆。`
   meta.title / meta.description / OG / footer tagline 一律用它或其短变体，不得再造第二种说法。
 
-- **禁用展示词**：Trust（作关键词/标题/徽章/状态字）、Judge / Judgement、"One person, amplified" 及一切一人公司暗示。理念只呈现机制（出处可查、件件有源、经得起核），不命名、不喊词。
+- **禁用展示词**：Trust（作关键词/标题/徽章/状态字）、Judge / Judgement、"One person, amplified" 这类口号化措辞。一人公司可以直说，但不作生活方式卖点；理念只呈现机制（出处可查、件件有源、经得起核），不命名、不喊词。
 
-- **重复定律**：每个论点只在 Thesis 完整讲一次；其余章节最多一句回指，禁止整段复述。同一比喻全站最多出现一次。
-- **中文独立创作（非镜像翻译）**：口号与标题的中文按母语语感重写，允许脱离英文字面——H1b 中文形态锁定为「拼的不再是人头，是杠杆。」。「公司」一词全站中文最多出现 2 次（当前：面板刻度「公司级」+ Thesis 05 对比句），不得再新增。
+- **重复定律**：每个论点只在 How 或文章里完整讲一次；其余章节最多一句回指，禁止整段复述。同一比喻全站最多出现一次。
+- **中文独立创作（非镜像翻译）**：口号与标题的中文按母语语感重写，允许脱离英文字面——H1b 中文形态锁定为「拼的不再是人头，是杠杆。」。「公司」只允许出现在命题、组织形态与投资人语境；正文优先用团队/组织，当前全站目标 ≤10 次。
 
 ## 1. 定位
 
 **一句话**：把个人的积累变成公司的杠杆——我们造这些杠杆，也运行在这些杠杆上。
 
-**组织形态命题**：**小团队 + 高杠杆**。当智力不再稀缺，公司的边界不再是人数，而是杠杆——几个人用对工具，能拥有公司级的产出、触达与信誉。（不主张 OPC/一人公司叙事——那与真实的几人团队脱节；主张的是**杠杆替代人头**。）
+**组织形态命题**：**一个人 + 高杠杆**。当智力不再稀缺，公司的边界不再是人数，而是流程与工具——一个人跑完整条 loop，能拥有公司级的产出、触达与信誉。（「一人公司」不作生活方式卖点；它是**生产单位**的实验。）
+
+**生产流程（主叙事）**：研究 → 设计 → 构建 → 上线 → 验证。部门是「每一段都用人」的旧跑法；AI 压掉了交接成本，一个人可以跑完整条 loop。
 
 **命题（全站之魂）**：两行口号（见 §0）。
 
-**第一性原理（稀缺性翻转）**：当生成能力人人可得，稀缺的不再是能力，而是**人性的部分**——知、品、行（表见 §0 三连词）。
+**第一性原理（稀缺性翻转）**：当生成能力人人可得，稀缺的不再是能力，而是判断、上下文、信任——知、品、行 + 验证。
 
-**可信的来源（内部哲学注脚：构造式信任）**：当人人都能生成一切，承诺就不再值钱。可信不靠表态，靠**机制**：人人可查的声称、自带出处的作品、诚实比违约更便宜的组织（比特币式：机制让诚实成为均衡）。品牌 = 可查验的积累。展示层禁用 Trust/Judge 词——用动词和事实呈现（见 §3 Road）。
+**客户 / 投资人**：客户优先（端到端 AI 产品）；投资人 footer 低调入口；不招聘。
 
-**双轨结构（同一批人，两个牌子）**：AI 原生轨道（本站）与设计（greenerdalii.top）是两条**平行**轨道，共享同一信念：能力贬值，判断升值。**不是"脱胎于"、不是副业**；设计工作室 = 品味（Taste）的日常训练场。双向链接。
-
-**产品定位**：现有工具是**开胃菜**——信念的练习场，不是主体、不是未来核心。承认"我们还在早期"。**读者 = 未来的协作者 / 加入者**（用世界观与工作方式吸引同道，不是招聘）。
+**产品定位**：工具是流程每一段的设备，不是主体；四个案例（TTS / OpenTTD / Wiki / Router）只在 Work 作证据。
 
 **叙事禁区**：
 - 不夸大（不承诺"改变人类"）、不自限（不写成"几个小工具"）、不八股（客户 logo 墙 / 规模炫耀 / VC 背书）
-- **不表现招人**；**不说"脱胎于设计工作室"**；**不用 OPC 叙事**
+- **不表现招人**；**不说"脱胎于设计工作室"**；**不把「一人公司」当生活方式卖点**
 - **不锁死产品词**：笔记 / 路由 / Obsidian / Dify 只作注脚
-- **无产品测试**：主叙事删掉全部产品名后依然完整成立；产品只出现在 Practice 卡与 Open 入口
+- **无产品测试**：主叙事删掉全部产品名后依然完整成立；产品只出现在 Work / Open / footer
 - **遵守 §0 展示词汇法**：禁用词、口号两处上限、重复定律
 
-## 2. 信息架构（单页，六幕 + 页脚）
+## 2. 信息架构（单页，五段 + 页脚）
 
-叙事主线：世界变了（智力不再稀缺）→ 我们信什么（知·品·行）→ 我们是谁（小团队高杠杆）→ 我们怎么运行信念（实践）→ 我们往哪走（让作品自己开口）→ 邀请（开放）。
+叙事主线：部门是交接地图（Hero）→ 一个人跑整条 loop（How）→ 跑过什么（Work）→ 一个人两种手艺（About）→ 把整条流程交给我们（Work with us）。Why 不再单列，融进 Hero 与 How；Next 融进 How 的 Verify 与文章。
 
-1. **Hero** — 口号两行 + 时代副句（≤2 句，无产品名）+ 双 CTA + 右侧轻量面板（**知/品/行 三行 + 一句话注解**，无状态徽章；底部 you→company-scale 杠杆线）
-2. **信念（Thesis）** — 五条：翻转 → 知是护城河 → 品是分野 → 行是证明 → 杠杆综合条（闭环论证口号第二行）
-3. **我们（Organism）** — 小团队高杠杆 + 双轨结构卡：两品牌并列（格润达理 × 格润达理工作室），桥线点明「同一批人 · 同一个信念」——用结构表达双轨，不伪装成终端输出
-4. **实践（Practice）** — 两旗舰卡：**Karpathy LLM Wiki**（tag: Know · 知；产品名=Karpathy LLM Wiki，obsidian-llm-wiki 只是仓库名，展示层一律用产品名）/ **Shift-Router**（tag: Do · 行）。**Shift-Router 是统一品牌产品名**，其下分两个宿主实现（pi-shift-router / dsh-shift-router）——卡片必须表达「一个品牌、两个宿主」的包含关系，**严禁拆成并列两张卡**。卡后接一条**轻量条目**「Also open / 另外」：**dsh-plugin-dev-skill**，是造工具用的说明，不是产品，不放数字、不占卡片位。
-5. **下一步（Road）** — 新主题「让作品自己开口 / Proof over promises」：方向 + 当下练习，零产品承诺，**无状态卡**
-6. **开放（Open）** — CTA 收尾 + 真实邮箱 `hi@greenerai.top`（mailto）
-+ **Footer** — 品牌 + 项目链接带 + 语言切换 + 版权
+1. **Hero** — 口号两行 + 一句「一个人，端到端」+ 双 CTA（Start a project / See the work）+ 右侧知/品/行面板（无产品名）
+2. **How（`#how`）** — 五段 loop（研究 / 设计 / 构建 / 上线 / 验证）+ 四步方法（claim → gate → build → receipt）；页面中心
+3. **Work（`#proof`）** — 四个案例（TTS / OpenTTD / Wiki / Router）+ 一个轻量条目（dsh-plugin-dev-skill）+ Ledger 数字带；产品名只在这里
+4. **About（`#organism`）** — 一个人、两种手艺、没有交接；双轨卡（格润达理 × 工作室）；不招聘
+5. **Work with us（`#open`）** — 客户 CTA + 真实邮箱；少量项目；投资人入口只在 footer
++ **Footer** — 品牌 + 项目带 + 语言 + 版权 + `For investors` 低调入口
 
-导航词：**Why / Practice / About / Next / Blog** · **信念 / 实践 / 我们 / 下一步 / 博客**
-（锚点 id 保持 `#thesis #proof #organism #road` 稳定）
+导航词：**How / Work / About / Blog** · **怎么做 / 作品 / 我们 / 博客**
+（锚点：`#how #proof #organism #open`；`#thesis #work #road` 留隐藏别名）
 
 ### 2.1 Blog（`/blog/` 与 `/zh/blog/`，2026-11 新增）
 
@@ -79,50 +78,51 @@
 - **首篇**：`lever-not-headcount`（EN / ZH 同名），2026-11-14。中文独立创作，不是逐句翻译。
 - **SEO**：列表页与文章页各自 canonical / hreflang / x-default；文章页 `og:type=article` + `article:*` + `BlogPosting` / `BreadcrumbList` JSON-LD；`/rss.xml` 与 `/zh/rss.xml`。
 
-## 3. 叙事蓝图（文案轮的逐段依据；标题方向已锁定，正文由文案轮产出）
+## 3. 叙事蓝图（当前版本，2026-11-15）
 
 ### Hero
-- **H1**：EN 两行锁定；ZH = 智力不再稀缺。/ 拼的不再是人头，是杠杆。（锁定，见 §0）
-- **eyebrow**：`Leverage for the AI-native era` / `AI 时代的杠杆`（锁定）
-- **副句要求**：≤2 句；讲清「智力变便宜 → 稀缺的是知/品/行」；不用禁用词；不提产品；中英各自母语级，禁止互译腔
-- **面板（HeroStack）**：headLabel `what stays scarce` / `如今稀缺的`；三行 = `知 / 品 / 行` 各配一句话注解（如 知——留在你手里的积累）；底部 you→company-scale 杠杆线；**删除 shipped/researching 徽章与 legend**；caption 废除 "One person, amplified"
-- **footnote**：一句可查证短句（不含 Trust 词），如「Open · sourced · checkable」
+- **H1**：EN 两行锁定；ZH = 智力不再稀缺。/ 拼的不再是人头，是杠杆。
+- **eyebrow**：`An AI-native company of one` / `一个人的 AI 原生公司`
+- **副句**：一个人，端到端（研究 / 设计 / 构建 / 上线 / 验证），留回执；不提产品名
+- **CTA**：`Start a project`（mailto）/ `See the work`（`#proof`）
+- **HeroStack**：知 / 品 / 行 三行；caption `Three things a model cannot have.`；footnote `Made by the person who uses them.`
 
-### Thesis（五条，标题锁定）
-| # | EN 方向 | ZH 方向 | 内核 |
-|---|---|---|---|
-| 01 | Intelligence is no longer scarce. | 智力不再稀缺。 | 世界的翻转：能力降价、普及，壁垒转移 |
-| 02 | What you know is the moat. | 知，是护城河。 | 积累买不到抄不走；本地优先、默认私有 |
-| 03 | What you choose is the edge. | 品，是分野。 | 生成廉价化后取舍值钱；设计工作室=每日练习（双轨一笔带过） |
-| 04 | What you finish is the proof. | 行，是证明。 | 点子廉价，做完才算数；小团队的活计休息时也在走 |
-| 05 | Leverage turns all three into a company. | 乘上杠杆，小即是强。 | 综合条：02–04 相乘，直接论证口号第二行 |
+### How（`#how`）
+- **标题**：`One person runs the whole loop.` /「一个人跑完整条流程。」
+- **sub**：多数团队交给你一段；我们跑研究、设计、构建、上线、验证，中间不交接。
+- **五段**：Research / Design / Build / Ship / Verify，每段一句；结尾 `↺ back to research` /「↺ 回到研究」
+- **方法四步**：Claim → Gate → Build → Receipt；一步一句，4 列（移动端堆叠）
+- 这一节是页面中心；不出现产品名
 
-正文写作规则：每条 body ≤2 句；五条之间不得复述彼此；05 不引入任何新概念。
+### Work（`#proof`）
+- **标题**：`Selected work.` /「做过什么。」
+- **sub**：Instances of the loop: a model, an agent, a knowledge tool, a router. The numbers are evidence, not the point.
+- **四卡**：**Paradee-zh**（Research）、**OpenTTD agent**（Build）、**Karpathy LLM Wiki**（Knowledge）、**Shift-Router**（Routing）
+- **TTS**：8.46 MB / 7.885M / 33.2× 1T / 6/6 release / 3/5 eval / 0.22 MOS gap；model card 实物；标 `In progress`，不链仓库
+- **OpenTTD**：8–20% power / 70% no delivery / 0 profitable policy；MIT；harness 实物；链 GitHub
+- **Wiki**：71,371 downloads / 794★ / 11 languages；receipts + translation 实物
+- **Router**：2,110/month / 0 deps / 669 kB；receipts + session 实物
+- **Also open**：dsh-plugin-dev-skill（轻量条目，不占卡片位）
+- **Ledger**：71,371 / 2,110 / 0
+- 产品名只在此节与 footer；How / About / Work with us 不出现
 
-### Organism（我们）
-- **标题弃用**"种子/天花板"类无锚点比喻；直接陈述小团队高杠杆（示例方向：`A handful of people. Company-scale reach.` / `人不多，事不小。`）
-- 双轨段保留要义，修掉「并行运行纪律 / disciplines run in parallel」类生硬表述（文案轮）
-- **双轨结构卡**（替代旧 org-chart 假终端）：tracks = 两张品牌卡 + 一条桥线。**工作室必须用本名「格润达理工作室」**，严禁用域名当名称。四行 CLI 内容已废弃：人数在标题、11 语言只在 Practice 数字卡、开源归 Open 区
-- 收尾保留：「我们不是预言，我们是其中之一——运行在自己构建的东西上。」
-- 「11 种语言」语义固定为**产品支持的语言数**，且此数字只在 Practice 数字卡出现一次，Organism 行文不再重复计数
+### About（`#organism`）
+- **标题**：`One person. Two practices. One stack.` /「一个人，两种手艺，一套工具。」
+- **body**：没有层级，也没有交接；一个人干一个小部门的活，剩下的交给工具；不预测五年后的公司，只跑自己这版；不招聘，下一步是工具化
+- **双轨卡**：Greener-Dalii（AI-native track）/ Greener-Dalii Studio（design track）；bridge `Same person. Two practices. One way of working.`
 
-### Practice（实践）
-- 开场保留「开胃菜/练习场」语义，但去掉自贬语气（文案轮措辞）
-- 两卡结构；Shift-Router 卡的 subtag 标注环境（for Pi & DeepSeek Harness）；**展示层禁用黑话**（宿主/档位/限流/子代理/判定一条都不许进正文），机制一律说人话（参考 §4 黑话对照表）；**产品描述必须与各宿主 README 一致**，核心机制三件套不可缺席：每轮轻量判定分诊（便宜档/强档）、限流同轮故障转移、复杂任务强档按 CTO 方式编排（规划→派发快速子代理→验收）；卡片 body 是给协作者看的产品一句话定位，不是 changelog；卡内机制用**文字微流程**一行表达（纯文字 + 箭头字符，不自绘 SVG 图形）
-- **stats 分级规则**：受众有感的权威数字进 stat-display 大字位（下载 34,055 / 星标 451 / 月下载 1,235）；工程琐数（runtime deps、tests passing、harness 名）降为 body-sm 脚注行，不占大数字位
+### Work with us（`#open`）
+- **标题**：`Bring the whole loop.` /「把整条流程交给我们。」
+- **body**：端到端 AI 产品（模型 / agent / 界面 / 验证）；一次少量项目；先说清楚什么算做完
+- **secondary**：`See the work first`（`#proof`）；**email CTA**：hi@greenerai.top
+- **note**：`One person. No handoffs.` /「一个人，不交接。」
 
-### Road（下一步）— 新主题「让作品自己开口 / Proof over promises」
-- 标题方向：`Proof over promises.` / `让作品自己开口。`
-- sub 讲清方向：作品自带出处、数字件件可溯源、声称人人能查——**全程不出现 Trust/Judge 词**
-- 当下练习三条：一切公开 / 一切有源 / 运行在自己造的栈上
-- **删除三层状态卡**（与 HeroStack 重复，随 §2.5 徽章移除一并瓦解）
-- coda 不再复读口号，换一句前进向收束句（文案轮）
-
-### Open / Footer
-- Open body 三个动作（读源码 / 查数字 / 自己跑）+ 写信必回 → **mailto:hi@greenerai.top 真实链接**；修掉 "Browse the org" 类行话（文案轮）
-- Footer tagline = 品类句；项目链接带保留（wiki / Shift-Router 官网 / DSH Plugin Skill / Diflowy / d2l-note）
+### Footer
+- tagline = 品类句；projects = Wiki / Router / OpenTTD / DSH Skill / Diflowy / d2l-note；`For investors` 低调文本链；数字核对日 2026-11-15
 
 ## 4. 设计系统
+
+> 2026-11-15：首页 IA 改为 Hero / How / Work / About / Work with us；下文提到 Thesis / Road 的版式细节为历史参考，以现有组件为准。
 
 ### 色彩 tokens（8 个，每个都有唯一职能）
 
@@ -176,7 +176,7 @@
 
 **字体跟随功能**：可核的数字不用装饰字体。
 Instrument Serif 的 `1` 是一根纯竖线，`11`（语言数）会被读成 `II`（罗马数字二），
-与 Thesis 序号同形；`67,153` / `768` / `11` 右边缘也对不齐。
+与 How 序号同形；`71,371` / `794` / `11` 右边缘也对不齐。
 所以凡是「需要被精确阅读的数字」一律 `.t-figure`；衬线只留给词。
 
 **层级倒置（编辑排版的关键动作）**：论点陈述刻意**大于**节标题。
@@ -243,32 +243,34 @@ Thesis 编号为 I–IV + 收束项；收束项不用第五个序号，改用一
 - **Base 布局**：`alternates` / `langHrefs` / `ogType` / `article` / `jsonLd` / `rssHref` 六个插槽，让 blog 页拿到正确的 canonical、语言配对、文章 OG 与结构化数据；首页输出保持不变。
 - **Blog 字体**：中文标题同样走 `PingFang SC …` 回退链（`.blog-title` / `.post-title` / `.post-row-title` / `.prose-blog h2/h3` / 引文带），不落到系统宋体。
 - 路由：`/`、`/zh/`、`/blog/`、`/blog/[slug]/`、`/zh/blog/`、`/zh/blog/[slug]/`、`/rss.xml`、`/zh/rss.xml`，另有 `/og-card/` 与 `/zh/og-card/`（分享卡渲染源，noindex + robots 拒绝 + 不进 sitemap）
-- 组件：Nav、Brand、Hero、HeroStack、Thesis、Proof、ProofCard、Receipt、OgCard、Organism、Road、Open、Footer、LanguageSwitch、PostRow、TableOfContents、ShareLinks、AuthorCard、BlogIndexLayout、BlogPostLayout
+- 组件：Nav、Brand、Hero、HeroStack、How、Proof、ProofCard、ModelCard、HarnessFlow、Receipt、OgCard、Organism、Open、Footer、LanguageSwitch、PostRow、TableOfContents、ShareLinks、AuthorCard、BlogIndexLayout、BlogPostLayout
 - LOGO：沿用官方 logomark（`public/logomark.svg` 同源，`fill="currentColor"`）——禁止自行生成品牌标
 
 ## 6. 数据来源（构建时常量 + 回执）
 
 每个数字都带一张回执（源地址 + 字段 + 核对日期 + 核验命令）。**改数字必须同时改回执**。
 
-| 数字 | 值（核对 2026-11-03） | 源 |
+| 数字 | 值（核对 2026-11-15） | 源 |
 |---|---|---|
-| Karpathy LLM Wiki 下载 | **67,153** | `obsidianmd/obsidian-releases` 的 `community-plugin-stats.json`（`karpathywiki.downloads`） |
-| Karpathy LLM Wiki ★ | **768** | GitHub API `GD4AI/obsidian-llm-wiki` |
+| Karpathy LLM Wiki 下载 | **71,371** | `obsidianmd/obsidian-releases` 的 `community-plugin-stats.json`（`karpathywiki.downloads`） |
+| Karpathy LLM Wiki ★ | **794** | GitHub API `GD4AI/obsidian-llm-wiki` |
 | Karpathy LLM Wiki 语言数 | **11** | 仓库 `src/texts/*.ts` |
-| Shift-Router 月下载 | **2,293**（pi 685 + dsh 1,608） | npm `downloads/point/last-month/{pi,dsh}-shift-router` |
-| Shift-Router 依赖 / 体积 / 许可 | 零依赖 / 636 kB unpacked / MIT | npm registry `dependencies` / `dist.unpackedSize` / `license` |
+| Shift-Router 月下载 | **2,110**（pi 882 + dsh 1,228） | npm `downloads/point/last-month/{pi,dsh}-shift-router`（2026-10-16→11-14） |
+| Shift-Router 依赖 / 体积 / 许可 | 零依赖 / **669 kB** unpacked / MIT | npm registry `dependencies` / `dist.unpackedSize` / `license` |
+| Paradee-zh | 8.46 MB int8 / 7.885M / 33.2× 1T / 6/6 / 3/5 / 0.22 MOS | `paradee-zh` README + ROADMAP + baseline manifest（内部，未开源） |
+| OpenTTD agent | 8–20% 功效 / 70% 无交付 / 0 盈利策略 / MIT | `openttd-agent` README + SPEC（公开仓库） |
 
 - **Karpathy LLM Wiki 仓库已从 `green-dalii` 迁至 `GD4AI`**（旧链 301，勿再用旧地址）；官方站 llmwiki.greenerai.top
-- `~409 kB`（packagephobia 口径）**无法核验，已废弃**；改用在 npm registry 可直接查的 636 kB unpacked
-- 组织链接 `https://github.com/green-dalii` 仍有效（user 账号，52 repos）
+- `~409 kB`（packagephobia 口径）**无法核验，已废弃**；改用在 npm registry 可直接查的 669 kB unpacked
+- 组织链接 `https://github.com/green-dalii` 仍有效（user 账号）
 
 ## 7. 验收清单
 
 - [ ] `pnpm build` 通过；`pnpm typecheck` = 0 errors / 0 warnings / 0 hints
-- [ ] **展示词汇法全检（§0）**：无 Trust/Judge 展示词；口号作为独立口号仅 H1 + ogTitle 两处（Thesis I 标题即口号第一行，为论点主场，不计入）；品类句在 meta/footer 一致；无一人公司暗示
+- [ ] **展示词汇法全检（§0）**：无 Trust/Judge 展示词；口号作为独立口号仅 H1 + ogTitle 两处（Hero H1 即口号第一行，为品牌主场，不计入）；品类句在 meta/footer 一致；一人公司直说，但不作生活方式卖点
 - [ ] **重复定律抽查**：任一论点全文完整展开仅一次；无比喻复用
 - [ ] 中英双字典术语一致（知/品/行 ↔ Know/Taste/Do）；zh 逐句朗读无翻译腔
-- [ ] Thesis 结构 = I–IV + 收束项（收束项用规则线记号，不用序号）
+- [ ] How 结构 = 5 段 loop + 4 步方法；Work = 4 卡 + 1 个轻量条目
 - [ ] HeroStack：三行 + 注解，无徽章、无 legend、无杠杆仪表；产品名不进 Hero
 - [ ] **实物可溯源**：Translation / SessionLog 的每一行都能在项目 README 里对上原文
 - [ ] **回执可发现**：每个回执都有可见的文字或记号提示，`aria-label` 可读
@@ -284,4 +286,4 @@ Thesis 编号为 I–IV + 收束项；收束项不用第五个序号，改用一
 - [ ] **Blog 路由**：`/blog/`、`/zh/blog/`、两篇文章页、两个 RSS 均 200；文章页 canonical / hreflang / `og:type=article` 正确
 - [ ] **Blog 结构化数据**：文章页 JSON-LD = Organization / WebSite / BlogPosting / BreadcrumbList（不混入产品实体）
 - [ ] **Blog 排版**：`.prose-blog` 阅读栏宽 36rem；中文标题走 PingFang（不是宋体）；TOC 锚点可用；390 / 768 / 1024 / 1440 无横向溢出
-- [ ] **Blog 内容**：中英同名文件配对；中文不是逐句翻译；产品名只出现在「头两个工具」证据节（含第三个非产品手册）；不复述口号、无 Trust/Judge 展示词
+- [ ] **Blog 内容**：中英同名文件配对；中文不是逐句翻译；产品名只出现在 Work 证据节（TTS / OpenTTD / Wiki / Router）；不复述口号、无 Trust/Judge 展示词

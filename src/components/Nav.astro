@@ -20,12 +20,11 @@ const isBlog =
 const root = isZh ? '/zh' : '';
 
 /* 首页用页内锚点；其他页面必须回到对应语言首页再定位，
-   否则 /blog/ 上的 #thesis 会变成「当前页找不到的锚点」。 */
+   否则 /blog/ 上的 #how 会变成「当前页找不到的锚点」。 */
 const links = [
-  { href: isHome ? '#thesis' : `${root}/#thesis`, label: dict.nav.thesis, id: '#thesis' },
-  { href: isHome ? '#proof' : `${root}/#proof`, label: dict.nav.proof, id: '#proof' },
+  { href: isHome ? '#how' : `${root}/#how`, label: dict.nav.how, id: '#how' },
+  { href: isHome ? '#proof' : `${root}/#proof`, label: dict.nav.work, id: '#proof' },
   { href: isHome ? '#organism' : `${root}/#organism`, label: dict.nav.organism, id: '#organism' },
-  { href: isHome ? '#road' : `${root}/#road`, label: dict.nav.road, id: '#road' },
   { href: `${root}/blog/`, label: dict.nav.blog, id: null },
 ];
 ---

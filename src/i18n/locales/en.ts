@@ -1,7 +1,7 @@
 import type { Dict } from './types';
 
 /** 所有回执的核对日期 —— 每次改数字必须同步改这里 */
-const VERIFIED = '2026-11-03';
+const VERIFIED = '2026-11-15';
 const STATS_STREAM =
   'https://cdn.jsdelivr.net/gh/obsidianmd/obsidian-releases@master/community-plugin-stats.json';
 const GH_WIKI = 'https://api.github.com/repos/GD4AI/obsidian-llm-wiki';
@@ -13,7 +13,7 @@ export const en: Dict = {
       'An AI-native company of one, building AI products end to end — model, agent, interface, deployment — with the receipts.',
     ogTitle: 'Intelligence is no longer scarce. Leverage is the new company.',
     ogDescription:
-      'A few people, instruments they built themselves, and every figure on this site traced to its source.',
+      'One person, instruments built on the job, and every figure on this site traced to its source.',
   },
 
   notFound: {
@@ -34,10 +34,9 @@ export const en: Dict = {
   },
 
   nav: {
-    thesis: 'Why',
-    proof: 'Practice',
+    how: 'How',
+    work: 'Work',
     organism: 'About',
-    road: 'Next',
     blog: 'Blog',
     github: 'GitHub',
     githubHref: 'https://github.com/green-dalii',
@@ -49,10 +48,10 @@ export const en: Dict = {
     h1a: 'Intelligence is no longer scarce.',
     h1b: 'Leverage is the new company.',
     sub: 'One person, building AI products end to end — research, design, build, ship, verify — and showing the receipts.',
-    ctaPrimary: "See what we've built",
-    ctaPrimaryHref: '#proof',
-    ctaSecondary: 'Our code on GitHub',
-    ctaSecondaryHref: 'https://github.com/green-dalii',
+    ctaPrimary: 'Start a project',
+    ctaPrimaryHref: 'mailto:hi@greenerai.top',
+    ctaSecondary: 'See the work',
+    ctaSecondaryHref: '#proof',
     stackCaption: 'Three things a model cannot have.',
     footnote: 'Made by the person who uses them.',
   },
@@ -81,11 +80,33 @@ export const en: Dict = {
       ],
       caption: 'Excerpt from the project README, icons removed.',
     },
+    model: {
+      label: 'One model',
+      rows: [
+        { k: 'teacher', v: '82M params' },
+        { k: 'student', v: '7.885M params · 8.46 MB int8' },
+        { k: 'release', v: '6/6 checks' },
+        { k: 'evaluation', v: '3/5 · two failures on record' },
+        { k: 'gap', v: '0.22 MOS, zh vs teacher' },
+      ],
+      caption: 'From the internal model card. Not open yet.',
+    },
+    harness: {
+      label: 'One loop',
+      rows: [
+        { k: 'model', v: 'a slow language model' },
+        { k: 'tools', v: 'facts · mechanisms · protocol' },
+        { k: 'game', v: 'a live simulation, no pause' },
+        { k: 'rule', v: "the strategy is the model's" },
+        { k: 'run', v: 'every run keeps its savegame' },
+      ],
+      caption: 'From the project README.',
+    },
     ledger: {
       claim: 'Three numbers you can check without taking our word for it.',
       items: [
-        { value: '67,153', label: 'installs' },
-        { value: '2,293', label: 'npm downloads a month' },
+        { value: '71,371', label: 'installs' },
+        { value: '2,110', label: 'npm downloads a month' },
         { value: '0', label: 'runtime dependencies' },
       ],
       note: 'each one opens into a receipt',
@@ -139,11 +160,50 @@ export const en: Dict = {
     ],
   },
 
+  how: {
+    eyebrow: 'How we work',
+    heading: 'One person runs the whole loop.',
+    sub: 'Most teams hand you a slice. We run research, design, build, ship, and verify — with no handoffs between them.',
+    stages: [
+      {
+        name: 'Research',
+        body:
+          'What is actually possible? A model that has to fit on a device; an agent that has to act in a live system.',
+      },
+      {
+        name: 'Design',
+        body: 'What should exist? A page, a rejected draft, and a reason. Taste is not a tool.',
+      },
+      {
+        name: 'Build',
+        body:
+          'Make the smallest end-to-end slice that can be tested. If it cannot run, it is not a demo.',
+      },
+      {
+        name: 'Ship',
+        body:
+          'Put it where the user is: a site, a binary, a plugin. Deployment is part of the design.',
+      },
+      {
+        name: 'Verify',
+        body: 'Can a stranger check it? Gates, receipts, and the failures we left in.',
+      },
+    ],
+    methodLabel: 'The method',
+    methodSteps: [
+      { name: 'Claim', body: 'Write down what will be true when this works.' },
+      { name: 'Gate', body: 'Set a number that is allowed to fail before the build starts.' },
+      { name: 'Build', body: 'Ship the smallest end-to-end slice that can produce the number.' },
+      { name: 'Receipt', body: 'Publish the result, including the failure.' },
+    ],
+    loopNote: '↺ back to research',
+  },
+
   practice: {
-    eyebrow: 'Practice',
-    heading: 'The beliefs, in practice.',
+    eyebrow: 'Work',
+    heading: 'Selected work.',
     sub:
-      'This is where the thesis gets tested: what we have shipped, open where it can be. Each figure traces to an endpoint, a field, and a command you can run.',
+      'Instances of the loop: a model, an agent, a knowledge tool, a router. The numbers are evidence, not the point.',
     evidenceLabel: 'Evidence',
     receiptUi: {
       open: 'Show receipt',
@@ -156,16 +216,58 @@ export const en: Dict = {
     },
     cards: [
       {
-        tag: 'Know',
+        tag: 'Research',
+        title: 'Paradee-zh',
+        subtag: 'On-device TTS · in progress',
+        flow: '82M teacher → 7.885M student → 8.46 MB int8',
+        body:
+          'A bilingual voice model small enough to live inside a product. It reads Chinese, English, and the two mixed in one sentence. The release check passes 6/6; the broader evaluation is 3/5, and the two failures are on the record. Chinese naturalness is 0.22 MOS below the teacher. Not open yet.',
+        stats: [
+          { value: '8.46', label: 'MB, int8' },
+          { value: '33.2×', label: 'real time, one CPU thread' },
+          { value: '6/6', label: 'release checks' },
+        ],
+        cta: 'Read the argument',
+        href: '/blog/lever-not-headcount/',
+      },
+      {
+        tag: 'Build',
+        title: 'OpenTTD agent',
+        subtag: 'LLM agent harness · research',
+        flow: 'Facts and tools → a live simulation',
+        body:
+          'A slow language model playing a continuous simulation. The harness gives it facts, mechanisms, and a protocol; the strategy is the model’s. Experiments are pre-registered, power is reported (8–20%), and about 70% of 500-second runs deliver nothing. No profitable policy yet. MIT.',
+        stats: [
+          { value: '8–20%', label: 'statistical power, earlier A/B' },
+          { value: '70%', label: '500s runs with no delivery' },
+        ],
+        claims: [
+          {
+            text: 'MIT',
+            receipt: {
+              source: 'GitHub REST API',
+              endpoint: 'https://github.com/green-dalii/openttd-agent',
+              key: 'license.spdx_id',
+              fetched: VERIFIED,
+              verify: 'curl -s https://api.github.com/repos/green-dalii/openttd-agent | jq -r .license.spdx_id',
+            },
+          },
+        ],
+        cta: 'Source on GitHub',
+        href: 'https://github.com/green-dalii/openttd-agent',
+      },
+      {
+        tag: 'Knowledge',
         title: 'Karpathy LLM Wiki',
+        subtag: 'Obsidian plugin',
         flow: 'Your notes → connected pages → answers with sources attached',
         body:
           'A plugin for Obsidian. Once it is installed, you can question your own notes directly — every answer links back to the note it came from, and the whole thing runs inside your vault.',
         stats: [
           {
-            value: '67,153',
+            value: '71,371',
             label: 'downloads',
-            countTo: 67153,
+            countTo: 71371,
             receipt: {
               source: 'Obsidian community plugin stats',
               endpoint: STATS_STREAM,
@@ -175,9 +277,9 @@ export const en: Dict = {
             },
           },
           {
-            value: '768',
+            value: '794',
             label: 'stars',
-            countTo: 768,
+            countTo: 794,
             receipt: {
               source: 'GitHub REST API',
               endpoint: 'https://github.com/GD4AI/obsidian-llm-wiki',
@@ -215,7 +317,7 @@ export const en: Dict = {
         href: 'https://github.com/GD4AI/obsidian-llm-wiki',
       },
       {
-        tag: 'Do',
+        tag: 'Routing',
         title: 'Shift-Router',
         subtag: 'Runs on Pi and DeepSeek Harness',
         flow: 'Cheap model by default → strong model when it counts',
@@ -223,9 +325,9 @@ export const en: Dict = {
           'One message, one model — and the default is usually the wrong one. Shift-Router reads each turn before it is sent: routine work stays on the cheap model, and the strong one only sees the turns that need it. If a provider stops answering mid-task, the next attempt goes to another model and the task keeps running.',
         stats: [
           {
-            value: '2,293',
+            value: '2,110',
             label: 'npm downloads / month',
-            countTo: 2293,
+            countTo: 2110,
             receipt: {
               source: 'npm downloads API — both implementations',
               endpoint: 'https://api.npmjs.org/downloads/point/last-month/pi-shift-router',
@@ -248,7 +350,7 @@ export const en: Dict = {
             },
           },
           {
-            text: '636 kB unpacked',
+            text: '669 kB unpacked',
             receipt: {
               source: 'npm registry dist',
               endpoint: 'https://www.npmjs.com/package/pi-shift-router',
@@ -288,6 +390,7 @@ export const en: Dict = {
     body: [
       'No layers, no handoffs. One person doing the work of a small department, with instruments picking up the rest.',
       'We are not forecasting how companies will be organised in five years. We are running one version of the answer now.',
+      'We are not hiring. The next step is instrumenting, not adding people.',
     ],
     tracks: [
       { name: 'Greener-Dalii', role: 'The AI-native track' },
@@ -348,20 +451,13 @@ export const en: Dict = {
   },
 
   open: {
-    eyebrow: 'Open',
-    heading: 'Take it apart.',
+    eyebrow: 'Work with us',
+    heading: 'Bring the whole loop.',
     body:
-      'The code is open source, so run it. Every figure has a receipt, so check it. And if you are building something adjacent — or you want to build in the same direction — write to us. One of us answers.',
-    cta1: 'Karpathy LLM Wiki',
-    cta1Href: 'https://github.com/GD4AI/obsidian-llm-wiki',
-    cta2: 'Shift-Router',
-    cta2Href: 'https://shiftrouter.greenerai.top',
-    cta3: 'Our GitHub',
-    cta3Href: 'https://github.com/green-dalii',
-    cta4: 'DSH Plugin Dev Skill',
-    cta4Href: 'https://github.com/green-dalii/dsh-plugin-dev-skill',
+      'If you are building an AI product and want one person to take it from research to deployment — model, agent, interface, verification — write to us. A small number of projects at a time. Start with a sentence about what done means.',
+    secondary: { label: 'See the work first', href: '#proof' },
     email: { label: 'Write to us', href: 'mailto:hi@greenerai.top' },
-    note: 'Apache-2.0 · MIT',
+    note: 'One person. No handoffs.',
   },
 
   footer: {
@@ -372,11 +468,13 @@ export const en: Dict = {
     github: 'GitHub',
     studio: 'Design Studio',
     email: 'hi@greenerai.top',
+    investors: 'For investors',
     projects: {
       label: 'Projects',
       items: [
         { name: 'Karpathy LLM Wiki', href: 'https://llmwiki.greenerai.top' },
         { name: 'Shift-Router', href: 'https://shiftrouter.greenerai.top' },
+        { name: 'OpenTTD Agent', href: 'https://github.com/green-dalii/openttd-agent' },
         { name: 'DSH Plugin Dev Skill', href: 'https://github.com/green-dalii/dsh-plugin-dev-skill' },
         { name: 'Diflowy', href: 'https://diflowy.greenerai.top' },
         { name: 'd2l-note', href: 'https://github.com/green-dalii/d2l-note' },

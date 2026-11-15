@@ -9,6 +9,7 @@ interface Props {
 const { langHrefs } = Astro.props;
 const dict = getDict(Astro.currentLocale);
 const blogHref = Astro.currentLocale === 'zh' ? '/zh/blog/' : '/blog/';
+const investorsHref = Astro.currentLocale === 'zh' ? '/zh/investors/' : '/investors/';
 ---
 
 <footer>
@@ -45,6 +46,10 @@ const blogHref = Astro.currentLocale === 'zh' ? '/zh/blog/' : '/blog/';
           <a
             class="link-underline t-note text-muted transition-colors duration-200 hover:text-primary"
             href={`mailto:${dict.footer.email}`}>{dict.footer.email}</a
+          >
+          <a
+            class="link-underline t-note text-muted/80 transition-colors duration-200 hover:text-primary"
+            href={investorsHref}>{dict.footer.investors}</a
           >
         </div>
 

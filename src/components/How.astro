@@ -1,0 +1,71 @@
+---
+import { getDict } from '../i18n';
+const h = getDict(Astro.currentLocale).how;
+---
+
+<section id="how" class="bg-paper pt-24 pb-20 md:pt-28 md:pb-24">
+  <span id="thesis" class="sr-only" aria-hidden="true"></span>
+
+  <div class="container-site">
+    <div class="max-w-[38rem]">
+      <span class="eyebrow block" data-reveal>{h.eyebrow}</span>
+      <h2 class="t-h2 mt-5 text-ink" data-reveal data-reveal-delay="80">{h.heading}</h2>
+      <p class="t-body mt-5 text-ink/80" data-reveal data-reveal-delay="160">{h.sub}</p>
+    </div>
+
+    <ol class="mt-14 border-t border-rule-strong md:mt-16">
+      {
+        h.stages.map((stage, i) => (
+          <li
+            class="grid gap-3 border-b border-rule py-6 md:grid-cols-12 md:gap-8 md:py-8"
+            data-reveal
+            data-reveal-delay={i * 60}
+          >
+            <div class="flex items-baseline gap-4 md:col-span-4">
+              <span class="mono-label text-muted" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 class="stage-name text-ink">{stage.name}</h3>
+            </div>
+            <p class="t-body text-ink/80 md:col-span-7 md:col-start-6">{stage.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="mono-label mt-4 text-right text-muted" data-reveal>{h.loopNote}</p>
+
+    <div class="mt-16 md:mt-20">
+      <h3 class="mono-label text-muted" data-reveal>{h.methodLabel}</h3>
+      <div class="mt-7 grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          h.methodSteps.map((step, i) => (
+            <div class="border-t border-rule pt-4" data-reveal data-reveal-delay={i * 60}>
+              <div class="flex items-baseline gap-3">
+                <span class="mono-label text-primary">{String(i + 1).padStart(2, '0')}</span>
+                <h4 class="text-[0.95rem] font-medium text-ink">{step.name}</h4>
+              </div>
+              <p class="t-note mt-2 text-muted">{step.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <span id="road" class="sr-only" aria-hidden="true"></span>
+</section>
+
+<style>
+  .stage-name {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+  @media (min-width: 768px) {
+    .stage-name {
+      font-size: 1.85rem;
+    }
+  }
+</style>

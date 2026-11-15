@@ -66,15 +66,15 @@ export interface Dict {
   brand: { homeHref: string };
   langSwitch: { label: string };
   nav: {
-    thesis: string;
-    proof: string;
+    how: string;
+    work: string;
     organism: string;
-    road: string;
     blog: string;
     github: string;
     githubHref: string;
     menuLabel: string;
   };
+
   hero: {
     eyebrow: string;
     h1a: string;
@@ -111,6 +111,19 @@ export interface Dict {
       lines: { text: string; tag: string }[];
       caption: string;
     };
+
+    /** 模型卡（TTS 项目内部记录；尚无公开仓库） */
+    model: {
+      label: string;
+      rows: { k: string; v: string }[];
+      caption: string;
+    };
+    /** Agent harness 的三行结构（源自 openttd-agent README） */
+    harness: {
+      label: string;
+      rows: { k: string; v: string }[];
+      caption: string;
+    };
     /** 满宽数字带：三个带凭据的真实数字 */
     ledger: {
       claim: string;
@@ -136,6 +149,16 @@ export interface Dict {
       synthesis?: boolean;
     }[];
   };
+  how: {
+    eyebrow: string;
+    heading: string;
+    sub: string;
+    stages: { name: string; body: string }[];
+    methodLabel: string;
+    methodSteps: { name: string; body: string }[];
+    loopNote: string;
+  };
+
   practice: {
     eyebrow: string;
     heading: string;
@@ -226,18 +249,11 @@ export interface Dict {
     eyebrow: string;
     heading: string;
     body: string;
-    cta1: string;
-    cta1Href: string;
-    cta2: string;
-    cta2Href: string;
-    cta3: string;
-    cta3Href: string;
-    cta4: string;
-    cta4Href: string;
-    /** 写信入口（mailto，真实可达） */
+    secondary: { label: string; href: string };
     email: { label: string; href: string };
     note: string;
   };
+
   footer: {
     tagline: string;
     connectLabel: string;
@@ -247,6 +263,8 @@ export interface Dict {
     studio: string;
     /** 邮箱（mailto 直显地址） */
     email: string;
+    /** 低调入口：给投资人 */
+    investors: string;
     /** 项目链接带（diflowy / d2l-note 在此，不占主叙事） */
     projects: { label: string; items: { name: string; href: string }[] };
     rights: string;

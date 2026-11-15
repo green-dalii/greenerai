@@ -3,7 +3,7 @@
 > Intelligence is no longer scarce. Leverage is the new company.
 > 智力不再稀缺。拼的不再是人头，是杠杆。
 
-Greener-Dalii (格润达理) company site. We turn what you know into leverage — a small team with company-scale reach, every tool open source, every number public.
+Greener-Dalii (格润达理) company site. We turn what you know into leverage — one person, two practices, a stack of instruments; most tools open source, every publishable number traced.
 
 - **Live site**: https://greenerai.top/
 - **中文站**: https://greenerai.top/zh/
@@ -43,12 +43,14 @@ pnpm build && sh scripts/check-scope.sh  # scope law check
 
 | Number | Authoritative source |
 |---|---|
-| Karpathy LLM Wiki — 67,153 downloads | `obsidianmd/obsidian-releases` `community-plugin-stats.json` (`karpathywiki.downloads`) |
-| Karpathy LLM Wiki — 768 ★ | GitHub API |
-| Shift-Router — 2,293 downloads/month (pi 685 + dsh 1,608) | `api.npmjs.org/downloads/point/last-month/{pi,dsh}-shift-router` |
-| Shift-Router — 0 deps / 636 kB unpacked | npm registry `dependencies` / `dist.unpackedSize` |
+| Karpathy LLM Wiki — 71,371 downloads | `obsidianmd/obsidian-releases` `community-plugin-stats.json` (`karpathywiki.downloads`) |
+| Karpathy LLM Wiki — 794 ★ | GitHub API |
+| Shift-Router — 2,110 downloads/month (pi 882 + dsh 1,228) | `api.npmjs.org/downloads/point/last-month/{pi,dsh}-shift-router` |
+| Shift-Router — 0 deps / 669 kB unpacked | npm registry `dependencies` / `dist.unpackedSize` |
+| Paradee-zh — 8.46 MB / 33.2× 1T / 6/6 | `paradee-zh` README + ROADMAP + baseline manifest (internal) |
+| OpenTTD agent — 8–20% power / 70% no delivery | `openttd-agent` README + SPEC |
 
-Numbers are build-time constants in the dictionaries. Change them only after re-checking the source above. Last verified: 2026-11-03.
+Numbers are build-time constants in the dictionaries. Change them only after re-checking the source above. Last verified: 2026-11-15.
 
 ## Layout
 
@@ -62,11 +64,14 @@ src/
   layouts/BlogIndexLayout.astro    Blog masthead + entry list
   layouts/BlogPostLayout.astro     Post header / TOC / prose / author / share
   lib/blog.ts                      Reading time, dates, paths, sorting
-  components/                      Hero / Thesis / Proof / Organism / Road / Open
+  components/                      Hero / How / Proof / Organism / Open
+                                   ProofCard / ModelCard / HarnessFlow / Ledger
                                    Nav / Footer / Brand / LanguageSwitch
   components/blog/                 PostRow / TableOfContents / ShareLinks / AuthorCard
   pages/index.astro                EN homepage (/)
   pages/zh/index.astro             ZH homepage (/zh/)
+  pages/investors.astro            EN quiet investor letter (/investors/)
+  pages/zh/investors.astro         ZH quiet investor letter (/zh/investors/)
   pages/blog/{index,[slug]}.astro  EN blog (/blog/)
   pages/zh/blog/{index,[slug]}.astro  ZH blog (/zh/blog/)
   pages/rss.xml.ts                 EN RSS; zh/rss.xml.ts for ZH

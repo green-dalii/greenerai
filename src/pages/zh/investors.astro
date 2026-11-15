@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const alternates = { en: '/investors/', zh: '/zh/investors/' };
+---
+
+<Base
+  title="给投资人 · 格润达理"
+  description="公司作为实验：一个人、一套工具，跑完一个部门曾经要跑的流程。"
+  alternates={alternates}
+  langHrefs={alternates}
+  includeProductLd={false}
+>
+  <section class="bg-paper">
+    <article class="container-site pt-24 pb-24 md:pt-32 md:pb-32">
+      <div class="mx-auto max-w-[36rem]">
+        <span class="eyebrow block" data-reveal>给投资人</span>
+        <h1 class="t-statement mt-5 text-ink" data-reveal data-reveal-delay="60">
+          公司本身就是实验。
+        </h1>
+
+        <p class="t-lead mt-7 text-ink/85" data-reveal data-reveal-delay="120">
+          格润达理是一个人，加一套工具。我们要证明的不是「一个人更便宜」，而是：成本、延迟和
+          真相的损耗，大多发生在交接上；一家公司可以不靠交接，跑完整条流程。
+        </p>
+
+        <div class="mt-8 space-y-5">
+          <p class="t-body text-ink/80" data-reveal data-reveal-delay="180">
+            这条流程是研究、设计、构建、上线、验证。多数公司只占一段，把活交出去；我们五段都
+            自己跑，中间不交接。证据是作品：一个压到 8.46 MB 的中英双语语音模型，一个在实时
+            模拟里行动的 agent harness，一件 71,371 次下载的知识工具，一个每月 2,110 次下载
+            的路由。方法是公开的：声称、门、构建、回执——包括失败的实验。
+          </p>
+          <p class="t-body text-ink/80" data-reveal data-reveal-delay="240">
+            这是一个结构性判断。如果流程能由一个人跑，公司的最小规模会缩小；如果流程能被重复，
+            公司的单位经济会变。下一个证明不是更大的团队，是别人也能接手的流程，以及自带出处
+            的作品。
+          </p>
+        </div>
+
+        <div class="mt-12 border-t border-rule pt-6" data-reveal data-reveal-delay="300">
+          <span class="mono-label text-muted">不融资</span>
+          <p class="t-note mt-2 text-muted">
+            我们目前不融资。如果这也是你的判断，写信给
+            <a class="link-underline text-primary" href="mailto:hi@greenerai.top">hi@greenerai.top</a>。
+          </p>
+        </div>
+      </div>
+    </article>
+  </section>
+</Base>

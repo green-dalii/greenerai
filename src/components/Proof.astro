@@ -5,9 +5,11 @@ import Ledger from './Ledger.astro';
 const p = getDict(Astro.currentLocale).practice;
 const cards = p.cards;
 const ordinals = ['01', '02', '03', '04'];
+const artifacts = ['model', 'harness', 'translation', 'session'] as const;
 ---
 
 <section id="proof" class="bg-paper pt-14 pb-0 md:pt-16">
+  <span id="work" class="sr-only" aria-hidden="true"></span>
   <div class="container-site">
     <div class="max-w-[34rem]">
       <span class="eyebrow block" data-reveal>{p.eyebrow}</span>
@@ -24,7 +26,7 @@ const ordinals = ['01', '02', '03', '04'];
             evidenceLabel={p.evidenceLabel}
             ui={p.receiptUi}
             revealDelay={i * 100}
-            artifact={i === 0 ? 'translation' : i === 1 ? 'session' : undefined}
+            artifact={artifacts[i]}
           />
         ))
       }

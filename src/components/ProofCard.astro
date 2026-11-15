@@ -3,6 +3,8 @@ import type { ProofCardData } from '../i18n/locales/types';
 import Receipt from './Receipt.astro';
 import Translation from './Translation.astro';
 import SessionLog from './SessionLog.astro';
+import ModelCard from './ModelCard.astro';
+import HarnessFlow from './HarnessFlow.astro';
 
 interface Props {
   card: ProofCardData;
@@ -19,7 +21,7 @@ interface Props {
   };
   revealDelay?: number;
   /** 实物：这一张卡对应的、可溯源的产品实物 */
-  artifact?: 'translation' | 'session';
+  artifact?: 'translation' | 'session' | 'model' | 'harness';
 }
 
 const { card, ordinal, evidenceLabel, ui, revealDelay = 0, artifact } = Astro.props;
@@ -61,7 +63,15 @@ const { card, ordinal, evidenceLabel, ui, revealDelay = 0, artifact } = Astro.pr
       {
         artifact && (
           <div class="mt-7 max-w-[33rem]">
-            {artifact === 'translation' ? <Translation /> : <SessionLog />}
+            {artifact === 'translation' ? (
+                <Translation />
+              ) : artifact === 'session' ? (
+                <SessionLog />
+              ) : artifact === 'model' ? (
+                <ModelCard />
+              ) : (
+                <HarnessFlow />
+              )}
           </div>
         )
       }
@@ -98,7 +108,7 @@ const { card, ordinal, evidenceLabel, ui, revealDelay = 0, artifact } = Astro.pr
       )
     }
 
-    <div class="mt-10 md:mt-auto md:pt-10">
+    <div class={card.claims && card.claims.length >= 2 ? 'mt-10 md:mt-auto md:pt-10' : 'mt-10 md:mt-12'}>
       {
         card.claims && card.claims.length > 0 && (
           <ul class="space-y-3.5 border-t border-rule pt-6">
@@ -113,11 +123,11 @@ const { card, ordinal, evidenceLabel, ui, revealDelay = 0, artifact } = Astro.pr
 
       <a
         href={card.href}
-        target="_blank"
-        rel="noreferrer"
+        target={card.href.startsWith('http') ? '_blank' : undefined}
+        rel={card.href.startsWith('http') ? 'noreferrer' : undefined}
         class="link-underline t-note mt-8 inline-block font-medium text-primary"
       >
-        {card.cta} ↗
+        {card.cta} {card.href.startsWith('http') ? '↗' : '→'}
       </a>
     </div>
   </div>

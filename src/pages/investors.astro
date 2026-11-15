@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+
+const alternates = { en: '/investors/', zh: '/zh/investors/' };
+---
+
+<Base
+  title="For investors · Greener-Dalii"
+  description="The company as an experiment: one person, a set of instruments, and the loop a department used to run."
+  alternates={alternates}
+  langHrefs={alternates}
+  includeProductLd={false}
+>
+  <section class="bg-paper">
+    <article class="container-site pt-24 pb-24 md:pt-32 md:pb-32">
+      <div class="mx-auto max-w-[36rem]">
+        <span class="eyebrow block" data-reveal>For investors</span>
+        <h1 class="t-statement mt-5 text-ink" data-reveal data-reveal-delay="60">
+          The company is the experiment.
+        </h1>
+
+        <p class="t-lead mt-7 text-ink/85" data-reveal data-reveal-delay="120">
+          Greener-Dalii is one person and a set of instruments. The claim is not that one person is
+          cheaper than a team. It is that the handoffs are where the cost, the delay, and the loss of
+          truth live — and that a firm can now run the whole loop without them.
+        </p>
+
+        <div class="mt-8 space-y-5">
+          <p class="t-body text-ink/80" data-reveal data-reveal-delay="180">
+            The loop is research, design, build, ship, verify. Most companies own a slice of it and
+            hand the work across; we run all five stages with no handoffs. The evidence is the work:
+            a bilingual voice model compressed to 8.46 MB, an agent harness for a live simulation, a
+            knowledge tool with 71,371 downloads, a router with 2,110 monthly downloads. The method
+            is public: claim, gate, build, receipt — including the experiments that failed.
+          </p>
+          <p class="t-body text-ink/80" data-reveal data-reveal-delay="240">
+            The bet is structural. If the loop can be run by one person, the minimum viable company
+            shrinks. If it can be repeated, the unit economics of the firm change. The next proof is
+            not a bigger team. It is a loop someone else can pick up, and work that carries its own
+            evidence.
+          </p>
+        </div>
+
+        <div class="mt-12 border-t border-rule pt-6" data-reveal data-reveal-delay="300">
+          <span class="mono-label text-muted">No raise</span>
+          <p class="t-note mt-2 text-muted">
+            We are not raising. If this is your thesis, write to
+            <a class="link-underline text-primary" href="mailto:hi@greenerai.top">hi@greenerai.top</a>.
+          </p>
+        </div>
+      </div>
+    </article>
+  </section>
+</Base>

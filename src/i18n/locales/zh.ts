@@ -1,7 +1,7 @@
 import type { Dict } from './types';
 
 /** 所有回执的核对日期 —— 每次改数字必须同步改这里 */
-const VERIFIED = '2026-11-03';
+const VERIFIED = '2026-11-15';
 const STATS_STREAM =
   'https://cdn.jsdelivr.net/gh/obsidianmd/obsidian-releases@master/community-plugin-stats.json';
 const GH_WIKI = 'https://api.github.com/repos/GD4AI/obsidian-llm-wiki';
@@ -12,7 +12,7 @@ export const zh: Dict = {
     description:
       '一个人，把 AI 产品从研究、设计、构建、上线一直做到验证，每一步都留回执。',
     ogTitle: '智力不再稀缺。拼的不再是人头，是杠杆。',
-    ogDescription: '几个人，自己的工具，网站上每个数字都写着出处。',
+    ogDescription: '一个人，自己造的工具，网站上每个数字都写着出处。',
   },
 
   notFound: {
@@ -33,10 +33,9 @@ export const zh: Dict = {
   },
 
   nav: {
-    thesis: '信念',
-    proof: '实践',
+    how: '怎么做',
+    work: '作品',
     organism: '我们',
-    road: '下一步',
     blog: '博客',
     github: 'GitHub',
     githubHref: 'https://github.com/green-dalii',
@@ -48,10 +47,10 @@ export const zh: Dict = {
     h1a: '智力不再稀缺。',
     h1b: '拼的不再是人头，是杠杆。',
     sub: '一个人，把 AI 产品从研究、设计、构建、上线一直做到验证——每一步都留回执。',
-    ctaPrimary: '看看我们造了什么',
-    ctaPrimaryHref: '#proof',
-    ctaSecondary: '去 GitHub 看源码',
-    ctaSecondaryHref: 'https://github.com/green-dalii',
+    ctaPrimary: '谈一个项目',
+    ctaPrimaryHref: 'mailto:hi@greenerai.top',
+    ctaSecondary: '看看做过什么',
+    ctaSecondaryHref: '#proof',
     stackCaption: '模型拿不走的三样东西',
     footnote: '做的人和使用的人，是同一个人。',
   },
@@ -80,11 +79,33 @@ export const zh: Dict = {
       ],
       caption: '摘自项目 README，一字未改。',
     },
+    model: {
+      label: '一个模型',
+      rows: [
+        { k: '教师', v: '8200 万参数' },
+        { k: '学生', v: '788.5 万参数 · 8.46 MB int8' },
+        { k: '交付', v: '6/6 检查' },
+        { k: '评测', v: '3/5 · 两条失败留在记录里' },
+        { k: '差距', v: '0.22 MOS，中文 vs 教师' },
+      ],
+      caption: '摘自内部模型卡。还没开源。',
+    },
+    harness: {
+      label: '一个 loop',
+      rows: [
+        { k: '模型', v: '一个慢语言模型' },
+        { k: '工具', v: '事实 · 机制 · 协议' },
+        { k: '游戏', v: '一个不暂停的模拟' },
+        { k: '规则', v: '策略归模型' },
+        { k: '跑局', v: '每次跑局都留存档' },
+      ],
+      caption: '摘自项目 README。',
+    },
     ledger: {
       claim: '三个数字，点开就是出处。',
       items: [
-        { value: '67,153', label: '安装量' },
-        { value: '2,293', label: 'npm 月下载' },
+        { value: '71,371', label: '安装量' },
+        { value: '2,110', label: 'npm 月下载' },
         { value: '0', label: '运行时依赖' },
       ],
       note: '每个数字都开着自己的回执',
@@ -133,10 +154,46 @@ export const zh: Dict = {
     ],
   },
 
+  how: {
+    eyebrow: '怎么做',
+    heading: '一个人跑完整条流程。',
+    sub: '多数团队交给你一段。我们跑研究、设计、构建、上线、验证——中间不交接。',
+    stages: [
+      {
+        name: '研究',
+        body: '到底什么可能？一个必须塞进设备的模型；一个必须在真实系统里行动的 agent。',
+      },
+      {
+        name: '设计',
+        body: '什么值得存在？一张纸，一版废稿，一个理由。品味不是工具。',
+      },
+      {
+        name: '构建',
+        body: '先做最小的一段端到端，能测才算。跑不起来的 demo 不算。',
+      },
+      {
+        name: '上线',
+        body: '放到用户所在的地方：一个网站、一个二进制、一个插件。部署也是设计。',
+      },
+      {
+        name: '验证',
+        body: '陌生人查得动吗？门、回执，还有我们没删的失败。',
+      },
+    ],
+    methodLabel: '方法',
+    methodSteps: [
+      { name: '声称', body: '先把「什么算成」写下来。' },
+      { name: '门', body: '动手之前，先定一个允许失败的数。' },
+      { name: '构建', body: '先做能产出这个数的最小端到端一片。' },
+      { name: '回执', body: '把结果公开，包括失败。' },
+    ],
+    loopNote: '↺ 回到研究',
+  },
+
   practice: {
-    eyebrow: '实践',
-    heading: '想法，变成能装的东西。',
-    sub: '这一节是检验：我们做出来的东西，能开的都开着。每个数字都连着接口、字段，和一条你自己能跑的命令。',
+    eyebrow: '作品',
+    heading: '做过什么。',
+    sub: '这条流程跑出来的几个例子：一个模型、一个 agent、一件知识工具、一个路由。数字是证据，不是重点。',
     evidenceLabel: '凭据',
     receiptUi: {
       open: '查看回执',
@@ -149,15 +206,55 @@ export const zh: Dict = {
     },
     cards: [
       {
-        tag: '知',
+        tag: '研究',
+        title: 'Paradee-zh',
+        subtag: '端侧 TTS · 进行中',
+        flow: '8200 万教师 → 788.5 万学生 → 8.46 MB int8',
+        body: '一个中英双语的语音模型，小到能装进产品里。中文、英文，以及一句话里混着说，都能读。交付检查 6/6 过；更大范围那轮 3/5，两条失败留在记录里。中文自然度比教师低 0.22 MOS。还没开源。',
+        stats: [
+          { value: '8.46', label: 'MB，int8' },
+          { value: '33.2×', label: '实时，单核 CPU' },
+          { value: '6/6', label: '交付检查' },
+        ],
+        cta: '读这篇',
+        href: '/zh/blog/lever-not-headcount/',
+      },
+      {
+        tag: '构建',
+        title: 'OpenTTD agent',
+        subtag: 'LLM agent harness · 研究',
+        flow: '事实和工具 → 一个实时模拟',
+        body: '一个慢模型在持续运行的模拟里行动。harness 给它事实、机制和协议；策略归模型自己。实验预注册，统计功效照写（8–20%），500 秒的跑局里大约七成什么都没运出去。目前还没有盈利策略。MIT。',
+        stats: [
+          { value: '8–20%', label: '统计功效，早先 A/B' },
+          { value: '70%', label: '500 秒跑局无交付' },
+        ],
+        claims: [
+          {
+            text: 'MIT',
+            receipt: {
+              source: 'GitHub REST API',
+              endpoint: 'https://github.com/green-dalii/openttd-agent',
+              key: 'license.spdx_id',
+              fetched: VERIFIED,
+              verify: 'curl -s https://api.github.com/repos/green-dalii/openttd-agent | jq -r .license.spdx_id',
+            },
+          },
+        ],
+        cta: 'GitHub 源码',
+        href: 'https://github.com/green-dalii/openttd-agent',
+      },
+      {
+        tag: '知识',
         title: 'Karpathy LLM Wiki',
+        subtag: 'Obsidian 插件',
         flow: '你的笔记 → 串成一张网 → 有问必答，句句带出处',
         body: '一个 Obsidian 插件。装好之后，直接问自己的笔记——每个答案都标着它出自哪一段，而且整个过程都在你自己的库里跑。',
         stats: [
           {
-            value: '67,153',
+            value: '71,371',
             label: '下载',
-            countTo: 67153,
+            countTo: 71371,
             receipt: {
               source: 'Obsidian 社区插件统计',
               endpoint: STATS_STREAM,
@@ -167,9 +264,9 @@ export const zh: Dict = {
             },
           },
           {
-            value: '768',
+            value: '794',
             label: '星标',
-            countTo: 768,
+            countTo: 794,
             receipt: {
               source: 'GitHub REST API',
               endpoint: 'https://github.com/GD4AI/obsidian-llm-wiki',
@@ -207,16 +304,16 @@ export const zh: Dict = {
         href: 'https://github.com/GD4AI/obsidian-llm-wiki',
       },
       {
-        tag: '行',
+        tag: '路由',
         title: 'Shift-Router',
         subtag: '适配 Pi 与 DeepSeek Harness',
         flow: '默认走便宜的 → 要紧处才叫贵的',
         body: '一条消息只能挑一个模型，而默认挑的那个往往挑错了。Shift-Router 在发出去之前先读一遍：常规的留在便宜模型上，真要紧的才交给强的。半路服务商不答了，它换一个模型，活接着干。',
         stats: [
           {
-            value: '2,293',
+            value: '2,110',
             label: 'npm 月下载',
-            countTo: 2293,
+            countTo: 2110,
             receipt: {
               source: 'npm 下载 API — 两个实现合计',
               endpoint: 'https://api.npmjs.org/downloads/point/last-month/pi-shift-router',
@@ -239,7 +336,7 @@ export const zh: Dict = {
             },
           },
           {
-            text: '636 kB（解包）',
+            text: '669 kB（解包）',
             receipt: {
               source: 'npm registry dist',
               endpoint: 'https://www.npmjs.com/package/pi-shift-router',
@@ -279,6 +376,7 @@ export const zh: Dict = {
     body: [
       '没有层级，也没有交接。一个人干一个小部门的活，剩下的交给工具。',
       '五年后公司长什么样，我们不下判断。我们只是先把我们这版跑起来。',
+      '我们不招人。下一步是把方法做成工具，不是加人。',
     ],
     tracks: [
       { name: '格润达理', role: 'AI 原生这条线' },
@@ -336,19 +434,13 @@ export const zh: Dict = {
   },
 
   open: {
-    eyebrow: '开放',
-    heading: '拆开看。',
-    body: '代码开源，拿去跑。数字都带回执，拿去核。如果你在做相邻的事，或者想朝同一个方向做点东西——写信给我们，会有人回。',
-    cta1: 'Karpathy LLM Wiki',
-    cta1Href: 'https://github.com/GD4AI/obsidian-llm-wiki',
-    cta2: 'Shift-Router',
-    cta2Href: 'https://shiftrouter.greenerai.top',
-    cta3: '我们的 GitHub',
-    cta3Href: 'https://github.com/green-dalii',
-    cta4: 'DSH 插件开发 Skill',
-    cta4Href: 'https://github.com/green-dalii/dsh-plugin-dev-skill',
-    email: { label: '写信给我们', href: 'mailto:hi@greenerai.top' },
-    note: 'Apache-2.0 · MIT',
+    eyebrow: '谈一个项目',
+    heading: '把整条流程交给我们。',
+    body:
+      '如果你在做 AI 产品，想一个人从研究、设计、构建、上线一直做到验证——写信给我们。一次只接少量项目。先说清楚「什么算做完」。',
+    secondary: { label: '先看看做过什么', href: '#proof' },
+    email: { label: '写信', href: 'mailto:hi@greenerai.top' },
+    note: '一个人，不交接。',
   },
 
   footer: {
@@ -359,11 +451,13 @@ export const zh: Dict = {
     github: 'GitHub',
     studio: '设计工作室',
     email: 'hi@greenerai.top',
+    investors: '给投资人',
     projects: {
       label: '项目',
       items: [
         { name: 'Karpathy LLM Wiki', href: 'https://llmwiki.greenerai.top' },
         { name: 'Shift-Router', href: 'https://shiftrouter.greenerai.top' },
+        { name: 'OpenTTD Agent', href: 'https://github.com/green-dalii/openttd-agent' },
         { name: 'DSH Plugin Dev Skill', href: 'https://github.com/green-dalii/dsh-plugin-dev-skill' },
         { name: 'Diflowy', href: 'https://diflowy.greenerai.top' },
         { name: 'd2l-note', href: 'https://github.com/green-dalii/d2l-note' },
