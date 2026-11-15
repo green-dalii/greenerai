@@ -14,6 +14,7 @@
 - **技术栈分层（内部模型）**：
   - Context（知识层 → Know·知）→ Karpathy LLM Wiki（已交付）
   - Execution（执行层 → Do·行）→ Shift-Router 系列（已交付）
+  - Tooling（造杠杆 → 工具的工具）→ dsh-plugin-dev-skill（已交付，不是产品）
   - Proof（可查证层 → 品行合一的外显）→ 研究中（Road 上只写方向，不写承诺；主题 = 让作品自己开口）
 - **叙事禁区**：不夸大（不承诺"改变人类"）、不自限（不写成"几个小工具"）；不采用大公司八股（客户 logo 墙、公司规模炫耀、VC 背书）；**不表现招人**；**不锁死产品词**（笔记/路由/Obsidian/Dify 只作注脚）；**不说"脱胎于设计工作室"**；**无产品测试**——主叙事删掉全部产品名后依然完整成立，产品只出现在 Practice 卡 / Open 入口，主叙事不得用产品充当论据（官网不是产品介绍页）。
 - **重复定律**：每个论点只在 Thesis 完整讲一次，其余章节最多一句回指；同一比喻全站最多出现一次。
@@ -21,6 +22,8 @@
   - **主语必须是公司**：Hero 及全部主叙事的第一主语是「我们（这家公司）」，**不得是产品**。
   - **产品只能以序数出现**：`the first two` /「头两个」——这个措辞本身承担「后面还有」，
     并且天然说明产品是**杠杆的产物**，不是杠杆本身。
+  - **第三件不是产品**：`dsh-plugin-dev-skill` 是造工具用的说明，在 `#proof` 以**轻量条目**出现
+    （不占旗舰卡、不放数字），措辞固定为 `Also open` /「另外」；它不参与「头两个」的计数。
   - **产品名只允许出现在 `#proof`（展品）与 `#open`（入口）**。
     Hero / Thesis / Organism / Road / Ledger 一旦出现产品名即为违规。
     检查：`grep -oE "Karpathy|Shift-Router|Obsidian" dist/index.html` 只应命中 proof + open 段。
@@ -31,16 +34,17 @@
 ## 技术栈与命令
 
 - pnpm + Astro（static output）+ TailwindCSS v4（`@tailwindcss/vite`，CSS-first tokens）
-- 字体：Instrument Serif（display）/ Inter（UI）/ JetBrains Mono（code），Google Fonts
-- 动效：GSAP + ScrollTrigger，契约在 `src/scripts/motion.ts`（data-reveal / data-reveal-delay / data-count / data-count-to / data-count-suffix / data-hero-line / data-hero-stack；尊重 prefers-reduced-motion）
+- 内容：Markdown 走 Astro Content Collections（`src/content.config.ts`，`blogEn` / `blogZh` 两个集合）
+- 字体：Instrument Serif（display）/ Inter（UI）/ JetBrains Mono（code），`@fontsource` 自托管（latin 子集）
+- 动效：GSAP + IntersectionObserver（不再使用 ScrollTrigger），契约在 `src/scripts/motion.ts`（data-reveal / data-reveal-delay / data-count / data-count-to / data-count-suffix / data-hero-line / data-hero-stack；尊重 prefers-reduced-motion）
 - i18n：Astro 内置 i18n，`defaultLocale: 'en'`（无前缀 `/`）+ `zh`（`/zh/`）；字典在 `src/i18n/locales/{en,zh}.ts`
-- 命令：`pnpm dev` / `pnpm build` / `pnpm preview` / `pnpm astro`
+- 命令：`pnpm dev` / `pnpm build` / `pnpm preview` / `pnpm typecheck` / `pnpm astro`
 
 ## 品牌与文案红线
 
 - **LOGO**：必须沿用 greenerdalii.studio 官方 `logomark.svg`（本仓库 `public/logomark.svg` 同源；Brand.astro 内联渲染）。禁止自行生成品牌标。
 - **zh.ts 文案**：必须是母语级中文，禁止翻译腔（词序生硬、'的'堆叠、英式绕弯）。写完后逐句朗读自查。
-- **导航词**：用自然人话（Why/Practice/About/Next · 信念/实践/我们/下一步），禁止生僻名词堆叠。锚点 id 保持 `#thesis #proof #organism #road` 稳定。
+- **导航词**：用自然人话（Why/Practice/About/Next/Blog · 信念/实践/我们/下一步/博客），禁止生僻名词堆叠。锚点 id 保持 `#thesis #proof #organism #road` 稳定。
 - Hero 右侧视觉为轻量状态面板（HeroStack.astro，**知/品/行**三行 + 一句话注解 + 杠杆线，**无状态徽章、无 legend**，**产品名不进 Hero**），不得替换为单个产品的终端/截图，也不得用重色/密集图形。
 
 ## 设计系统（详见 SPEC.md）
@@ -64,13 +68,35 @@
 
 ```
 src/
-  i18n/locales/{en,zh}.ts   全站文案字典（唯一文案来源，组件内不写死文案）
-  layouts/Base.astro        根布局（font、meta、nav/footer）
-  components/               Hero / Thesis / Proof / Organism / Road / Open / Nav / Footer / LanguageSwitch
-  pages/index.astro         EN 首页（无前缀）
-  pages/zh/index.astro      ZH 首页（/zh/）
-  styles/global.css         Tailwind 4 @theme tokens
+  content.config.ts           Content Collections（blogEn / blogZh）
+  content/blog/{en,zh}/       文章 Markdown；同名文件 = 同一篇的两语版本
+  i18n/locales/{en,zh}.ts     全站文案字典（唯一文案来源，组件内不写死文案）
+  layouts/Base.astro          根布局（font、meta、nav/footer）
+  layouts/BlogIndexLayout.astro / BlogPostLayout.astro
+  lib/blog.ts                 阅读时长、日期、路径、排序（页面 / RSS 共用）
+  components/                 Hero / Thesis / Proof / Organism / Road / Open / Nav / Footer / LanguageSwitch
+  components/blog/            PostRow / TableOfContents / ShareLinks / AuthorCard
+  pages/index.astro           EN 首页（无前缀）
+  pages/zh/index.astro        ZH 首页（/zh/）
+  pages/blog/index.astro      EN 文章列表
+  pages/blog/[slug].astro     EN 文章页
+  pages/zh/blog/index.astro   ZH 文章列表
+  pages/zh/blog/[slug].astro  ZH 文章页
+  pages/rss.xml.ts            英文 RSS；/zh/rss.xml.ts 中文 RSS
+  styles/global.css           Tailwind 4 @theme tokens + .prose-blog
 ```
+
+## Blog 栏目（2026-11 新增）
+
+- **路由**：`/blog/`、`/blog/[slug]/`、`/zh/blog/`、`/zh/blog/[slug]/`，另有 `/rss.xml`、`/zh/rss.xml`。
+- **内容契约**：文章只放 `src/content/blog/{en,zh}/`，不写进字典；界面文案只放字典 `blog` 命名空间。
+- **同篇配对**：两种语言用**同一个文件名**（slug）。缺译文时语言切换回退到对应语言的栏目页，不回首页。
+- **双语独立创作**：中文不是英文的逐句翻译；结构、标题、节奏各自成立（同 SPEC §0）。
+- **Scope 定律在文章里的落法**：正文主语仍是「我们（这家团队）」；产品名只出现在「头两个工具 / 我们造什么」这一节，作为证据，不作为论点本身。文章不复述口号，不出现 Trust/Judge 展示词。
+- **首篇**：`lever-not-headcount`（EN *A company is a lever, not a headcount.* / ZH《把人头换成杠杆》），2026-11-14。
+- **新增一篇的检查单**：两个语言同名文件 → `pnpm build` → `pnpm typecheck`（0/0/0）→ `pnpm build && sh scripts/check-scope.sh` → 检查 RSS / sitemap / hreflang / OG。
+- **Markdown 排版**：`.prose-blog`（`src/styles/global.css`）是唯一契约；代码块 Shiki 用 `github-light`，不要另起一套正文样式。文章 H1/引文带用衬线，正文 H2/H3 与正文同为 Inter（中文 PingFang）。
+- **目录高亮**：以视口 28% 阅读线判定当前节；桌面 rail 与移动 details 两份目录必须成组同步 `data-active`（不能只点亮其中一份）。
 
 ## 开发服务器管理（重要）
 

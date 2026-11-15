@@ -22,22 +22,63 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  /** 社交卡标题/描述默认继承首页口号；文章页传自己的 */
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  article?: {
+    publishedTime?: string;
+    modifiedTime?: string;
+    author?: string;
+    section?: string;
+    tags?: string[];
+  };
+  /** 语言配对：canonical 的 hreflang 与语言切换共用一份路径，避免两处各写一套 */
+  alternates?: { en: string; zh: string };
+  langHrefs?: { en: string; zh: string };
+  /** 追加的 JSON-LD（BlogPosting / BreadcrumbList 等） */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** 首页才输出产品结构化数据；文章页关掉，避免无关实体稀释页面主题 */
+  includeProductLd?: boolean;
+  rssHref?: string;
 }
-const { title, description, noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  noindex = false,
+  ogTitle,
+  ogDescription,
+  ogImage: ogImageProp,
+  ogType = 'website',
+  article,
+  alternates,
+  langHrefs,
+  jsonLd,
+  includeProductLd = true,
+  rssHref,
+} = Astro.props;
 
 const dict = getDict(Astro.currentLocale);
 const pageTitle = title ?? dict.meta.title;
 const pageDescription = description ?? dict.meta.description;
+const socialTitle = ogTitle ?? dict.meta.ogTitle;
+const socialDescription = ogDescription ?? dict.meta.ogDescription;
 const lang = Astro.currentLocale === 'zh' ? 'zh-CN' : 'en';
 const isZh = Astro.currentLocale === 'zh';
 
 const siteUrl = 'https://greenerai.top';
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const hreflangEn = new URL('/', Astro.site).toString();
-const hreflangZh = new URL('/zh/', Astro.site).toString();
+const altEn = new URL(alternates?.en ?? '/', Astro.site).toString();
+const altZh = new URL(alternates?.zh ?? '/zh/', Astro.site).toString();
 const ldLang = isZh ? 'zh-CN' : 'en-US';
 // 分享卡按语言各一张 —— 与站点同一套 token / 字体 / 口号渲染（源：/og-card、/zh/og-card）
-const ogImage = siteUrl + (isZh ? '/og-image-zh.jpg' : '/og-image.jpg');
+const ogImage = ogImageProp
+  ? new URL(ogImageProp, Astro.site).toString()
+  : siteUrl + (isZh ? '/og-image-zh.jpg' : '/og-image.jpg');
+const extraLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const rss = rssHref ?? (isZh ? '/zh/rss.xml' : '/rss.xml');
+const rssUrl = new URL(rss, Astro.site).toString();
 
 // JSON-LD —— 机器可读实体（LLM 引擎/GEO 关键）
 const organizationLd = {
@@ -133,45 +174,87 @@ const shiftRouterLd = productLd(
     {
       !noindex && (
         <>
-          <link rel="alternate" hreflang="en" href={hreflangEn} />
-          <link rel="alternate" hreflang="zh-CN" href={hreflangZh} />
-          <link rel="alternate" hreflang="x-default" href={hreflangEn} />
+          <link rel="alternate" hreflang="en" href={altEn} />
+          <link rel="alternate" hreflang="zh-CN" href={altZh} />
+          <link rel="alternate" hreflang="x-default" href={altEn} />
         </>
       )
     }
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={dict.blog.rssTitle}
+      href={rssUrl}
+    />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Greener-Dalii" />
-    <meta property="og:title" content={dict.meta.ogTitle} />
-    <meta property="og:description" content={dict.meta.ogDescription} />
+    <meta property="og:title" content={socialTitle} />
+    <meta property="og:description" content={socialDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={dict.meta.ogTitle} />
+    <meta property="og:image:alt" content={socialTitle} />
     <meta property="og:locale" content={isZh ? 'zh_CN' : 'en_US'} />
     <meta property="og:locale:alternate" content={isZh ? 'en_US' : 'zh_CN'} />
+    {
+      article?.publishedTime && (
+        <meta property="article:published_time" content={article.publishedTime} />
+      )
+    }
+    {
+      article?.modifiedTime && (
+        <meta property="article:modified_time" content={article.modifiedTime} />
+      )
+    }
+    {article?.author && <meta property="article:author" content={article.author} />}
+    {article?.section && <meta property="article:section" content={article.section} />}
+    {
+      article?.tags?.map((tag) => (
+        <meta property="article:tag" content={tag} />
+      ))
+    }
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@greenerdalii" />
-    <meta name="twitter:title" content={dict.meta.ogTitle} />
-    <meta name="twitter:description" content={dict.meta.ogDescription} />
+    <meta name="twitter:title" content={socialTitle} />
+    <meta name="twitter:description" content={socialDescription} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content={dict.meta.ogTitle} />
+    <meta name="twitter:image:alt" content={socialTitle} />
 
     <script type="application/ld+json" is:inline set:html={JSON.stringify(organizationLd)}></script>
     <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteLd)}></script>
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(karpathyWikiLd)}></script>
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(shiftRouterLd)}></script>
+    {
+      includeProductLd && (
+        <>
+          <script
+            type="application/ld+json"
+            is:inline
+            set:html={JSON.stringify(karpathyWikiLd)}
+          ></script>
+          <script
+            type="application/ld+json"
+            is:inline
+            set:html={JSON.stringify(shiftRouterLd)}
+          ></script>
+        </>
+      )
+    }
+    {
+      extraLd.map((ld) => (
+        <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
+      ))
+    }
 
     <!-- 注意：内容隐藏由 motion.ts 成功初始化后加上的 .motion-ready 门控。
          无 JS / 脚本失败 → 不加该类 → 内容保持可见（不会再出现整页空白）。 -->
   </head>
   <body>
-    <Nav />
+    <Nav langHrefs={langHrefs} />
     <main><slot /></main>
-    <Footer />
+    <Footer langHrefs={langHrefs} />
     <script src="../scripts/motion.ts"></script>
   </body>
 </html>

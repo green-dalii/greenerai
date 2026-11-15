@@ -10,7 +10,7 @@ export const zh: Dict = {
   meta: {
     title: '格润达理 — 我们把所知，变成杠杆',
     description:
-      '我们把所知，变成杠杆：造让几个人干得动一个部门的活的工具，自己先用。已有两个开源产品，每个数字都写着出处。',
+      '一个人，把 AI 产品从研究、设计、构建、上线一直做到验证，每一步都留回执。',
     ogTitle: '智力不再稀缺。拼的不再是人头，是杠杆。',
     ogDescription: '几个人，自己的工具，网站上每个数字都写着出处。',
   },
@@ -37,22 +37,23 @@ export const zh: Dict = {
     proof: '实践',
     organism: '我们',
     road: '下一步',
+    blog: '博客',
     github: 'GitHub',
     githubHref: 'https://github.com/green-dalii',
     menuLabel: '菜单',
   },
 
   hero: {
-    eyebrow: '一家 AI 原生的公司',
+    eyebrow: '一个人的 AI 原生公司',
     h1a: '智力不再稀缺。',
     h1b: '拼的不再是人头，是杠杆。',
-    sub: '我们造杠杆：让几个人干得动一个部门的活，造完自己先用。头两个已经开源——一个读你的笔记，一个管你的模型。',
+    sub: '一个人，把 AI 产品从研究、设计、构建、上线一直做到验证——每一步都留回执。',
     ctaPrimary: '看看我们造了什么',
     ctaPrimaryHref: '#proof',
     ctaSecondary: '去 GitHub 看源码',
     ctaSecondaryHref: 'https://github.com/green-dalii',
     stackCaption: '模型拿不走的三样东西',
-    footnote: '做的人和使用的人是同一批。',
+    footnote: '做的人和使用的人，是同一个人。',
   },
 
   evidence: {
@@ -135,7 +136,7 @@ export const zh: Dict = {
   practice: {
     eyebrow: '实践',
     heading: '想法，变成能装的东西。',
-    sub: '这一节是检验：我们先造出来的两个东西，都开源。每个数字都连着接口、字段，和一条你自己能跑的命令。',
+    sub: '这一节是检验：我们做出来的东西，能开的都开着。每个数字都连着接口、字段，和一条你自己能跑的命令。',
     evidenceLabel: '凭据',
     receiptUi: {
       open: '查看回执',
@@ -262,20 +263,28 @@ export const zh: Dict = {
         href: 'https://shiftrouter.greenerai.top',
       },
     ],
+    more: {
+      label: '另外',
+      title: 'dsh-plugin-dev-skill',
+      body:
+        '给 coding agent 的一份说明书。装上之后，它知道怎么给 DeepSeek Harness 写插件——工具、适配器、服务、事件、打包——不用每次从头讲一遍。下一件工具，能造得快一点。',
+      cta: 'GitHub 源码',
+      href: 'https://github.com/green-dalii/dsh-plugin-dev-skill',
+    },
   },
 
   organism: {
     eyebrow: '谁在做',
-    heading: '人不多，工具是自己造的。',
+    heading: '一个人，两种手艺，一套工具。',
     body: [
-      '没有层级，也不摆排场。几个人，各人管的事都比头衔大一块——剩下的交给工具。',
+      '没有层级，也没有交接。一个人干一个小部门的活，剩下的交给工具。',
       '五年后公司长什么样，我们不下判断。我们只是先把我们这版跑起来。',
     ],
     tracks: [
       { name: '格润达理', role: 'AI 原生这条线' },
       { name: '格润达理工作室', role: '设计这条线' },
     ],
-    bridge: '同一批人，两个牌子，一套做法。',
+    bridge: '同一个人，两种手艺，一套做法。',
   },
 
   road: {
@@ -284,6 +293,46 @@ export const zh: Dict = {
     sub: '你发一份东西给别人。他点开任何一句，就能看见这句出自哪份材料、后来谁改过。这就是我们接下来要做的——把这一页对数字做的事，用到作品本身。它还不存在。做出来之后，你会发现它和这些数字一样，查得动。',
     practices: ['默认就公开', '没有出处就不发', '先拿自己的活试'],
     coda: '我们起步不久。有多不久，你看得出来。',
+  },
+
+  blog: {
+    meta: {
+      title: '博客 · 格润达理',
+      description: '关于杠杆、判断，以及一个人怎么把一条流程跑完的文章。',
+    },
+    eyebrow: '博客',
+    heading: '把杠杆写清楚。',
+    intro: '写这条流程怎么跑：研究、设计、构建、上线、验证，以及哪里没跑通。',
+    aboutLabel: '关于这个栏目',
+    aboutBody:
+      '没有固定档期。有东西可看才写：一个扛住了的工具，一个后来推翻的判断，一段什么都没做成的日子。没东西的时候，这里就空着。',
+    startHere: '先看首页',
+    rss: 'RSS 订阅',
+    rssTitle: '格润达理 · 博客',
+    entry: '篇',
+    entries: '篇',
+    bilingual: '中英双语',
+    readTime: '{n} 分钟',
+    published: '发布于',
+    onThisPage: '本页',
+    anchorLabel: '本节的链接',
+    backToWriting: '全部文章',
+    alsoIn: '另有',
+    otherLanguage: 'English',
+    share: '分享',
+    copyLink: '复制链接',
+    copied: '已复制',
+    shareOnX: 'X',
+    shareOnLinkedIn: '领英',
+    shareByEmail: '邮件',
+    filedUnder: '归档于',
+    authorRole: 'AI 原生这条线',
+    authorNote: '一个人。工作室和这条线，都是我。',
+    next: '接着读',
+    nextNote: '下一篇写好了会出现在这里。RSS 是安静的订阅方式。',
+    empty: '还没发。',
+    backHome: '回首页',
+    issue: '第 {n} 篇',
   },
 
   open: {
@@ -296,6 +345,8 @@ export const zh: Dict = {
     cta2Href: 'https://shiftrouter.greenerai.top',
     cta3: '我们的 GitHub',
     cta3Href: 'https://github.com/green-dalii',
+    cta4: 'DSH 插件开发 Skill',
+    cta4Href: 'https://github.com/green-dalii/dsh-plugin-dev-skill',
     email: { label: '写信给我们', href: 'mailto:hi@greenerai.top' },
     note: 'Apache-2.0 · MIT',
   },
@@ -304,6 +355,7 @@ export const zh: Dict = {
     tagline: '我们把所知，变成杠杆。',
     connectLabel: '连接',
     langsLabel: '语言',
+    writing: '博客',
     github: 'GitHub',
     studio: '设计工作室',
     email: 'hi@greenerai.top',
@@ -312,6 +364,7 @@ export const zh: Dict = {
       items: [
         { name: 'Karpathy LLM Wiki', href: 'https://llmwiki.greenerai.top' },
         { name: 'Shift-Router', href: 'https://shiftrouter.greenerai.top' },
+        { name: 'DSH Plugin Dev Skill', href: 'https://github.com/green-dalii/dsh-plugin-dev-skill' },
         { name: 'Diflowy', href: 'https://diflowy.greenerai.top' },
         { name: 'd2l-note', href: 'https://github.com/green-dalii/d2l-note' },
       ],

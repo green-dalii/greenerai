@@ -4,8 +4,10 @@ import { getDict } from '../i18n';
 
 /* 全站唯一的双语同页：一个静态 404 要同时招呼两种语言的访客。
    文案仍走字典（components 内不写死文案），两份各取一半。 */
-const en = getDict('en').notFound;
-const zh = getDict('zh').notFound;
+const enDict = getDict('en');
+const zhDict = getDict('zh');
+const en = enDict.notFound;
+const zh = zhDict.notFound;
 ---
 
 <!--
@@ -13,7 +15,7 @@ const zh = getDict('zh').notFound;
   并返回 200 —— 即「软 404」：任何拼错的 URL 都变成首页的一份重复副本，可无限爬。
   这里必须同时给出状态码与去向。
 -->
-<Base title={en.title} description={en.body} noindex>
+<Base title={en.title} description={en.body} noindex includeProductLd={false}>
   <section class="relative overflow-hidden bg-paper-tint">
     <div class="container-site relative z-10 pt-24 pb-20 md:pt-32 md:pb-28">
       <span class="eyebrow block">{en.eyebrow}</span>
@@ -31,6 +33,12 @@ const zh = getDict('zh').notFound;
           GitHub
         </a>
       </div>
+
+      <p class="t-note mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <a class="link-underline text-primary" href="/blog/">{enDict.nav.blog}</a>
+        <span class="text-rule-strong" aria-hidden="true">·</span>
+        <a class="link-underline text-primary" href="/zh/blog/">{zhDict.nav.blog}</a>
+      </p>
 
       <p class="mono-label mt-9 text-muted">{en.note}</p>
     </div>

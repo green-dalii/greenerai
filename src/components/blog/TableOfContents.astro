@@ -1,0 +1,98 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { getDict } from '../../i18n';
+import type { BlogLocale } from '../../lib/blog';
+
+interface Props {
+  headings: MarkdownHeading[];
+  locale: BlogLocale;
+  /** `rail`：桌面侧栏；`inline`：移动端可折叠区 */
+  variant?: 'rail' | 'inline';
+}
+
+const { headings, locale, variant = 'rail' } = Astro.props;
+const dict = getDict(locale);
+const items = headings.filter((h) => h.depth === 2);
+---
+
+{
+  items.length > 0 && (
+    <nav
+      class:list={['post-toc', variant === 'inline' && 'post-toc--inline']}
+      aria-label={dict.blog.onThisPage}
+    >
+      <p class="mono-label text-muted">{dict.blog.onThisPage}</p>
+      <ol class="post-toc-list">
+        {items.map((h, i) => (
+          <li>
+            <a href={`#${h.slug}`} data-toc-link={h.slug}>
+              <span class="post-toc-index" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span>{h.text}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
+<style>
+  .post-toc-list {
+    margin-top: 0.9rem;
+    border-left: 1px solid var(--color-rule);
+  }
+  .post-toc-list a {
+    display: grid;
+    grid-template-columns: 1.35rem minmax(0, 1fr);
+    gap: 0.35rem;
+    margin-left: -1px;
+    padding: 0.42rem 0 0.42rem 0.95rem;
+    border-left: 1px solid transparent;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--color-muted);
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .post-toc-list a:hover {
+    color: var(--color-ink);
+  }
+  .post-toc-list a[data-active] {
+    color: var(--color-primary);
+    border-left-color: var(--color-primary);
+    background: color-mix(in oklab, var(--color-primary) 5%, transparent);
+    box-shadow: inset 2px 0 0 var(--color-primary);
+  }
+  .post-toc-index {
+    padding-top: 0.1em;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--color-rule-strong);
+  }
+  .post-toc-list a[data-active] .post-toc-index {
+    color: var(--color-primary);
+  }
+
+  .post-toc--inline {
+    border-top: 1px solid var(--color-rule);
+    border-bottom: 1px solid var(--color-rule);
+    padding: 1.1rem 0 1.25rem;
+  }
+  .post-toc--inline summary,
+  .post-toc--inline .mono-label {
+    cursor: default;
+  }
+
+  html[lang^='zh'] .post-toc-list a {
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+  html[lang^='zh'] .post-toc-index {
+    font-family: var(--font-sans);
+    font-size: 10px;
+  }
+</style>

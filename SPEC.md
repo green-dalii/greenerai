@@ -61,13 +61,23 @@
 1. **Hero** — 口号两行 + 时代副句（≤2 句，无产品名）+ 双 CTA + 右侧轻量面板（**知/品/行 三行 + 一句话注解**，无状态徽章；底部 you→company-scale 杠杆线）
 2. **信念（Thesis）** — 五条：翻转 → 知是护城河 → 品是分野 → 行是证明 → 杠杆综合条（闭环论证口号第二行）
 3. **我们（Organism）** — 小团队高杠杆 + 双轨结构卡：两品牌并列（格润达理 × 格润达理工作室），桥线点明「同一批人 · 同一个信念」——用结构表达双轨，不伪装成终端输出
-4. **实践（Practice）** — 两旗舰卡：**Karpathy LLM Wiki**（tag: Know · 知；产品名=Karpathy LLM Wiki，obsidian-llm-wiki 只是仓库名，展示层一律用产品名）/ **Shift-Router**（tag: Do · 行）。**Shift-Router 是统一品牌产品名**，其下分两个宿主实现（pi-shift-router / dsh-shift-router）——卡片必须表达「一个品牌、两个宿主」的包含关系，**严禁拆成并列两张卡**。
+4. **实践（Practice）** — 两旗舰卡：**Karpathy LLM Wiki**（tag: Know · 知；产品名=Karpathy LLM Wiki，obsidian-llm-wiki 只是仓库名，展示层一律用产品名）/ **Shift-Router**（tag: Do · 行）。**Shift-Router 是统一品牌产品名**，其下分两个宿主实现（pi-shift-router / dsh-shift-router）——卡片必须表达「一个品牌、两个宿主」的包含关系，**严禁拆成并列两张卡**。卡后接一条**轻量条目**「Also open / 另外」：**dsh-plugin-dev-skill**，是造工具用的说明，不是产品，不放数字、不占卡片位。
 5. **下一步（Road）** — 新主题「让作品自己开口 / Proof over promises」：方向 + 当下练习，零产品承诺，**无状态卡**
 6. **开放（Open）** — CTA 收尾 + 真实邮箱 `hi@greenerai.top`（mailto）
 + **Footer** — 品牌 + 项目链接带 + 语言切换 + 版权
 
-导航词：**Why / Practice / About / Next** · **信念 / 实践 / 我们 / 下一步**
+导航词：**Why / Practice / About / Next / Blog** · **信念 / 实践 / 我们 / 下一步 / 博客**
 （锚点 id 保持 `#thesis #proof #organism #road` 稳定）
+
+### 2.1 Blog（`/blog/` 与 `/zh/blog/`，2026-11 新增）
+
+- **独立的第二层信息架构**：列表页 + 文章页，不并入首页六幕的叙事链；首页只多一个 `Blog / 博客` 入口。
+- **列表页**：报头（栏目名 / 标题 / 导语 / 条目数 / 双语 / RSS）+ 期号式条目列表 + 右栏「关于这个栏目」。条目是目录行，不是卡片。
+- **文章页**：kicker（栏目 / 日期 / 期号）→ 大标题 → dek → 署名行（作者 / 日期 / 阅读时长 / 另一语言）→ 引文带 → 左侧目录（桌面）/ 可折叠目录（移动）→ 正文 → 终稿方点 → 作者栏 → 分享 → 下一篇 / RSS。
+- **Markdown 排版契约**：`.prose-blog`（36rem 阅读栏宽；标题 / 列表 / 引用 / 代码 / 表格 / 图注 / 脚注全覆盖）；Shiki 主题 `github-light`。**H1 与引文带保留衬线；正文 H2/H3 与正文同用 Inter（中文 PingFang）**，不让正文与小标题出现两种声线。
+- **目录**：以视口 28% 处为阅读线判定当前节；桌面 rail 与移动 details 两份同名目录**成组**同步 `data-active`，当前项用主色、左侧 2px 标与浅底强调。
+- **首篇**：`lever-not-headcount`（EN / ZH 同名），2026-11-14。中文独立创作，不是逐句翻译。
+- **SEO**：列表页与文章页各自 canonical / hreflang / x-default；文章页 `og:type=article` + `article:*` + `BlogPosting` / `BreadcrumbList` JSON-LD；`/rss.xml` 与 `/zh/rss.xml`。
 
 ## 3. 叙事蓝图（文案轮的逐段依据；标题方向已锁定，正文由文案轮产出）
 
@@ -110,7 +120,7 @@
 
 ### Open / Footer
 - Open body 三个动作（读源码 / 查数字 / 自己跑）+ 写信必回 → **mailto:hi@greenerai.top 真实链接**；修掉 "Browse the org" 类行话（文案轮）
-- Footer tagline = 品类句；项目链接带保留（wiki / Shift-Router 官网 / Diflowy / d2l-note）
+- Footer tagline = 品类句；项目链接带保留（wiki / Shift-Router 官网 / DSH Plugin Skill / Diflowy / d2l-note）
 
 ## 4. 设计系统
 
@@ -229,8 +239,11 @@ Thesis 编号为 I–IV + 收束项；收束项不用第五个序号，改用一
 - **Receipt 交互**：`<button aria-expanded aria-controls>` + `grid-template-rows: 0fr → 1fr` 过渡，单一事件委托，键盘可达，无需测量高度。
 - Hero 右侧：HeroStack.astro（知/品/行 三行 + 注解 + 杠杆线）
 - i18n：`defaultLocale:'en'` 无前缀；`zh` → `/zh/`；字典 `src/i18n/locales/{en,zh}.ts`（typed）
-- 路由：`/`、`/zh/`，另有 `/og-card/` 与 `/zh/og-card/`（分享卡渲染源，noindex + robots 拒绝 + 不进 sitemap）
-- 组件：Nav、Brand、Hero、HeroStack、Thesis、Proof、ProofCard、Receipt、OgCard、Organism、Road、Open、Footer、LanguageSwitch
+- **Blog**：Content Collections（`blogEn` / `blogZh`，`glob` loader，zod schema）；`src/lib/blog.ts` 统一阅读时长 / 日期 / 路径 / 排序；页面 `pages/blog/{index,[slug]}.astro` 与 `pages/zh/blog/...`；RSS 为手写 XML endpoint（零新增依赖）。
+- **Base 布局**：`alternates` / `langHrefs` / `ogType` / `article` / `jsonLd` / `rssHref` 六个插槽，让 blog 页拿到正确的 canonical、语言配对、文章 OG 与结构化数据；首页输出保持不变。
+- **Blog 字体**：中文标题同样走 `PingFang SC …` 回退链（`.blog-title` / `.post-title` / `.post-row-title` / `.prose-blog h2/h3` / 引文带），不落到系统宋体。
+- 路由：`/`、`/zh/`、`/blog/`、`/blog/[slug]/`、`/zh/blog/`、`/zh/blog/[slug]/`、`/rss.xml`、`/zh/rss.xml`，另有 `/og-card/` 与 `/zh/og-card/`（分享卡渲染源，noindex + robots 拒绝 + 不进 sitemap）
+- 组件：Nav、Brand、Hero、HeroStack、Thesis、Proof、ProofCard、Receipt、OgCard、Organism、Road、Open、Footer、LanguageSwitch、PostRow、TableOfContents、ShareLinks、AuthorCard、BlogIndexLayout、BlogPostLayout
 - LOGO：沿用官方 logomark（`public/logomark.svg` 同源，`fill="currentColor"`）——禁止自行生成品牌标
 
 ## 6. 数据来源（构建时常量 + 回执）
@@ -251,7 +264,7 @@ Thesis 编号为 I–IV + 收束项；收束项不用第五个序号，改用一
 
 ## 7. 验收清单
 
-- [ ] `pnpm build` 通过；`pnpm astro check` = 0 errors / 0 warnings / 0 hints
+- [ ] `pnpm build` 通过；`pnpm typecheck` = 0 errors / 0 warnings / 0 hints
 - [ ] **展示词汇法全检（§0）**：无 Trust/Judge 展示词；口号作为独立口号仅 H1 + ogTitle 两处（Thesis I 标题即口号第一行，为论点主场，不计入）；品类句在 meta/footer 一致；无一人公司暗示
 - [ ] **重复定律抽查**：任一论点全文完整展开仅一次；无比喻复用
 - [ ] 中英双字典术语一致（知/品/行 ↔ Know/Taste/Do）；zh 逐句朗读无翻译腔
@@ -268,3 +281,7 @@ Thesis 编号为 I–IV + 收束项；收束项不用第五个序号，改用一
 - [ ] 无写死色值（一律走 `@theme` token）；无胶囊按钮
 - [ ] 中文规则全部用 `html[lang^="zh"]`
 - [ ] og:image 按语言分流且 `/og-card` 不进 sitemap、robots 拒绝
+- [ ] **Blog 路由**：`/blog/`、`/zh/blog/`、两篇文章页、两个 RSS 均 200；文章页 canonical / hreflang / `og:type=article` 正确
+- [ ] **Blog 结构化数据**：文章页 JSON-LD = Organization / WebSite / BlogPosting / BreadcrumbList（不混入产品实体）
+- [ ] **Blog 排版**：`.prose-blog` 阅读栏宽 36rem；中文标题走 PingFang（不是宋体）；TOC 锚点可用；390 / 768 / 1024 / 1440 无横向溢出
+- [ ] **Blog 内容**：中英同名文件配对；中文不是逐句翻译；产品名只出现在「头两个工具」证据节（含第三个非产品手册）；不复述口号、无 Trust/Judge 展示词
