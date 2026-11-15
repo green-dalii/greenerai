@@ -47,6 +47,6 @@ Release. The weights and the model card are not public yet. When they are, the n
 
 ## Why this is a leverage story.
 
-A voice is an interface. If it has to live on a server, it belongs to a platform; if it fits in 8.46 MB, it belongs to the product. That is the same move as the rest of the work here: take a capability that used to require a department, and compress it until a small team can own it.
+A voice is an interface. If it has to live on a server, it belongs to a platform; if it fits in 8.46 MB, it belongs to the product. That is the same move as the rest of the work here: take a capability that used to require a department, and compress it until one person can own it.
 
 If you are building something that needs a voice — an app, a device, a tool that reads — write to us. We take a small number of projects at a time. Start with what the voice has to do, and what “good enough” sounds like.

@@ -137,18 +137,6 @@ export interface Dict {
   stack: {
     rows: { idx: string; name: string; gloss: string }[];
   };
-  thesis: {
-    eyebrow: string;
-    heading: string;
-    items: {
-      /** 罗马数字 I–IV；收束项为空串（它不参与编号） */
-      index: string;
-      title: string;
-      body: string;
-      /** 收束项（不是第五个并列支柱，是前四条的合成） */
-      synthesis?: boolean;
-    }[];
-  };
   how: {
     eyebrow: string;
     heading: string;
@@ -193,19 +181,6 @@ export interface Dict {
     tracks: { name: string; role: string }[];
     bridge: string;
   };
-  road: {
-    eyebrow: string;
-    heading: string;
-    sub: string;
-    /** 当下练习三条 */
-    practices: string[];
-    coda: string;
-  };
-  /**
-   * Blog / 文章 —— 栏目自身的界面文案。
-   * 正文不在这里：文章是 Content Collection 里的 Markdown，
-   * 这里只放列表页、文章页骨架与交互的文字（组件内仍不写死文案）。
-   */
   blog: {
     meta: { title: string; description: string };
     eyebrow: string;

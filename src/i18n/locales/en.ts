@@ -122,44 +122,6 @@ export const en: Dict = {
     ],
   },
 
-  thesis: {
-    eyebrow: 'The belief',
-    heading: 'What changed, and what did not.',
-    items: [
-      {
-        index: 'I',
-        title: 'Intelligence is no longer scarce.',
-        body:
-          'AI is doing to thinking what steam did to muscle power: supply went up, the price fell, and any advantage that rested on thinking stopped being an advantage.',
-      },
-      {
-        index: 'II',
-        title: 'What you know is the moat.',
-        body:
-          'The decisions you got wrong and paid for. The instincts that took years. Nobody can buy it, scrape it or copy it, and it does not get cheaper as the models get better.',
-      },
-      {
-        index: 'III',
-        title: 'What you choose is the edge.',
-        body:
-          'When anyone can generate anything, the question that decides the work becomes what deserves to exist. Nobody answers that in the abstract — you answer it by hand. We answer it in a design studio: one page, one rejected draft, one millimetre at a time.',
-      },
-      {
-        index: 'IV',
-        title: 'What you finish is the proof.',
-        body:
-          'Anyone can start; almost nobody finishes. Tools do the repetition, people decide. Finishing is the only part a stranger can verify.',
-      },
-      {
-        index: '',
-        title: 'Leverage turns all three into a company.',
-        body:
-          'Know, taste and do all scale with the same thing: a tool that takes the repetition. That is what leverage means here — not a bigger team, just a shorter path from what you know to what you ship.',
-        synthesis: true,
-      },
-    ],
-  },
-
   how: {
     eyebrow: 'How we work',
     heading: 'One person runs the whole loop.',
@@ -397,15 +359,6 @@ export const en: Dict = {
       { name: 'Greener-Dalii Studio', role: 'The design track' },
     ],
     bridge: 'Same person. Two practices. One way of working.',
-  },
-
-  road: {
-    eyebrow: "What's next",
-    heading: 'What we have to prove next.',
-    sub:
-      'You send someone a proposal. They click a sentence and see which document it came from, and who changed it since. That is what we are building next — the same thing this page does for its own numbers, applied to the work itself. It does not exist yet. When it does, you will be able to test it in exactly the same way.',
-    practices: ['Open by default', "Sourced, or it doesn't ship", 'We use it on our own work first'],
-    coda: 'We are early. You can see exactly how early.',
   },
 
   blog: {

@@ -122,7 +122,7 @@
 
 ## 4. 设计系统
 
-> 2026-11-15：首页 IA 改为 Hero / How / Work / About / Work with us；下文提到 Thesis / Road 的版式细节为历史参考，以现有组件为准。
+> 2026-11-15：首页 IA 改为 Hero / How / Work / About / Work with us；Thesis / Road 组件已删除，下文相关版式细节仅作历史参考。
 
 ### 色彩 tokens（8 个，每个都有唯一职能）
 
@@ -181,14 +181,14 @@ Instrument Serif 的 `1` 是一根纯竖线，`11`（语言数）会被读成 `I
 
 **层级倒置（编辑排版的关键动作）**：论点陈述刻意**大于**节标题。
 五条信念是本节的真正主角，不该和「See for yourself」同字号。
-Thesis 编号为 I–IV + 收束项；收束项不用第五个序号，改用一条 primary 短规则线作「所以」记号。
+How 的 01–05、Work 的 01–04 用 mono 数字，与标题同一基线；数字不参与衬线字号。
 
 ### 圆角 / 间距 / 层级
 
 - 圆角：按钮 **8px**、卡片 **12px**。**禁胶囊按钮**。
 - 正文对比：正文用 `text-ink/85`；`muted` 只用于图注、标签、次级说明 —— 不要用它排整段正文。
 - 行宽：**用 rem 不用 `ch`**（`ch` 在中文里不等价于字宽，会造成孤字）。正文 `max-w-[33rem]`，节引言 `max-w-[26–34rem]`。
-- 节间距**非均匀**（刻意，不是遗漏）：Thesis `pt-32 pb-16` → Practice `pt-16 pb-8` → Organism `pt-28 pb-32` → Road `pt-28 pb-24` → Open `pt-28 pb-32`。
+- 节间距**非均匀**（刻意，不是遗漏）：How `pt-24 pb-20 md:pt-28 md:pb-24` → Work `pt-14 md:pt-16` → About `pt-24 pb-24 md:pt-28 md:pb-32` → Work with us `pt-24 pb-24 md:pt-28 md:pb-32`。
 - 容器：1280px max-w，gutter 24/32px。
 - 层级：平为主。卡片无投影，靠 `--color-rule` 发丝线与面块分色。
 
@@ -208,7 +208,7 @@ Thesis 编号为 I–IV + 收束项；收束项不用第五个序号，改用一
   内联声称用 `＋`/`−` 记号，`aria-label` 承载可读名称。静默的小方角已被证否。
 - **Ledger**：全页唯一一道满宽数字带（第三处破格），三个带凭据的数字，每个点回自己那张回执。
 - **Translation / SessionLog**：全站唯一的「实物」。见 §5「零编造」。
-- 出血破格：Thesis 每条论点的分隔线出血到视口边缘（`100vw` + `overflow-x: clip`），正文留在栏内。
+- 出血破格：只有签名线与 Work with us 的 tint 区满宽；正文一律留在栏内，不用 `100vw` 出血。
 
 ### 签名组件
 
