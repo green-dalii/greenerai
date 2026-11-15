@@ -327,7 +327,7 @@ export const zh: Dict = {
     shareByEmail: '邮件',
     filedUnder: '归档于',
     authorRole: 'AI 原生这条线',
-    authorNote: '几个人，造自己用的工具，再跑在上面。',
+    authorNote: '一支自己造工具、每天在用的团队。',
     next: '接着读',
     nextNote: '下一篇写好了会出现在这里。RSS 是安静的订阅方式。',
     empty: '还没发。',

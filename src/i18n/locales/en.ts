@@ -339,7 +339,7 @@ export const en: Dict = {
     shareByEmail: 'Email',
     filedUnder: 'Filed under',
     authorRole: 'The AI-native track',
-    authorNote: 'A few people building the instruments they run on.',
+    authorNote: 'A small team that builds its own tools — and uses them daily.',
     next: 'Read next',
     nextNote: 'More notes are on the way. The RSS feed is the quiet way to know.',
     empty: 'Nothing published yet.',

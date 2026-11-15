@@ -13,7 +13,7 @@ featured: true
 
 On paper, we should not exist.
 
-We are a small group. We do not have the headcount for the work we take on. The layers that usually stand in for a company are missing too, and there is no balance sheet that would put anyone at ease. What we do have is a set of instruments we built for ourselves, and a reading of the moment that has not changed in two years: the price of intelligence is collapsing; the price of judgment is not.
+We are a small group. We do not have the headcount for the work we take on. The layers that usually stand in for a company are missing too, and there is no balance sheet that would put anyone at ease. What we do have is a set of instruments we built for ourselves, and a reading of the moment we keep coming back to: the price of intelligence is collapsing; the price of judgment is not.
 
 Everything else on this site follows from that sentence. This is the long version.
 
