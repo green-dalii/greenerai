@@ -169,7 +169,7 @@ Contact     说说你要做什么
 - ctaPrimary: `说说你要做什么`
 - ctaSecondary: `先看作品`
 - stackCaption: `三样提示词给不了的东西。`
-- footnote: `我们做的东西，自己天天在用。`
+- footnote: `做的东西自己天天在用；没做成的，也留在记录里。`
 
 ---
 

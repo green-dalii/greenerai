@@ -74,7 +74,7 @@
 - **eyebrow**：`AI product studio` /「AI 产品工作室」
 - **H1**：`The demo is easy now. / Shipping is the work.` ｜「Demo 谁都会做。/ 难的是落地。」
 - **sub**：`The gap is where projects die. We build the product that comes out the other side — model, agent, interface, deploy — and we show what it took, including what didn’t work.`
-  ｜「项目常常死在演示和上线之间。我们把这段路走完：模型、agent、界面、部署，一路做到底；做完之后，把过程摊开，包括没做成的部分。」
+  ｜「项目常常死在演示和上线之间。我们把它推上线：模型、agent、界面、部署，一路做到底。」
 - **CTA**：`Tell us what you’re building`（mailto）/ `See the work`（`#proof`）
 - **HeroStack**：知 / 品 / 行 三行；caption `Three things you can’t prompt.`；footnote `We use everything we ship.`
 - 产品名不进 Hero。

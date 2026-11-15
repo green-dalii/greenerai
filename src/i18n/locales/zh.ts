@@ -46,13 +46,13 @@ export const zh: Dict = {
     eyebrow: 'AI 产品工作室',
     h1a: 'Demo 谁都会做。',
     h1b: '难的是落地。',
-    sub: '项目常常死在演示和上线之间。我们把这段路走完：模型、agent、界面、部署，一路做到底；做完之后，把过程摊开，包括没做成的部分。',
+    sub: '项目常常死在演示和上线之间。我们把它推上线：模型、agent、界面、部署，一路做到底。',
     ctaPrimary: '说说你要做什么',
     ctaPrimaryHref: 'mailto:hi@greenerai.top',
     ctaSecondary: '先看作品',
     ctaSecondaryHref: '#proof',
     stackCaption: '三样提示词给不了的东西。',
-    footnote: '我们做的东西，自己天天在用。',
+    footnote: '做的东西自己天天在用；没做成的，也留在记录里。',
   },
 
   evidence: {

@@ -25,6 +25,8 @@ const compressPunct = (t: string) =>
     .join('');
 const zhH1a = compressPunct(d.h1a);
 const zhH1b = compressPunct(d.h1b);
+const zhSub = d.sub.split('。');
+const subHtml = isZh ? `${zhSub[0]}。<br />${zhSub.slice(1).join('。')}` : d.sub;
 ---
 
 <!--
@@ -89,9 +91,7 @@ const zhH1b = compressPunct(d.h1b);
       class="hero-meta mt-10 grid grid-cols-1 gap-10 border-t border-rule pt-8 md:mt-12 md:grid-cols-12 md:gap-8 md:pt-9"
     >
       <div class="md:col-span-7 lg:col-span-6">
-        <p class="t-lead max-w-xl text-ink/85" data-reveal data-reveal-delay="470">
-          {d.sub}
-        </p>
+        <p class="t-lead max-w-xl text-ink/85" data-reveal data-reveal-delay="470" set:html={subHtml} />
 
         <div class="mt-8 flex flex-col gap-3 sm:flex-row" data-reveal data-reveal-delay="550">
           <a class="btn-primary" href={d.ctaPrimaryHref}>{d.ctaPrimary}</a>
