@@ -173,6 +173,13 @@ if (reduce) {
     revealAll();
   }
 
+  /* 深链 / 锚点跳转：直接落到页面中部时，被跳过的段落不会进入视口，
+     IO 永远不会触发，回滚时会看到空白。这里把内容直接显形 —— 动效让位于可读性。 */
+  if (window.location.hash) revealAll();
+  window.addEventListener('hashchange', () => {
+    window.setTimeout(revealAll, 350);
+  });
+
   // 打印/导出 PDF：全部可见，不留空白页
   window.addEventListener('beforeprint', revealAll);
   window.matchMedia('print').addEventListener?.('change', (e) => {

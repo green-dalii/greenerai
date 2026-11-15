@@ -33,6 +33,11 @@ const s = getDict(Astro.currentLocale).stack;
     max-width: 440px;
     margin-inline: auto;
   }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .stack-stage {
+      margin-inline: 0;
+    }
+  }
   .stack {
     transform-style: preserve-3d;
     --card-lift: 0px;

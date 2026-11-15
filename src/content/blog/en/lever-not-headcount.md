@@ -1,9 +1,9 @@
 ---
 title: 'A company is a lever, not a headcount.'
-dek: 'The department was a way to run the loop with people at every stage. We run it with one person and a set of instruments.'
+dek: 'The department was how the work got handed along. We stopped handing it along.'
 category: Essay
 tags:
-  - Leverage
+  - Handoffs
   - Know · Taste · Do
   - Method
 publishedAt: 2026-11-14
@@ -11,11 +11,11 @@ pullquote: 'The handoff was the cost.'
 featured: true
 ---
 
-On paper, we should not exist.
+A department is a map of its handoffs.
 
-One person, no department, no bench. The work that usually takes a research team, an engineering team, a design studio, and an operations team is done here by the same person, across the same projects, with a set of instruments built along the way.
+Ours has almost none. The work that usually takes a research team, an engineering team, a design studio, and an operations team is done here, across the same projects, with a set of instruments built along the way.
 
-It reads as a boast. It is meant as an observation about what one person can now carry.
+It reads as a boast. It is meant as an observation about what a small unit can now carry.
 
 ## The cost.
 
@@ -57,7 +57,7 @@ Coordination became encodable. Context can live in a tool instead of a handoff d
 
 Verification became something a stranger could do. A claim can carry its source; a run can carry its log. The person who built the thing can publish evidence a stranger can inspect.
 
-Those three changes are why one person can run the loop — for the work we take on: software, models, interfaces, and the receipts for all three. Not because the person is a hero. Because the handoffs are gone.
+Those three changes are why the loop no longer needs a department — for the work we take on: software, models, interfaces, and the receipts for all three. Not because of heroics. Because the handoffs are gone.
 
 ## The instruments are stage equipment.
 
@@ -69,9 +69,9 @@ The evaluation that came before it passes three of five; both failures are calib
 
 Build runs on a harness that lets a slow language model play a live simulation. It gives the model facts, mechanisms, and a protocol; it does not give it a strategy. The experiments are pre-registered, the statistical power is reported, and it is low — 8–20% in the earlier comparisons. About 70% of 500-second runs deliver nothing. There is no profitable policy yet. Each run keeps its savegame, and the negative results are in [the repository](https://github.com/green-dalii/openttd-agent).
 
-Design is the one stage with no instrument: a page, a rejected draft, and a reason. Taste is not a tool. It decides what deserves to exist, and it is trained by making things and throwing most of them away.
+Design is the one stage with no instrument: a page, a rejected draft, and a reason. It decides what deserves to exist, and it is trained by making things and throwing most of them away.
 
-Ship is the sites themselves — this one, the studio site, and the sites for the instruments — designed, built, and deployed by the person who wrote the copy.
+Ship is the sites themselves — this one, the studio site, and the sites for the instruments — designed, built, and deployed by the same hands that wrote the copy.
 
 Verify is gates and receipts: every number we publish traces to a source you can open — a file, an API call, a command. The ones that don't carry a source are marked internal and stay that way.
 
@@ -79,27 +79,27 @@ The names will change, and some of these will stop. The loop will not.
 
 ## The method.
 
-A loop run by one person only works if quality does not depend on the person's mood. So the loop has a method:
+A loop run this way only works if quality does not depend on the mood of the person running it. So the loop has a method:
 
 **Claim → gate → build → receipt.**
 
-Write the claim down before the build: what will be true when this works. Set the gate before the build: a number that is allowed to fail. Build the smallest end-to-end slice that can produce the number. Publish the receipt, including the failure.
+Write the claim down before the build: what will be true when this works. Set the gate before the build: a number that is allowed to fail. Build the smallest piece that can produce the number. Publish the receipt, including the failure.
 
-This is not a process diagram. It is what keeps a one-person loop from being an opinion. The claim is public. The gate is public. The result is public, or it did not happen.
+This is not a process diagram. It is what keeps the loop from being an opinion. The claim is public. The gate is public. The result is public, or it did not happen.
 
 Two experiments in the voice project were rejected this way. One tried to fix a mismatch by retraining the decoder; the numbers got worse. The other tried a short GAN fine-tune; they got worse again. Both are written down. The project is stronger because the failures are inspectable.
 
-## What one person cannot do.
+## What this form cannot do.
 
-I am the one person in the loop. The studio and this track are the same person, not a team described as one. There is no bench. If I get sick, the work stops. A client who needs two projects at once gets one of them later. A skill I do not have is either learned or declined.
+There is no bench. If the work stops, it stops. A client who needs two projects at once gets one of them later. A skill we do not have is either learned or declined.
 
 That is the real limit, and better instruments do not remove it.
 
-The hardest part is not the missing skill; it is the missing second opinion. When I am wrong about a model, there is no one in the room who has seen that failure before. I have to build the second opinion out of gates, or borrow someone else's eyes. It is slower, and it is the honest cost of the form.
+The hardest part is not the missing skill; it is the missing second opinion. When we are wrong about a model, there is no one in the room who has seen that failure before. We have to build the second opinion out of gates, or borrow someone else's eyes. It is slower, and it is the honest cost of the form.
 
 What the loop changes is the shape of the limit. The question is no longer how many people to hire. It is how much of the loop can be made to run twice.
 
-One person is not a scaling story. A loop someone else can run is. That is not proven yet.
+This is not a scaling story. A loop someone else can run is. That is not proven yet.
 
 Hiring was the old way to make the loop bigger: add a person at the stage that is slow. That is still available to us. It is just no longer the first move.
 
@@ -107,9 +107,9 @@ Hiring was the old way to make the loop bigger: add a person at the stage that i
 
 The first is verification at the level of the work, not the number. The [front page](/#proof) can prove a download count. It cannot yet prove that a sentence in a proposal came from a specific document and was changed by a specific person. That is the next layer: work that carries its own evidence.
 
-The second is repetition. A loop run by one person is an existence proof. A loop someone else can run — or the same person can run on a different problem without starting from zero — is a company. The write-ups, the gates, the receipts: those are the first attempts to make the loop portable.
+The second is repetition. A loop run this way is an existence proof. A loop someone else can run — or the same person can run on a different problem without starting from zero — is a company. The write-ups, the gates, the receipts: those are the first attempts to make the loop portable.
 
-If that works, the unit economics change. Not because one person is cheaper than a team, but because the handoffs stop being the thing you pay for.
+If that works, the unit economics change. Not because the unit is cheaper than a team, but because the handoffs stop being the thing you pay for.
 
 ## What done means.
 

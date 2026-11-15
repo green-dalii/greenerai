@@ -1,6 +1,10 @@
 ---
 import { getDict } from '../i18n';
 const h = getDict(Astro.currentLocale).how;
+const isZh = Astro.currentLocale === 'zh';
+const codaLines = isZh
+  ? h.coda.split('。').filter(Boolean).map((line) => `${line}。`)
+  : [h.coda];
 ---
 
 <section id="how" class="bg-paper pt-24 pb-20 md:pt-28 md:pb-24">
@@ -10,7 +14,6 @@ const h = getDict(Astro.currentLocale).how;
     <div class="max-w-[38rem]">
       <span class="eyebrow block" data-reveal>{h.eyebrow}</span>
       <h2 class="t-h2 mt-5 text-ink" data-reveal data-reveal-delay="80">{h.heading}</h2>
-      <p class="t-body mt-5 text-ink/80" data-reveal data-reveal-delay="160">{h.sub}</p>
     </div>
 
     <ol class="mt-14 border-t border-rule-strong md:mt-16">
@@ -21,13 +24,13 @@ const h = getDict(Astro.currentLocale).how;
             data-reveal
             data-reveal-delay={i * 60}
           >
-            <div class="flex items-baseline gap-4 md:col-span-4">
+            <div class="flex items-baseline gap-4 md:col-span-5">
               <span class="mono-label text-muted" aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <h3 class="stage-name text-ink">{stage.name}</h3>
             </div>
-            <p class="t-body text-ink/80 md:col-span-7 md:col-start-6">{stage.body}</p>
+            <p class="t-body text-ink/80 md:col-span-6 md:col-start-7">{stage.body}</p>
           </li>
         ))
       }
@@ -35,21 +38,11 @@ const h = getDict(Astro.currentLocale).how;
 
     <p class="mono-label mt-4 text-right text-muted" data-reveal>{h.loopNote}</p>
 
-    <div class="mt-16 md:mt-20">
-      <h3 class="mono-label text-muted" data-reveal>{h.methodLabel}</h3>
-      <div class="mt-7 grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          h.methodSteps.map((step, i) => (
-            <div class="border-t border-rule pt-4" data-reveal data-reveal-delay={i * 60}>
-              <div class="flex items-baseline gap-3">
-                <span class="mono-label text-primary">{String(i + 1).padStart(2, '0')}</span>
-                <h4 class="text-[0.95rem] font-medium text-ink">{step.name}</h4>
-              </div>
-              <p class="t-note mt-2 text-muted">{step.body}</p>
-            </div>
-          ))
-        }
-      </div>
+    <!-- 这一节唯一的方法，不拆成四栏：先写下什么算成，再公开结果 -->
+    <div class="mt-16 border-t border-rule-strong pt-8 md:mt-20 md:pt-10" data-reveal>
+      <p class="coda">
+        {codaLines.map((line) => <span class="coda-line">{line}</span>)}
+      </p>
     </div>
   </div>
 
@@ -59,13 +52,31 @@ const h = getDict(Astro.currentLocale).how;
 <style>
   .stage-name {
     font-family: var(--font-display);
-    font-size: 1.55rem;
-    line-height: 1.1;
+    font-size: 1.45rem;
+    line-height: 1.15;
     letter-spacing: -0.015em;
+    text-wrap: balance;
   }
   @media (min-width: 768px) {
     .stage-name {
-      font-size: 1.85rem;
+      font-size: 1.7rem;
     }
+  }
+
+  .coda {
+    max-width: 44rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+    line-height: 1.36;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+    text-wrap: pretty;
+  }
+  .coda-line {
+    display: block;
+  }
+  html[lang^='zh'] .coda {
+    line-height: 1.62;
+    letter-spacing: -0.004em;
   }
 </style>

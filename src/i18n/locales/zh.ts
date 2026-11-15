@@ -8,11 +8,11 @@ const GH_WIKI = 'https://api.github.com/repos/GD4AI/obsidian-llm-wiki';
 
 export const zh: Dict = {
   meta: {
-    title: '格润达理 — 我们把所知，变成杠杆',
+    title: '格润达理 — AI 产品工作室',
     description:
-      '一个人，把 AI 产品从研究、设计、构建、上线一直做到验证，每一步都留回执。',
-    ogTitle: '智力不再稀缺。拼的不再是人头，是杠杆。',
-    ogDescription: '一个人，自己造的工具，网站上每个数字都写着出处。',
+      '我们设计并做出 AI 产品：模型、agent、界面、部署。做得小，跑得动，经得起查。',
+    ogTitle: 'Demo 谁都会做。难的是落地。',
+    ogDescription: '一家 AI 产品工作室。四件作品，每个数字都连着出处。',
   },
 
   notFound: {
@@ -43,16 +43,16 @@ export const zh: Dict = {
   },
 
   hero: {
-    eyebrow: '一个人的 AI 原生公司',
-    h1a: '智力不再稀缺。',
-    h1b: '拼的不再是人头，是杠杆。',
-    sub: '一个人，把 AI 产品从研究、设计、构建、上线一直做到验证——每一步都留回执。',
-    ctaPrimary: '谈一个项目',
+    eyebrow: 'AI 产品工作室',
+    h1a: 'Demo 谁都会做。',
+    h1b: '难的是落地。',
+    sub: '项目常常死在演示和上线之间。我们把这段路走完：模型、agent、界面、部署，一路做到底；做完之后，把过程摊开，包括没做成的部分。',
+    ctaPrimary: '说说你要做什么',
     ctaPrimaryHref: 'mailto:hi@greenerai.top',
-    ctaSecondary: '看看做过什么',
+    ctaSecondary: '先看作品',
     ctaSecondaryHref: '#proof',
-    stackCaption: '模型拿不走的三样东西',
-    footnote: '做的人和使用的人，是同一个人。',
+    stackCaption: '三样提示词给不了的东西。',
+    footnote: '我们做的东西，自己天天在用。',
   },
 
   evidence: {
@@ -122,45 +122,43 @@ export const zh: Dict = {
   },
 
   how: {
-    eyebrow: '怎么做',
-    heading: '一个人跑完整条流程。',
-    sub: '多数团队交给你一段。我们跑研究、设计、构建、上线、验证——中间不交接。',
+    eyebrow: '做法',
+    heading: '五个问题，任何一个都能让项目停下来。',
     stages: [
       {
-        name: '研究',
-        body: '到底什么可能？一个必须塞进设备的模型；一个必须在真实系统里行动的 agent。',
+        name: '到底能做到什么？',
+        body: '不是演示好看，是能在设备上跑、延迟够低、成本扛得住。先把这条边界找出来。后面的每个决定，都拿它来算账。',
       },
       {
-        name: '设计',
-        body: '什么值得存在？一张纸，一版废稿，一个理由。品味不是工具。',
+        name: '什么该留下？',
+        body: '大部分活是决定删掉什么。最后落在一张纸上：留下什么，删掉什么，为什么。',
       },
       {
-        name: '构建',
-        body: '先做最小的一段端到端，能测才算。跑不起来的 demo 不算。',
+        name: '先做哪一版能跑？',
+        body: '一块能跑起来的东西，能放到用户面前。不是一份方案，也不是一张图。',
       },
       {
-        name: '上线',
-        body: '放到用户所在的地方：一个网站、一个二进制、一个插件。部署也是设计。',
+        name: '它住在哪儿？',
+        body: '别人的笔记库里、一台手机上、一局不会暂停的游戏里。落在哪儿，也是设计。',
       },
       {
-        name: '验证',
-        body: '陌生人查得动吗？门、回执，还有我们没删的失败。',
+        name: '陌生人怎么知道？',
+        body: '一个数、一个出处、一条你自己能跑的命令。拿不出来，就不说。',
       },
     ],
-    methodLabel: '方法',
-    methodSteps: [
-      { name: '声称', body: '先把「什么算成」写下来。' },
-      { name: '门', body: '动手之前，先定一个允许失败的数。' },
-      { name: '构建', body: '先做能产出这个数的最小端到端一片。' },
-      { name: '回执', body: '把结果公开，包括失败。' },
-    ],
-    loopNote: '↺ 回到研究',
+    loopNote: '然后回到第一个问题。边界会动。',
+    coda: '动手之前，先写下哪个结果会让我们改口。做完之后，把结果公开：成了是，没成也是。',
+  },
+
+  creed: {
+    big: '做小，直到它成立。',
+    small: '少一点要跑的，少一点会坏的，少一点只能相信的部分。',
   },
 
   practice: {
     eyebrow: '作品',
-    heading: '做过什么。',
-    sub: '这条流程跑出来的几个例子：一个模型、一个 agent、一件知识工具、一个路由。数字是证据，不是重点。',
+    heading: '四件事，各有一个数。',
+    sub: '每一件都卡在一个数上。点开数字，就是出处。',
     evidenceLabel: '凭据',
     receiptUi: {
       open: '查看回执',
@@ -173,11 +171,11 @@ export const zh: Dict = {
     },
     cards: [
       {
-        tag: '研究',
+        tag: '端侧',
         title: 'Paradee-zh',
-        subtag: '端侧 TTS · 进行中',
-        flow: '8200 万教师 → 788.5 万学生 → 8.46 MB int8',
-        body: '一个中英双语的语音模型，小到能装进产品里。中文、英文，以及一句话里混着说，都能读。交付检查 6/6 过；更大范围那轮 3/5，两条失败留在记录里。中文自然度比教师低 0.22 MOS。还没开源。',
+        subtag: '中英双语语音模型 · 进行中',
+        flow: '8200 万教师 → 788.5 万学生 → 8.46 MB',
+        body: '产品里没有地方放一把声音，我们把它压到放得下。8200 万参数的教师模型，压成 788.5 万参数的学生模型，装进 8.46 MB，中文、英文、一句话里混着说都能读。交付检查 6/6 过；更大范围那轮 3/5，两条失败都留在记录里。还没开源。',
         stats: [
           { value: '8.46', label: 'MB，int8' },
           { value: '33.2×', label: '实时，单核 CPU' },
@@ -187,36 +185,11 @@ export const zh: Dict = {
         href: '/zh/blog/a-voice-in-8mb/',
       },
       {
-        tag: '构建',
-        title: 'OpenTTD agent',
-        subtag: 'LLM agent harness · 研究',
-        flow: '事实和工具 → 一个实时模拟',
-        body: '一个慢模型在持续运行的模拟里行动。harness 给它事实、机制和协议；策略归模型自己。实验预注册，统计功效照写（8–20%），500 秒的跑局里大约七成什么都没运出去。目前还没有盈利策略。MIT。',
-        stats: [
-          { value: '8–20%', label: '统计功效，早先 A/B' },
-          { value: '70%', label: '500 秒跑局无交付' },
-        ],
-        claims: [
-          {
-            text: 'MIT',
-            receipt: {
-              source: 'GitHub REST API',
-              endpoint: 'https://github.com/green-dalii/openttd-agent',
-              key: 'license.spdx_id',
-              fetched: VERIFIED,
-              verify: 'curl -s https://api.github.com/repos/green-dalii/openttd-agent | jq -r .license.spdx_id',
-            },
-          },
-        ],
-        cta: 'GitHub 源码',
-        href: 'https://github.com/green-dalii/openttd-agent',
-      },
-      {
         tag: '知识',
         title: 'Karpathy LLM Wiki',
         subtag: 'Obsidian 插件',
-        flow: '你的笔记 → 串成一张网 → 有问必答，句句带出处',
-        body: '一个 Obsidian 插件。装好之后，直接问自己的笔记——每个答案都标着它出自哪一段，而且整个过程都在你自己的库里跑。',
+        flow: '笔记 → 串成一张网 → 有问必答，句句带出处',
+        body: '一个把笔记库变成可查答案的插件。71,371 人装过它。每个答案都标着出自哪一段，而且整个过程不出你的库。',
         stats: [
           {
             value: '71,371',
@@ -275,7 +248,7 @@ export const zh: Dict = {
         title: 'Shift-Router',
         subtag: '适配 Pi 与 DeepSeek Harness',
         flow: '默认走便宜的 → 要紧处才叫贵的',
-        body: '一条消息只能挑一个模型，而默认挑的那个往往挑错了。Shift-Router 在发出去之前先读一遍：常规的留在便宜模型上，真要紧的才交给强的。半路服务商不答了，它换一个模型，活接着干。',
+        body: '一条消息只能挑一个模型，而默认挑的那个往往是错的。Shift-Router 在发出去之前先读一遍：常规的留在便宜模型上，真要紧的才交给强的。半路服务商不答了，就换一个，活接着干。',
         stats: [
           {
             value: '2,110',
@@ -326,43 +299,67 @@ export const zh: Dict = {
         cta: '项目主页',
         href: 'https://shiftrouter.greenerai.top',
       },
+      {
+        tag: 'Agent',
+        title: 'OpenTTD agent',
+        subtag: 'LLM agent harness · 研究',
+        flow: '事实和工具 → 一个实时模拟',
+        body: '一个慢模型，在一局不会暂停的游戏里行动。harness 给它事实和工具；策略是它自己的。500 秒的跑局里，大约七成什么都没运出去——这个数就摆在旁边。目前还没有盈利策略。MIT。',
+        stats: [
+          { value: '8–20%', label: '统计功效，早先 A/B' },
+          { value: '70%', label: '500 秒跑局无交付' },
+        ],
+        claims: [
+          {
+            text: 'MIT',
+            receipt: {
+              source: 'GitHub REST API',
+              endpoint: 'https://github.com/green-dalii/openttd-agent',
+              key: 'license.spdx_id',
+              fetched: VERIFIED,
+              verify: 'curl -s https://api.github.com/repos/green-dalii/openttd-agent | jq -r .license.spdx_id',
+            },
+          },
+        ],
+        cta: 'GitHub 源码',
+        href: 'https://github.com/green-dalii/openttd-agent',
+      },
     ],
     more: {
-      label: '另外',
+      label: '也开着',
       title: 'dsh-plugin-dev-skill',
       body:
-        '给 coding agent 的一份说明书。装上之后，它知道怎么给 DeepSeek Harness 写插件——工具、适配器、服务、事件、打包——不用每次从头讲一遍。下一件工具，能造得快一点。',
+        '一个教 coding agent 扩展 DeepSeek Harness 的技能。做它，是因为同一件事我们做了第二遍。',
       cta: 'GitHub 源码',
       href: 'https://github.com/green-dalii/dsh-plugin-dev-skill',
     },
   },
 
   organism: {
-    eyebrow: '谁在做',
-    heading: '一个人，两种手艺，一套工具。',
+    eyebrow: '你在跟谁做',
+    heading: '工作室，不是外包公司。',
     body: [
-      '没有层级，也没有交接。一个人干一个小部门的活，剩下的交给工具。',
-      '五年后公司长什么样，我们不下判断。我们只是先把我们这版跑起来。',
-      '我们不招人。下一步是把方法做成工具，不是加人。',
+      '跟你定范围的人，就是动手做的人，也是出事时回消息的人。',
+      '两条线。这条做 AI 产品；另一条是设计工作室——模型做不了的那部分：什么该留、什么该删，在那里练。',
     ],
     tracks: [
-      { name: '格润达理', role: 'AI 原生这条线' },
-      { name: '格润达理工作室', role: '设计这条线' },
+      { name: '格润达理', role: 'AI 产品' },
+      { name: '格润达理工作室', role: '设计' },
     ],
-    bridge: '同一个人，两种手艺，一套做法。',
+    bridge: '两条线，一个标准。',
   },
 
   blog: {
     meta: {
       title: '博客 · 格润达理',
-      description: '关于杠杆、判断，以及一个人怎么把一条流程跑完的文章。',
+      description: '做上一件事时学到的，包括没做成的部分。',
     },
     eyebrow: '博客',
-    heading: '把杠杆写清楚。',
-    intro: '写这条流程怎么跑：研究、设计、构建、上线、验证，以及哪里没跑通。',
+    heading: '做事时写的字。',
+    intro: '做上一件事时学到的，包括没做成的部分。',
     aboutLabel: '关于这个栏目',
     aboutBody:
-      '没有固定档期。有东西可看才写：一个扛住了的工具，一个后来推翻的判断，一段什么都没做成的日子。没东西的时候，这里就空着。',
+      '不定时。有东西可看才写：一件撑住了的工具，一个被我们推翻的判断，一段什么都没做成的日子。',
     startHere: '先看首页',
     rss: 'RSS 订阅',
     rssTitle: '格润达理 · 博客',
@@ -383,8 +380,8 @@ export const zh: Dict = {
     shareOnLinkedIn: '领英',
     shareByEmail: '邮件',
     filedUnder: '归档于',
-    authorRole: 'AI 原生这条线',
-    authorNote: '一个人。工作室和这条线，都是我。',
+    authorRole: 'AI 产品',
+    authorNote: '工作室和这些字，是同一双手写的。',
     next: '接着读',
     nextNote: '下一篇写好了会出现在这里。RSS 是安静的订阅方式。',
     empty: '还没发。',
@@ -393,17 +390,17 @@ export const zh: Dict = {
   },
 
   open: {
-    eyebrow: '谈一个项目',
-    heading: '把整条流程交给我们。',
+    eyebrow: '谈项目',
+    heading: '说说你要做什么。',
     body:
-      '如果你在做 AI 产品，想一个人从研究、设计、构建、上线一直做到验证——写信给我们。一次只接少量项目。先说清楚「什么算做完」。',
-    secondary: { label: '先看看做过什么', href: '#proof' },
+      '一句话讲清产品、卡在哪儿、什么算做完。我们回信告诉你能不能接、从哪儿开始。',
+    secondary: { label: '先看作品', href: '#proof' },
     email: { label: '写信', href: 'mailto:hi@greenerai.top' },
-    note: '一个人，不交接。',
+    note: '一次只接几个项目。',
   },
 
   footer: {
-    tagline: '我们把所知，变成杠杆。',
+    tagline: '我们设计并做出 AI 产品。',
     connectLabel: '连接',
     langsLabel: '语言',
     writing: '博客',

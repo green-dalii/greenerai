@@ -140,11 +140,17 @@ export interface Dict {
   how: {
     eyebrow: string;
     heading: string;
-    sub: string;
+    /** 五个问题，按顺序回答；name 是问题，body 是回答 */
     stages: { name: string; body: string }[];
-    methodLabel: string;
-    methodSteps: { name: string; body: string }[];
     loopNote: string;
+    /** 整节收束的那一条方法：先写下什么算成，再公开结果 */
+    coda: string;
+  };
+
+  /** 信条带：How 与 Work 之间唯一一次整幅留白 */
+  creed: {
+    big: string;
+    small: string;
   };
 
   practice: {

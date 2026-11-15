@@ -5,10 +5,10 @@ import Ledger from './Ledger.astro';
 const p = getDict(Astro.currentLocale).practice;
 const cards = p.cards;
 const ordinals = ['01', '02', '03', '04'];
-const artifacts = ['model', 'harness', 'translation', 'session'] as const;
+const artifacts = ['model', 'translation', 'session', 'harness'] as const;
 ---
 
-<section id="proof" class="bg-paper pt-14 pb-0 md:pt-16">
+<section id="proof" class="bg-paper pt-24 pb-0 md:pt-28">
   <span id="work" class="sr-only" aria-hidden="true"></span>
   <div class="container-site">
     <div class="max-w-[34rem]">

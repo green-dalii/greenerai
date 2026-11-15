@@ -1,20 +1,20 @@
 # Greener-Dalii · 格润达理
 
-> Intelligence is no longer scarce. Leverage is the new company.
-> We turn what you know into leverage. / 我们把所知，变成杠杆。
+> The demo is easy now. Shipping is the work.
+> We design and build AI products. / 我们设计并做出 AI 产品。
 
 > Detailed reference (long-form, with mechanism + numbers + sources): [llms-full.txt](https://greenerai.top/llms-full.txt)
 
 ## About
 
-- [Greener-Dalii · 格润达理](https://greenerai.top/): One person, two practices, a stack of instruments. The department is a map of handoffs; we run the whole loop — research, design, build, ship, verify — without them.
-- [How we work](https://greenerai.top/#how): The loop and the method — claim → gate → build → receipt.
-- [Our story](https://greenerai.top/#organism): One person, two brands — the AI-native track and the design studio.
+- [Greener-Dalii · 格润达理](https://greenerai.top/): An AI product studio. We design and build AI products — model, agent, interface, deploy — and show what it took, including what didn't work.
+- [How we work](https://greenerai.top/#how): Five questions, in order — what's possible, what to leave out, the smallest version that runs, where it lives, how a stranger would know.
+- [Our story](https://greenerai.top/#organism): A studio, not an agency. Two practices — AI products and a design studio.
 
 ## Blog
 
-- [Blog · Greener-Dalii](https://greenerai.top/blog/): Notes on the loop as it runs — research, design, build, ship, verify — and where it does not.
-- [A company is a lever, not a headcount.](https://greenerai.top/blog/lever-not-headcount/): The first essay — the department as a map of handoffs, one person running the whole loop, and the method behind it.
+- [Blog · Greener-Dalii](https://greenerai.top/blog/): Notes from the work — what we learned building the last thing, including the parts that didn't work.
+- [A company is a lever, not a headcount.](https://greenerai.top/blog/lever-not-headcount/): The first essay — the department as a map of handoffs, and why the loop no longer needs one.
 - [A voice that fits in 8 MB.](https://greenerai.top/blog/a-voice-in-8mb/): A field note on compressing a bilingual TTS teacher into 8.46 MB — the gates, the failures, and what is left.
 - [博客 · 格润达理](https://greenerai.top/zh/blog/): 中文文章，独立写作，不是英文版的逐句翻译。
 - [RSS · EN](https://greenerai.top/rss.xml) / [RSS · 中文](https://greenerai.top/zh/rss.xml): New writing, no cadence.
@@ -47,7 +47,7 @@
 ## Organization
 
 - [Greener-Dalii on GitHub](https://github.com/green-dalii): All repositories.
-- [Design Studio — greenerdalii.top](https://greenerdalii.top): The parallel design track. Same people, different daily craft.
+- [Design Studio — greenerdalii.top](https://greenerdalii.top): The parallel design track — where we practice what to leave out.
 - [Contact — hi@greenerai.top](mailto:hi@greenerai.top): We answer.
 
 ## Optional

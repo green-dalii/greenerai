@@ -1,9 +1,9 @@
 # Greener-Dalii · greenerai.top
 
-> Intelligence is no longer scarce. Leverage is the new company.
-> 智力不再稀缺。拼的不再是人头，是杠杆。
+> The demo is easy now. Shipping is the work.
+> Demo 谁都会做。难的是落地。
 
-Greener-Dalii (格润达理) company site. We turn what you know into leverage — one person, two practices, a stack of instruments; most tools open source, every publishable number traced.
+Greener-Dalii (格润达理) is an AI product studio. We design and build AI products — model, agent, interface, deploy — and show what it took, including what didn't work. Two practices: this AI product track and a design studio. Most tools are open source; every publishable number is traced to its source.
 
 - **Live site**: https://greenerai.top/
 - **中文站**: https://greenerai.top/zh/
@@ -36,6 +36,7 @@ pnpm build && sh scripts/check-scope.sh  # scope law check
 ## Contracts
 
 - [`SPEC.md`](./SPEC.md) — full content narrative, color tokens, component specs, copy rules.
+- [`COPY-V2.md`](./COPY-V2.md) — the approved copy deck for the 2026-11 rewrite (EN/ZH, voice rules, section-by-section).
 - [`AGENTS.md`](./AGENTS.md) — collaboration conventions, banned-word list, brand and copy red lines.
 - [`DESIGN-mistral.ai.md`](./DESIGN-mistral.ai.md) — visual structure reference (Mistral editorial layout adapted to the Greener-Dalii green system).
 
@@ -64,7 +65,7 @@ src/
   layouts/BlogIndexLayout.astro    Blog masthead + entry list
   layouts/BlogPostLayout.astro     Post header / TOC / prose / author / share
   lib/blog.ts                      Reading time, dates, paths, sorting
-  components/                      Hero / How / Proof / Organism / Open
+  components/                      Hero / How / Creed / Proof / Organism / Open
                                    ProofCard / ModelCard / HarnessFlow / Ledger
                                    Nav / Footer / Brand / LanguageSwitch
   components/blog/                 PostRow / TableOfContents / ShareLinks / AuthorCard

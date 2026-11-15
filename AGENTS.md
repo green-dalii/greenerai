@@ -4,29 +4,33 @@
 
 ## 定位与叙事（不可偏离）
 
-- **命题（两行口号，锁定）**：`Intelligence is no longer scarce. Leverage is the new company.` ｜ `智力不再稀缺。拼的不再是人头，是杠杆。`（ZH 为母语重铸，非直译；口号全站仅 Hero H1 与 ogTitle 两处）
-- **品类句（全站唯一自我描述）**：EN `We turn what you know into leverage.` ｜ ZH `我们把所知，变成杠杆。`——meta/OG/footer 一律用它或其短变体。
-- **公司是什么**：一个人的公司，两种手艺（AI 原生 + 设计工作室），一套工具。当前形态就是**一个人 + 高杠杆**：不靠人头，靠流程与工具；不再用「小团队」遮掩，也不把「一人公司」当生活方式卖点——它是**生产单位**的实验。
-- **生产流程（全站主叙事）**：`研究 → 设计 → 构建 → 上线 → 验证`（research → design → build → ship → verify）。部门是「每一段都用人」的旧跑法；AI 压掉了交接成本，一个人可以跑完整条 loop。**公司是作品，工具是每一段的设备。**
-- **稀缺性翻转**：智力不再稀缺 → 稀缺的是判断、上下文、信任；对应 **Know · Taste · Do / 知 · 品 · 行**（输入→选择→交付），验证（Verify）是第四道，也是让前三道站得住的那一道。展示位用短形态 `知/品/行`，正文可展开「所知、品味、所行」。
-- **可信的来源（内部哲学注脚：构造式信任）**：当人人都能生成一切，承诺不再值钱，可信只能靠**机制**制造：人人可查的声称、自带出处的作品、诚实比违约更便宜的组织。**品牌 = 可查验的积累**。展示层**禁用 Trust / Judge / Judgement 词**——只呈现机制（出处可查、件件有源、经得起核），不命名、不喊词。
-- **双轨结构**：同一个人、两个牌子、两条平行轨道——AI 原生轨道（本站）与**格润达理工作室**（greenerdalii.top）。**不是"脱胎于"、不是副业**；设计工作室 = 品味的日常训练场。双向链接。
-- **读者与商业**：**客户优先**（端到端 AI 产品：模型、agent、界面、部署）；投资人是一个低调入口（footer `For investors`），不是首页 CTA；不招聘。读者不是来听世界观，是来判断「你能不能把整条流程跑完」。
-- **产品定位**：工具是**流程每一段的设备**，不是主体、不是未来核心；产品会换，loop 不变。四个案例（TTS / OpenTTD / Wiki / Router）只在 Work 里作证据。
-- **技术栈分层（内部模型）**：
-  - Context（知识层 → Know·知）→ Karpathy LLM Wiki（已交付）
-  - Execution（执行层 → Do·行）→ Shift-Router 系列（已交付）
-  - Tooling（造杠杆 → 工具的工具）→ dsh-plugin-dev-skill（已交付，不是产品）
-  - Proof（可查证层 → 验证）→ 研究中（让作品自己开口）
-- **叙事禁区**：不夸大（不承诺"改变人类"）、不自限（不写成"几个小工具"）；不采用大公司八股（客户 logo 墙、公司规模炫耀、VC 背书）；**不表现招人**；**不锁死产品词**；**不说"脱胎于设计工作室"**；**主叙事删掉全部产品名后依然成立**，产品只出现在 Work / Open / footer。
-- **重复定律**：每个论点只在 How 或文章里完整讲一次，其余章节最多一句回指；同一比喻全站最多出现一次。
-- **Scope 定律（2026-11-15 改写）**：本站是**公司官网**，不是产品官网。
-  - **主语必须是公司/流程**：Hero、How、About、Work with us 的第一主语是「一个人/我们」，不得是产品。
-  - **产品名只允许出现在 `#proof`（Work）、`#open`（Work with us）与 footer 项目带**。
-    Hero / How / About 一旦出现产品名即为违规。
-  - **工具不是论点**：四个案例是 loop 跑过的证据，不是网站结构；加/减项目不改 IA。
-  - **锚点**：`#how`（含 `#thesis` 别名）、`#proof`（含 `#work` 别名）、`#organism`、`#open`；旧的 `#thesis #road` 保留隐藏别名，避免外链断。
-- **联系方式**：hi@greenerai.top（Work with us mailto + Footer Connect）。
+- **品类（全站唯一自我描述）**：EN `We design and build AI products.` ｜ ZH `我们设计并做出 AI 产品。`——meta / footer / 自我介绍一律用它或短变体。
+- **首屏主张（H1，仅 Hero 与 ogTitle）**：EN `The demo is easy now. / Shipping is the work.` ｜ ZH `Demo 谁都会做。 / 难的是落地。`
+  - 两语各自成立，**不是互译**：ZH 不写「做完」，EN 不写「make it real」。同一个意思，两种母语说法。
+  - 旧口号 `Intelligence is no longer scarce. Leverage is the new company.` **已退位**，不得回到 Hero / OG / 首页任何位置。
+- **主张的内核**：生成变便宜之后，稀缺的不是「做出来」，是「做完、做小、做到能查」。网站的任务不是解释方法论，是证明我们能收尾。
+- **读者与商业**：**客户优先**（端到端 AI 产品：模型、agent、界面、部署）；投资人是一个低调入口（footer `For investors`），不是首页 CTA；**不表现招人，也不谈人数**。
+- **不写人数**：全站展示层不出现「一个人 / 一人公司 / 不招人 / 没有交接 / no handoffs」这类表述。规模不是卖点，交付才是。需要谈组织形态时，只在投资人页与文章里，用「小单位 / 紧凑的工作室」这类结构性语言，且一笔带过。
+- **生产流程（内部模型，不是展示结构）**：`研究 → 设计 → 构建 → 上线 → 验证`。展示层把它翻译成五个问题，按顺序回答：
+  1. 到底能做到什么？（约束）
+  2. 什么该留下？（取舍）
+  3. 先做哪一版能跑？（最小可运行）
+  4. 它住在哪儿？（部署）
+  5. 陌生人怎么知道？（可查）
+  这五问就是 How 的全部；不再画流程图、不再列方法四栏。
+- **约束即手艺（全站主轴）**：TTS 压到 8.46 MB、Router 零依赖、Wiki 答案带出处、OpenTTD 七成跑局无交付也照写——四个作品说的是同一件事：把东西做小、做实、做到能查。信条带只出现一次：`Make it smaller until it’s true.` /「做小，直到它成立。」
+- **可信的来源**：不命名 Trust / Judge，只呈现机制：数字点开是出处，失败留在记录里。展示层禁用 `leverage / loop / handoff / instrument / gate / receipt / slice / stack` 这些内部词（回执 UI 的标签除外）。
+- **双轨结构**：两个牌子、两条平行轨道——AI 产品（本站）与**格润达理工作室**（greenerdalii.top）。不是「脱胎于」、不是副业；设计工作室是「什么该留、什么该删」的日常训练场。双向链接。
+- **About 的口径**：`A studio, not an agency.` /「工作室，不是外包公司。」——跟你定范围的人就是动手做的人，也是出事时回消息的人；项目一次只接几个。**这是责任制，不是人数宣传。**
+- **产品定位**：工具是证据，不是主体；产品会换，主张不变。四个案例只在 Work 里出现。
+- **叙事禁区**：不夸大、不自限、不写大公司八股（logo 墙、规模炫耀、VC 背书）；不锁死产品词；不说「脱胎于设计工作室」；主叙事删掉全部产品名后依然成立。
+- **重复定律**：一个论点只完整讲一次；同一比喻全站最多一次。五问只属于 How，信条只属于 Creed，`A studio, not an agency` 只属于 About。
+- **Scope 定律**：本站是公司官网，不是产品官网。
+  - Hero / How / About / Contact 的第一主语是「我们 / 你」，不得是产品。
+  - 产品名只允许出现在 `#proof`（Work）、`#open`（Contact）与 footer 项目带。
+  - 工具不是论点：四个案例是证据；加/减项目不改 IA。
+  - 锚点：`#how`（含 `#thesis`）、`#proof`（含 `#work`）、`#organism`、`#open`；旧 `#thesis #road` 保留隐藏别名。
+- **联系方式**：hi@greenerai.top。
 
 ## 技术栈与命令
 
@@ -40,9 +44,15 @@
 ## 品牌与文案红线
 
 - **LOGO**：必须沿用 greenerdalii.studio 官方 `logomark.svg`（本仓库 `public/logomark.svg` 同源；Brand.astro 内联渲染）。禁止自行生成品牌标。
-- **zh.ts 文案**：必须是母语级中文，禁止翻译腔（词序生硬、'的'堆叠、英式绕弯）。写完后逐句朗读自查。
+- **两语各自母语化**：中文不是英文的逐句翻译，英文也不是中文的逐句翻译。两版共享论证与结构，不共享句子。
+  - 反例：EN `shipping` 不能直译成「做完」；ZH H1 是「难的是落地」。EN 也不写 `make it real` 这种从中文倒推的英文。
+  - 判定标准：把一句中文读出来，像不像一个中国人会这么说；把一句英文读出来，像不像一个英语母语者会这么写。
+- **标题给结论，不给标签**：`Shipping is the work.` 是结论，`How we work` 是标签（只配做 eyebrow）。
+- **一句一个意思**：抽象名词一句最多一个；能删的形容词全删；不用三段式排比堆气势。
+- **不写反问**：五问之外，展示层不出现自问自答。
+- **认代价**：每个 Work 案例至少写一个「没做到」；没有负结果的案例不许上 Work。
 - **导航词**：用自然人话（How/Work/About/Blog · 怎么做/作品/我们/博客），禁止生僻名词堆叠。锚点 id 保持 `#how #proof #organism #open` 稳定（旧 `#thesis #road` 留隐藏别名）。
-- Hero 右侧视觉为轻量状态面板（HeroStack.astro，**知/品/行**三行 + 一句话注解 + 杠杆线，**无状态徽章、无 legend**，**产品名不进 Hero**），不得替换为单个产品的终端/截图，也不得用重色/密集图形。
+- Hero 右侧视觉为轻量状态面板（HeroStack.astro，**知/品/行**三行 + 一句话注解，**无仪表、无徽章、无 legend**，**产品名不进 Hero**），不得替换为单个产品的终端/截图，也不得用重色/密集图形。
 
 ## 设计系统（详见 SPEC.md）
 
@@ -72,7 +82,7 @@ src/
   layouts/Base.astro          根布局（font、meta、nav/footer）
   layouts/BlogIndexLayout.astro / BlogPostLayout.astro
   lib/blog.ts                 阅读时长、日期、路径、排序（页面 / RSS 共用）
-  components/                 Hero / How / Proof / Organism / Open / Nav / Footer
+  components/                 Hero / How / Creed / Proof / Organism / Open / Nav / Footer
                               ProofCard / ModelCard / HarnessFlow / Ledger / LanguageSwitch
   components/blog/            PostRow / TableOfContents / ShareLinks / AuthorCard
   pages/index.astro           EN 首页（无前缀）
@@ -93,8 +103,8 @@ src/
 - **内容契约**：文章只放 `src/content/blog/{en,zh}/`，不写进字典；界面文案只放字典 `blog` 命名空间。
 - **同篇配对**：两种语言用**同一个文件名**（slug）。缺译文时语言切换回退到对应语言的栏目页，不回首页。
 - **双语独立创作**：中文不是英文的逐句翻译；结构、标题、节奏各自成立（同 SPEC §0）。
-- **Scope 定律在文章里的落法**：正文主语是「一个人 / 我们」；产品名只出现在 Work 证据节（TTS、OpenTTD、Wiki、Router），作为证据，不作为论点本身。文章不复述口号，不出现 Trust/Judge 展示词；「公司」只允许出现在命题、组织形态与投资人语境。
-- **首篇**：`lever-not-headcount`（EN *A company is a lever, not a headcount.* / ZH《把人头换成杠杆》），2026-11-14；2026-11-15 重写为「部门是交接地图 / 一个人跑整条 loop」的基准稿。
+- **Scope 定律在文章里的落法**：正文主语是「我们」；产品名只出现在 Work 证据节（TTS、OpenTTD、Wiki、Router），作为证据，不作为论点本身。文章不复述口号，不出现 Trust/Judge 展示词；不把人数当卖点——可以谈组织形态，但不写「我一个人」这种表演句。
+- **首篇**：`lever-not-headcount`（EN *A company is a lever, not a headcount.* / ZH《把人头换成杠杆》），2026-11-14；2026-11-15 重写为「部门是交接地图 / 整条流程不再需要一个部门」的基准稿，已去掉表演性的一人口径。
 - **新增一篇的检查单**：两个语言同名文件 → `pnpm build` → `pnpm typecheck`（0/0/0）→ `pnpm build && sh scripts/check-scope.sh` → 检查 RSS / sitemap / hreflang / OG。
 - **Markdown 排版**：`.prose-blog`（`src/styles/global.css`）是唯一契约；代码块 Shiki 用 `github-light`，不要另起一套正文样式。文章 H1/引文带用衬线，正文 H2/H3 与正文同为 Inter（中文 PingFang）。
 - **目录高亮**：以视口 28% 阅读线判定当前节；桌面 rail 与移动 details 两份目录必须成组同步 `data-active`（不能只点亮其中一份）。

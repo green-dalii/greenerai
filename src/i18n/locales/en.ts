@@ -8,12 +8,12 @@ const GH_WIKI = 'https://api.github.com/repos/GD4AI/obsidian-llm-wiki';
 
 export const en: Dict = {
   meta: {
-    title: 'Greener-Dalii: We turn what you know into leverage',
+    title: 'Greener-Dalii — AI product studio',
     description:
-      'An AI-native company of one, building AI products end to end — model, agent, interface, deployment — with the receipts.',
-    ogTitle: 'Intelligence is no longer scarce. Leverage is the new company.',
+      'We design and build AI products: the model, the agent, the interface, the deploy. Small enough to run, honest enough to check.',
+    ogTitle: 'The demo is easy now. Shipping is the work.',
     ogDescription:
-      'One person, instruments built on the job, and every figure on this site traced to its source.',
+      'An AI product studio. Four projects, every number traced to its source.',
   },
 
   notFound: {
@@ -44,16 +44,16 @@ export const en: Dict = {
   },
 
   hero: {
-    eyebrow: 'An AI-native company of one',
-    h1a: 'Intelligence is no longer scarce.',
-    h1b: 'Leverage is the new company.',
-    sub: 'One person, building AI products end to end — research, design, build, ship, verify — and showing the receipts.',
-    ctaPrimary: 'Start a project',
+    eyebrow: 'AI product studio',
+    h1a: 'The demo is easy now.',
+    h1b: 'Shipping is the work.',
+    sub: 'The gap is where projects die. We build the product that comes out the other side — model, agent, interface, deploy — and we show what it took, including what didn’t work.',
+    ctaPrimary: 'Tell us what you’re building',
     ctaPrimaryHref: 'mailto:hi@greenerai.top',
     ctaSecondary: 'See the work',
     ctaSecondaryHref: '#proof',
-    stackCaption: 'Three things a model cannot have.',
-    footnote: 'Made by the person who uses them.',
+    stackCaption: 'Three things you can’t prompt.',
+    footnote: 'We use everything we ship.',
   },
 
   evidence: {
@@ -124,48 +124,46 @@ export const en: Dict = {
 
   how: {
     eyebrow: 'How we work',
-    heading: 'One person runs the whole loop.',
-    sub: 'Most teams hand you a slice. We run research, design, build, ship, and verify — with no handoffs between them.',
+    heading: 'Five questions. Any one can kill the project.',
     stages: [
       {
-        name: 'Research',
+        name: 'What’s actually possible?',
         body:
-          'What is actually possible? A model that has to fit on a device; an agent that has to act in a live system.',
+          'Not what demos well — what runs on the device, fast enough, cheap enough to keep. We find that edge first. Every later decision gets priced against it.',
       },
       {
-        name: 'Design',
-        body: 'What should exist? A page, a rejected draft, and a reason. Taste is not a tool.',
+        name: 'What should exist?',
+        body: 'Most of the work is deciding what to leave out. What you get is one page: what’s in, what’s out, and why.',
       },
       {
-        name: 'Build',
+        name: 'What’s the smallest version that runs?',
+        body: 'A working piece you can put in front of a user. Not a deck, not a mock.',
+      },
+      {
+        name: 'Where does it live?',
         body:
-          'Make the smallest end-to-end slice that can be tested. If it cannot run, it is not a demo.',
+          'A plugin in a vault. A voice on a phone. An agent in a game that never pauses. Where it lands is part of the design.',
       },
       {
-        name: 'Ship',
-        body:
-          'Put it where the user is: a site, a binary, a plugin. Deployment is part of the design.',
-      },
-      {
-        name: 'Verify',
-        body: 'Can a stranger check it? Gates, receipts, and the failures we left in.',
+        name: 'How would a stranger know?',
+        body: 'A number, a source, a command they can run. If we can’t show it, we don’t say it.',
       },
     ],
-    methodLabel: 'The method',
-    methodSteps: [
-      { name: 'Claim', body: 'Write down what will be true when this works.' },
-      { name: 'Gate', body: 'Set a number that is allowed to fail before the build starts.' },
-      { name: 'Build', body: 'Ship the smallest end-to-end slice that can produce the number.' },
-      { name: 'Receipt', body: 'Publish the result, including the failure.' },
-    ],
-    loopNote: '↺ back to research',
+    loopNote: 'Then the first question again. The edge moves.',
+    coda:
+      'Before we build, we write down the result that would change our mind. Then we publish it — pass or fail.',
+  },
+
+  creed: {
+    big: 'Make it smaller until it’s true.',
+    small: 'Less to run. Less to break. Less to take on faith.',
   },
 
   practice: {
     eyebrow: 'Work',
-    heading: 'Selected work.',
+    heading: 'Four things we built. Each had one number it could not beat.',
     sub:
-      'Instances of the loop: a model, an agent, a knowledge tool, a router. The numbers are evidence, not the point.',
+      'Each one had a constraint it couldn’t get around. Every number opens the receipt behind it.',
     evidenceLabel: 'Evidence',
     receiptUi: {
       open: 'Show receipt',
@@ -178,12 +176,12 @@ export const en: Dict = {
     },
     cards: [
       {
-        tag: 'Research',
+        tag: 'On-device',
         title: 'Paradee-zh',
-        subtag: 'On-device TTS · in progress',
-        flow: '82M teacher → 7.885M student → 8.46 MB int8',
+        subtag: 'Bilingual voice model · in progress',
+        flow: '82M teacher → 7.9M student → 8.46 MB',
         body:
-          'A bilingual voice model small enough to live inside a product. It reads Chinese, English, and the two mixed in one sentence. The release check passes 6/6; the broader evaluation is 3/5, and the two failures are on the record. Chinese naturalness is 0.22 MOS below the teacher. Not open yet.',
+          'A voice for a product that had no room for one. We compressed an 82M-parameter teacher down to 7.9M parameters — 8.46 MB — and it reads Chinese, English, and the two mixed in a sentence. Release checks pass 6/6. The wider evaluation is 3/5, and both failures are on the record. Not open yet.',
         stats: [
           { value: '8.46', label: 'MB, int8' },
           { value: '33.2×', label: 'real time, one CPU thread' },
@@ -193,38 +191,12 @@ export const en: Dict = {
         href: '/blog/a-voice-in-8mb/',
       },
       {
-        tag: 'Build',
-        title: 'OpenTTD agent',
-        subtag: 'LLM agent harness · research',
-        flow: 'Facts and tools → a live simulation',
-        body:
-          'A slow language model playing a continuous simulation. The harness gives it facts, mechanisms, and a protocol; the strategy is the model’s. Experiments are pre-registered, power is reported (8–20%), and about 70% of 500-second runs deliver nothing. No profitable policy yet. MIT.',
-        stats: [
-          { value: '8–20%', label: 'statistical power, earlier A/B' },
-          { value: '70%', label: '500s runs with no delivery' },
-        ],
-        claims: [
-          {
-            text: 'MIT',
-            receipt: {
-              source: 'GitHub REST API',
-              endpoint: 'https://github.com/green-dalii/openttd-agent',
-              key: 'license.spdx_id',
-              fetched: VERIFIED,
-              verify: 'curl -s https://api.github.com/repos/green-dalii/openttd-agent | jq -r .license.spdx_id',
-            },
-          },
-        ],
-        cta: 'Source on GitHub',
-        href: 'https://github.com/green-dalii/openttd-agent',
-      },
-      {
         tag: 'Knowledge',
         title: 'Karpathy LLM Wiki',
         subtag: 'Obsidian plugin',
-        flow: 'Your notes → connected pages → answers with sources attached',
+        flow: 'Notes → connected pages → answers with sources',
         body:
-          'A plugin for Obsidian. Once it is installed, you can question your own notes directly — every answer links back to the note it came from, and the whole thing runs inside your vault.',
+          'A plugin that turns a vault of notes into answers you can trace. 71,371 people have installed it. Every answer points back to the note it came from, and nothing leaves the vault.',
         stats: [
           {
             value: '71,371',
@@ -284,7 +256,7 @@ export const en: Dict = {
         subtag: 'Runs on Pi and DeepSeek Harness',
         flow: 'Cheap model by default → strong model when it counts',
         body:
-          'One message, one model — and the default is usually the wrong one. Shift-Router reads each turn before it is sent: routine work stays on the cheap model, and the strong one only sees the turns that need it. If a provider stops answering mid-task, the next attempt goes to another model and the task keeps running.',
+          'One message, one model — and the default is usually wrong. Shift-Router reads each turn before it’s sent: routine work stays on the cheap model, the strong model only sees what needs it. If a provider stops answering mid-task, the next attempt goes elsewhere and the work continues.',
         stats: [
           {
             value: '2,110',
@@ -335,45 +307,70 @@ export const en: Dict = {
         cta: 'Project site',
         href: 'https://shiftrouter.greenerai.top',
       },
+      {
+        tag: 'Agent',
+        title: 'OpenTTD agent',
+        subtag: 'LLM agent harness · research',
+        flow: 'Facts and tools → a live simulation',
+        body:
+          'A slow model in a game that never pauses. The harness hands it facts and tools; the strategy is the model’s own. About 70% of 500-second runs deliver nothing, and that number sits next to the rest. No profitable policy yet. MIT.',
+        stats: [
+          { value: '8–20%', label: 'statistical power, earlier A/B' },
+          { value: '70%', label: '500s runs with no delivery' },
+        ],
+        claims: [
+          {
+            text: 'MIT',
+            receipt: {
+              source: 'GitHub REST API',
+              endpoint: 'https://github.com/green-dalii/openttd-agent',
+              key: 'license.spdx_id',
+              fetched: VERIFIED,
+              verify: 'curl -s https://api.github.com/repos/green-dalii/openttd-agent | jq -r .license.spdx_id',
+            },
+          },
+        ],
+        cta: 'Source on GitHub',
+        href: 'https://github.com/green-dalii/openttd-agent',
+      },
     ],
     more: {
       label: 'Also open',
       title: 'dsh-plugin-dev-skill',
       body:
-        'A skill for coding agents. Load it and the agent knows how to extend DeepSeek Harness — tools, adapters, services, events, packaging — without being told the same rules again. It is how we make the next instrument faster to build.',
+        'A skill that teaches coding agents to extend DeepSeek Harness. We built it because we needed to do the same job twice.',
       cta: 'Source on GitHub',
       href: 'https://github.com/green-dalii/dsh-plugin-dev-skill',
     },
   },
 
   organism: {
-    eyebrow: 'Who we are',
-    heading: 'One person. Two practices. One stack.',
+    eyebrow: 'Who you’re working with',
+    heading: 'A studio, not an agency.',
     body: [
-      'No layers, no handoffs. One person doing the work of a small department, with instruments picking up the rest.',
-      'We are not forecasting how companies will be organised in five years. We are running one version of the answer now.',
-      'We are not hiring. The next step is instrumenting, not adding people.',
+      'The person who scopes your project builds it, and answers when it breaks.',
+      'Two practices. This one builds AI products. The other is a design studio — where we do what a model can’t: decide what to leave out.',
     ],
     tracks: [
-      { name: 'Greener-Dalii', role: 'The AI-native track' },
-      { name: 'Greener-Dalii Studio', role: 'The design track' },
+      { name: 'Greener-Dalii', role: 'AI products' },
+      { name: 'Greener-Dalii Studio', role: 'Design' },
     ],
-    bridge: 'Same person. Two practices. One way of working.',
+    bridge: 'Two practices. One standard.',
   },
 
   blog: {
     meta: {
       title: 'Blog · Greener-Dalii',
       description:
-        "Essays on leverage, judgment, and the work of running a company of one.",
+        'What we learned building the last thing — including the parts that didn’t work.',
     },
     eyebrow: 'Blog',
-    heading: 'Notes on leverage.',
+    heading: 'Notes from the work.',
     intro:
-      'Notes on the loop as it runs: research, design, build, ship, verify — and where it does not.',
+      'What we learned building the last thing — including the parts that didn’t work.',
     aboutLabel: 'About this journal',
     aboutBody:
-      'No fixed schedule. A post goes up when there is something to show — a tool that held up, a call we had to reverse, a stretch where nothing worked. When there is nothing, the page stays quiet.',
+      'No schedule. A post goes up when there’s something to show: a tool that held, a call we reversed, a stretch where nothing worked.',
     startHere: 'Start with the front page',
     rss: 'RSS feed',
     rssTitle: 'Greener-Dalii · Blog',
@@ -394,8 +391,8 @@ export const en: Dict = {
     shareOnLinkedIn: 'LinkedIn',
     shareByEmail: 'Email',
     filedUnder: 'Filed under',
-    authorRole: 'The AI-native track',
-    authorNote: 'One person. The studio and this track are the same person.',
+    authorRole: 'AI products',
+    authorNote: 'The studio and this journal are the same hands.',
     next: 'Read next',
     nextNote: 'More notes are on the way. The RSS feed is the quiet way to know.',
     empty: 'Nothing published yet.',
@@ -405,16 +402,16 @@ export const en: Dict = {
 
   open: {
     eyebrow: 'Work with us',
-    heading: 'Bring the whole loop.',
+    heading: 'Tell us what you’re building.',
     body:
-      'If you are building an AI product and want one person to take it from research to deployment — model, agent, interface, verification — write to us. A small number of projects at a time. Start with a sentence about what done means.',
+      'A sentence about the product, the constraint you’re stuck on, and what done looks like. We’ll tell you whether we can help, and how we’d start.',
     secondary: { label: 'See the work first', href: '#proof' },
     email: { label: 'Write to us', href: 'mailto:hi@greenerai.top' },
-    note: 'One person. No handoffs.',
+    note: 'A few projects at a time.',
   },
 
   footer: {
-    tagline: 'We turn what you know into leverage.',
+    tagline: 'We design and build AI products.',
     connectLabel: 'Connect',
     langsLabel: 'Language',
     writing: 'Blog',

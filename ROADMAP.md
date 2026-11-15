@@ -4,6 +4,8 @@
 > 基线得分（自评，Awwwards 权重）：**≈6.0 / 10** — Honorable Mention 边缘，SOTD 无望
 > 目标得分：**8.0+ / 10** — Site of the Day 候选
 
+> **2026-11-15 更新**：本文件是 2026-08/09 的美学改造记录。文中「口号锁定」「Thesis 四支柱」「小团队高杠杆」等表述属于当时版本，不再是当前站点文案。当前叙事以 `SPEC.md` §0–§3、`COPY-V2.md`、`AGENTS.md` 为准：H1 为 `The demo is easy now. / Shipping is the work.` ｜「Demo 谁都会做。 / 难的是落地。」；结构为 Hero → How（五问）→ Creed → Work → About → Contact；展示层不写人数，旧口号已退位。
+
 ---
 
 ## 0. 立项依据（第一性分析）
@@ -432,3 +434,24 @@ H1 横贯整个版心；其下一条发丝「版心线」，线下再分 12 栏�
 - `prefers-reduced-motion: reduce`：`motion-ready` 不加，动画 none，内容全部 opacity 1 —— 兜底正确
 - 指针按压 `matrix3d` 生效；行悬停 gloss `#6b7280 → #14161a`
 - reveal 真隐藏 **0/42** × 390/768/1440 × EN/ZH；无横向溢出；回执 8
+
+
+---
+
+## 8. 2026-11-15 文案重写（当前基线）
+
+### 为什么重写
+
+三版文案的共同病：把内部会议语言贴到首页（loop / handoff / instrument / gate / receipt），用组织形态代替用户利益，用流程说明代替主张。读者要判断的是「你能不能把我的东西做完」，不是「你怎么运作」。
+
+### 新基线
+
+- **主张**：`The demo is easy now. / Shipping is the work.` ｜「Demo 谁都会做。/ 难的是落地。」
+- **结构**：Hero → How（五问）→ Creed → Work → About → Contact。
+- **主轴**：约束即手艺；做小，直到它成立。
+- **口径**：不写人数；不写「一个人 / 不招人 / 不交接」。
+- **两语**：各自母语化，不互译。
+
+### 验收
+
+`pnpm build` / `pnpm typecheck` 0/0/0 / `check-scope.sh` / 390–1440 无溢出 / reveal 全覆盖 / 站内链接 0 错。
