@@ -10,7 +10,7 @@ export const en: Dict = {
   meta: {
     title: 'Greener-Dalii: We turn what you know into leverage',
     description:
-      'An AI-native company building the instruments a few people need to carry a department\'s work — and running on them. Two are open source; every figure is sourced.',
+      'An AI-native company of one, building AI products end to end — model, agent, interface, deployment — with the receipts.',
     ogTitle: 'Intelligence is no longer scarce. Leverage is the new company.',
     ogDescription:
       'A few people, instruments they built themselves, and every figure on this site traced to its source.',
@@ -45,16 +45,16 @@ export const en: Dict = {
   },
 
   hero: {
-    eyebrow: 'An AI-native company',
+    eyebrow: 'An AI-native company of one',
     h1a: 'Intelligence is no longer scarce.',
     h1b: 'Leverage is the new company.',
-    sub: 'We build the instruments that let a few people carry a company\'s work, then run this company on them. The first two are open source — one for your notes, one for your models.',
+    sub: 'One person, building AI products end to end — research, design, build, ship, verify — and showing the receipts.',
     ctaPrimary: "See what we've built",
     ctaPrimaryHref: '#proof',
     ctaSecondary: 'Our code on GitHub',
     ctaSecondaryHref: 'https://github.com/green-dalii',
     stackCaption: 'Three things a model cannot have.',
-    footnote: 'Made by the same people who use them.',
+    footnote: 'Made by the person who uses them.',
   },
 
   evidence: {
@@ -143,7 +143,7 @@ export const en: Dict = {
     eyebrow: 'Practice',
     heading: 'The beliefs, in practice.',
     sub:
-      'This is where the thesis gets tested: the first two things we shipped, both open source. Each figure traces to an endpoint, a field, and a command you can run.',
+      'This is where the thesis gets tested: what we have shipped, open where it can be. Each figure traces to an endpoint, a field, and a command you can run.',
     evidenceLabel: 'Evidence',
     receiptUi: {
       open: 'Show receipt',
@@ -284,16 +284,16 @@ export const en: Dict = {
 
   organism: {
     eyebrow: 'Who we are',
-    heading: 'A few people. One stack we built ourselves.',
+    heading: 'One person. Two practices. One stack.',
     body: [
-      'No layers, no ceremony. A few people doing jobs bigger than their titles, and tools picking up the rest.',
+      'No layers, no handoffs. One person doing the work of a small department, with instruments picking up the rest.',
       'We are not forecasting how companies will be organised in five years. We are running one version of the answer now.',
     ],
     tracks: [
       { name: 'Greener-Dalii', role: 'The AI-native track' },
       { name: 'Greener-Dalii Studio', role: 'The design track' },
     ],
-    bridge: 'Same people. Two brands. One way of working.',
+    bridge: 'Same person. Two practices. One way of working.',
   },
 
   road: {
@@ -309,12 +309,12 @@ export const en: Dict = {
     meta: {
       title: 'Blog · Greener-Dalii',
       description:
-        "Essays on leverage, judgment, and the instruments a few people need to carry a department's work.",
+        "Essays on leverage, judgment, and the work of running a company of one.",
     },
     eyebrow: 'Blog',
     heading: 'Notes on leverage.',
     intro:
-      'We write about the work while it is still close: what we decided, what we built, and what broke.',
+      'Notes on the loop as it runs: research, design, build, ship, verify — and where it does not.',
     aboutLabel: 'About this journal',
     aboutBody:
       'No fixed schedule. A post goes up when there is something to show — a tool that held up, a call we had to reverse, a stretch where nothing worked. When there is nothing, the page stays quiet.',
@@ -339,7 +339,7 @@ export const en: Dict = {
     shareByEmail: 'Email',
     filedUnder: 'Filed under',
     authorRole: 'The AI-native track',
-    authorNote: 'A small team that builds its own tools — and uses them daily.',
+    authorNote: 'One person. The studio and this track are the same person.',
     next: 'Read next',
     nextNote: 'More notes are on the way. The RSS feed is the quiet way to know.',
     empty: 'Nothing published yet.',

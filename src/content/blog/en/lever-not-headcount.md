@@ -1,89 +1,120 @@
 ---
 title: 'A company is a lever, not a headcount.'
-dek: 'Greener-Dalii is a small group that builds the instruments it runs on. This is the argument, the instruments built on it, and the part we have not finished.'
+dek: 'The department was a way to run the loop with people at every stage. We run it with one person and a set of instruments.'
 category: Essay
 tags:
   - Leverage
   - Know · Taste · Do
-  - Open source
+  - Method
 publishedAt: 2026-11-14
-pullquote: 'A lever does not replace the hand. It changes how much the hand can move.'
+pullquote: 'The handoff was the cost.'
 featured: true
 ---
 
 On paper, we should not exist.
 
-We are a small group. We do not have the headcount for the work we take on. The layers that usually stand in for a company are missing too, and there is no balance sheet that would put anyone at ease. What we do have is a set of instruments we built for ourselves, and a reading of the moment we keep coming back to: the price of intelligence is collapsing; the price of judgment is not.
+One person, no department, no bench. The work that usually takes a research team, an engineering team, a design studio, and an operations team is done here by the same person, across the same projects, with a set of instruments built along the way.
 
-Everything else on this site follows from that sentence. This is the long version.
+It reads as a boast. It is meant as an observation about what one person can now carry.
 
-## The bottleneck moved.
+## The cost.
 
-For most of the last century, ambitious work was limited by cognitive labor. You needed people to read, draft, analyze, translate, and check. The org chart was a map of that bottleneck: every box was a place where thinking had to be hired.
+A department is not a collection of people. It is a map of its handoffs.
 
-That constraint is gone. A model can produce a plausible first draft of almost anything in seconds, for less than the coffee going cold beside you. The tool is better, yes. The more interesting change is what one person can attempt alone.
+A researcher hands off to a designer. The designer hands off to a builder. The builder hands off to whoever ships it, and someone else is supposed to check it. Each boundary has a price: context compressed into a document, a meeting, or a ticket; time spent waiting; the truth of the work retold by someone who did not do it.
 
-It is tempting to conclude that the company is obsolete: one person, a stack of agents, a payment account. Parts of this company already run that way. The conclusion still confuses output with work.
+The org chart is that map. A manager's job, in large part, is to keep the handoffs from failing.
 
-Output is cheap now. Work is not. Work is deciding what deserves to exist, holding a standard when it becomes inconvenient, and finishing the last ten percent nobody enjoys. A model can write a hundred versions of a paragraph, and none of them will tell you which one you will still defend in a year. It can write the code. It cannot decide that the feature should not ship.
+This is not a complaint about bureaucracy. It is an explanation of why the department existed: the loop was too large for one person, so it was cut into pieces small enough for specialists, and the pieces were glued together with process.
 
-## What a model cannot hold.
+## The loop.
 
-Three things keep mattering, in this order.
+The work has a shape:
 
-**Know.** The decisions you got wrong and paid for. The instinct that took years to form. The context that never made it into a document because it lives in how you react when a number looks off. You cannot buy it or scrape it, and it does not fit in a prompt. It also takes the longest to build.
+**Research → design → build → ship → verify → back to research.**
 
-**Taste.** When anyone can generate anything, the scarce act is choosing. What deserves to exist? What is good enough to sign? Taste is the filter that turns infinite output into a finite body of work. It is trained by making things and rejecting most of them.
+Most firms are good at one or two stages and borrow the rest — a studio for design, a dev shop for build, a lab for research. Then the parts are handed along, and the handoffs become the company.
 
-**Do.** The last mile. The migration, the test, the sentence you rewrite eleven times because it is still not true. Finishing is the only part a stranger can verify. Before that, everything is a claim.
+We run the whole loop. That is the claim, and it is what gets tested.
 
-Know, taste, do: input, selection, delivery. A model can help with all three. It cannot own any of them.
+It is a loop, not a waterfall. Verification is not the last step; it decides whether the next research question is worth asking. A failed gate is a result. A shipped thing nobody can check is a liability.
 
-## Why a company at all.
+The point is not to work more. A lever does not replace the hand; it changes how much the hand can move.
 
-If one person can do more, why keep a company?
+Know, taste, do: the three things the loop draws on. None of them is evidence. Verify is.
 
-Because leverage lives in an arrangement, not a prompt. Instruments absorb repetition. People hold context. The company is the structure that keeps both from leaking: the same standard gets applied in two places, someone remembers why a decision was made, and the work survives the mood of the person doing it.
+## What changed.
 
-None of this is an argument for more people. A lever does not replace the hand. It changes how much the hand can move.
+For most of the last century, every stage of the loop was expensive. Every stage needed people who did nothing else: researchers for research, a studio for design, engineers for build, operators for ship. Verify needed a separate team, because the people who built the thing should not be the ones to check it.
 
-We call ourselves AI-native because the instruments sit inside the org chart. Using AI would not be worth a name; building the company around it is. They are part of the structure, the way a desk or a review is.
+The cost of the handoffs was the cost of the company.
 
-The same people also run a [design studio](https://greenerdalii.top). It runs in parallel, not underneath. Taste gets trained there daily: one page, one rejected draft, one millimetre at a time. The tracks share a standard, not a hierarchy.
+Three costs collapsed at once.
 
-## The first two instruments.
+Generation became cheap. A model can produce a plausible first draft of almost anything in seconds, cheap enough to throw away. The work did not disappear. A great deal of the labor did.
 
-We build instruments: tools that remove repetition from the path between what we know and what we ship. Then we run the company on them.
+Coordination became encodable. Context can live in a tool instead of a handoff document. A harness can hold the protocol, the constraints, and the memory that used to pass between people.
 
-The first two are products, and both are open source.
+Verification became something a stranger could do. A claim can carry its source; a run can carry its log. The person who built the thing can publish evidence a stranger can inspect.
 
-- **[Karpathy LLM Wiki](https://llmwiki.greenerai.top/)** (Apache-2.0) is for what you know. It turns a folder of notes into a knowledge base that answers with citations, locally, so every answer points back to the note it came from.
-- **[Shift-Router](https://shiftrouter.greenerai.top/)** (MIT) is for how you run models. It reads each turn before it is sent, keeps routine work on the cheap model, upgrades when it matters, and fails over mid-task when a provider stops answering.
+Those three changes are why one person can run the loop — for the work we take on: software, models, interfaces, and the receipts for all three. Not because the person is a hero. Because the handoffs are gone.
 
-The third is not a product. **[dsh-plugin-dev-skill](https://github.com/green-dalii/dsh-plugin-dev-skill)** (MIT) is what we load into a coding agent before asking it to extend DeepSeek Harness. It carries the parts that are easy to get wrong — tool contracts, adapters, services, events, packaging — so the agent starts from our rules instead of guessing. We wrote it because we kept saying the same things to our own agents. Publishing it means we say them once.
+## The instruments are stage equipment.
 
-Their names are on the front page, in the section where we show the work. None of them is the company. They are proof that we can make our own tools, and that we will let strangers take them apart.
+The tools are not the company. They are the equipment for each stage, and they will change.
 
-There is one thing we will not build: a product that promises to make the judgment for you. It would be easier to sell. It would also be a lie. Repetition can be automated. Judgment cannot.
+Research runs on a bilingual voice model: a teacher with 82 million parameters compressed into a student with 7.885 million, then quantized to a single 8.46 MB file that runs at 33.2× real time on one CPU thread. The release check passes six of six.
 
-## Three rules you can check.
+The evaluation that came before it passes three of five; both failures are calibration, not the model, and we left them in. We report both because reporting only the six would be picking the flattering number. Chinese naturalness is 0.22 MOS below the teacher. None of this is open yet; the card and the weights go out together.
 
-**Use what we ship.** Every instrument on this site runs in our own daily loop. If it breaks, our work breaks first. That is the only way we know to keep the tools honest.
+Build runs on a harness that lets a slow language model play a live simulation. It gives the model facts, mechanisms, and a protocol; it does not give it a strategy. The experiments are pre-registered, the statistical power is reported, and it is low — 8–20% in the earlier comparisons. About 70% of 500-second runs deliver nothing. There is no profitable policy yet. Each run keeps its savegame, and the negative results are in [the repository](https://github.com/green-dalii/openttd-agent).
 
-**Every claim carries its source.** The numbers on the front page open into the endpoint, the field, and the command that produced them. We do not publish a figure we cannot trace. Making one up would be faster. This is why we can invite you to check.
+Design is the one stage with no instrument: a page, a rejected draft, and a reason. Taste is not a tool. It decides what deserves to exist, and it is trained by making things and throwing most of them away.
 
-**Show the seams.** We are early, and the site says so. The roadmap says what does not exist yet. When we get something wrong, we would rather correct it in public than quietly ship a better story. Anyone can show a finished thing. The joints are where the information is.
+Ship is the sites themselves — this one, the studio site, and the sites for the instruments — designed, built, and deployed by the person who wrote the copy.
 
-## What is not finished.
+Verify is gates and receipts: every number we publish traces to a source you can open — a file, an API call, a command. The ones that don't carry a source are marked internal and stay that way.
 
-The layer we care about most does not exist yet.
+The names will change, and some of these will stop. The loop will not.
 
-We want proof to travel with the work: a proposal where any sentence opens into the document it came from, and the changes since; a deliverable where the claim and the evidence are the same object. The front page already does this for a handful of numbers. Doing it for the work itself is harder, and we have not finished it.
+## The method.
 
-The form may be wrong, and some of the details almost certainly are. We will keep correcting them in place.
+A loop run by one person only works if quality does not depend on the person's mood. So the loop has a method:
 
-## An invitation, not a hiring page.
+**Claim → gate → build → receipt.**
 
-Write to us if you are building something adjacent: tools that let a few people carry more, or a way to keep work verifiable. We answer. The code is open and the numbers have receipts, so take the instruments apart. If scale is what convinces you, we are not there yet. If the work is, come look.
+Write the claim down before the build: what will be true when this works. Set the gate before the build: a number that is allowed to fail. Build the smallest end-to-end slice that can produce the number. Publish the receipt, including the failure.
 
-That is the argument. The rest is [proof](/#proof).
+This is not a process diagram. It is what keeps a one-person loop from being an opinion. The claim is public. The gate is public. The result is public, or it did not happen.
+
+Two experiments in the voice project were rejected this way. One tried to fix a mismatch by retraining the decoder; the numbers got worse. The other tried a short GAN fine-tune; they got worse again. Both are written down. The project is stronger because the failures are inspectable.
+
+## What one person cannot do.
+
+I am the one person in the loop. The studio and this track are the same person, not a team described as one. There is no bench. If I get sick, the work stops. A client who needs two projects at once gets one of them later. A skill I do not have is either learned or declined.
+
+That is the real limit, and better instruments do not remove it.
+
+The hardest part is not the missing skill; it is the missing second opinion. When I am wrong about a model, there is no one in the room who has seen that failure before. I have to build the second opinion out of gates, or borrow someone else's eyes. It is slower, and it is the honest cost of the form.
+
+What the loop changes is the shape of the limit. The question is no longer how many people to hire. It is how much of the loop can be made to run twice.
+
+One person is not a scaling story. A loop someone else can run is. That is not proven yet.
+
+Hiring was the old way to make the loop bigger: add a person at the stage that is slow. That is still available to us. It is just no longer the first move.
+
+## What is not built yet.
+
+The first is verification at the level of the work, not the number. The [front page](/#proof) can prove a download count. It cannot yet prove that a sentence in a proposal came from a specific document and was changed by a specific person. That is the next layer: work that carries its own evidence.
+
+The second is repetition. A loop run by one person is an existence proof. A loop someone else can run — or the same person can run on a different problem without starting from zero — is a company. The write-ups, the gates, the receipts: those are the first attempts to make the loop portable.
+
+If that works, the unit economics change. Not because one person is cheaper than a team, but because the handoffs stop being the thing you pay for.
+
+## What done means.
+
+If you are building an AI product and want all five stages run — research, design, build, ship, verify — write to [hi@greenerai.top](mailto:hi@greenerai.top). We take a small number of projects at a time. Start with a sentence about what "done" means.
+
+If you are interested in the company model rather than a project, the same address works. We are not raising. We are publishing the method and looking for people who want to test it.
+
+The tools are open, the voice model is not yet. The numbers have receipts.

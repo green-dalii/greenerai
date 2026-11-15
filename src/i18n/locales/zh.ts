@@ -10,7 +10,7 @@ export const zh: Dict = {
   meta: {
     title: '格润达理 — 我们把所知，变成杠杆',
     description:
-      '我们把所知，变成杠杆：造让几个人干得动一个部门的活的工具，自己先用。已有两个开源产品，每个数字都写着出处。',
+      '一个人，把 AI 产品从研究、设计、构建、上线一直做到验证，每一步都留回执。',
     ogTitle: '智力不再稀缺。拼的不再是人头，是杠杆。',
     ogDescription: '几个人，自己的工具，网站上每个数字都写着出处。',
   },
@@ -44,16 +44,16 @@ export const zh: Dict = {
   },
 
   hero: {
-    eyebrow: '一家 AI 原生的公司',
+    eyebrow: '一个人的 AI 原生公司',
     h1a: '智力不再稀缺。',
     h1b: '拼的不再是人头，是杠杆。',
-    sub: '我们造杠杆：让几个人干得动一个部门的活，造完自己先用。头两个已经开源——一个读你的笔记，一个管你的模型。',
+    sub: '一个人，把 AI 产品从研究、设计、构建、上线一直做到验证——每一步都留回执。',
     ctaPrimary: '看看我们造了什么',
     ctaPrimaryHref: '#proof',
     ctaSecondary: '去 GitHub 看源码',
     ctaSecondaryHref: 'https://github.com/green-dalii',
     stackCaption: '模型拿不走的三样东西',
-    footnote: '做的人和使用的人是同一批。',
+    footnote: '做的人和使用的人，是同一个人。',
   },
 
   evidence: {
@@ -136,7 +136,7 @@ export const zh: Dict = {
   practice: {
     eyebrow: '实践',
     heading: '想法，变成能装的东西。',
-    sub: '这一节是检验：我们先造出来的两个东西，都开源。每个数字都连着接口、字段，和一条你自己能跑的命令。',
+    sub: '这一节是检验：我们做出来的东西，能开的都开着。每个数字都连着接口、字段，和一条你自己能跑的命令。',
     evidenceLabel: '凭据',
     receiptUi: {
       open: '查看回执',
@@ -275,16 +275,16 @@ export const zh: Dict = {
 
   organism: {
     eyebrow: '谁在做',
-    heading: '人不多，工具是自己造的。',
+    heading: '一个人，两种手艺，一套工具。',
     body: [
-      '没有层级，也不摆排场。几个人，各人管的事都比头衔大一块——剩下的交给工具。',
+      '没有层级，也没有交接。一个人干一个小部门的活，剩下的交给工具。',
       '五年后公司长什么样，我们不下判断。我们只是先把我们这版跑起来。',
     ],
     tracks: [
       { name: '格润达理', role: 'AI 原生这条线' },
       { name: '格润达理工作室', role: '设计这条线' },
     ],
-    bridge: '同一批人，两个牌子，一套做法。',
+    bridge: '同一个人，两种手艺，一套做法。',
   },
 
   road: {
@@ -298,11 +298,11 @@ export const zh: Dict = {
   blog: {
     meta: {
       title: '博客 · 格润达理',
-      description: '关于杠杆、判断，以及几个人怎么干完一个部门的活的文章。',
+      description: '关于杠杆、判断，以及一个人怎么把一条流程跑完的文章。',
     },
     eyebrow: '博客',
     heading: '把杠杆写清楚。',
-    intro: '趁事情还热着写下来：我们定了什么，做了什么，哪一步做坏了。',
+    intro: '写这条流程怎么跑：研究、设计、构建、上线、验证，以及哪里没跑通。',
     aboutLabel: '关于这个栏目',
     aboutBody:
       '没有固定档期。有东西可看才写：一个扛住了的工具，一个后来推翻的判断，一段什么都没做成的日子。没东西的时候，这里就空着。',
@@ -327,7 +327,7 @@ export const zh: Dict = {
     shareByEmail: '邮件',
     filedUnder: '归档于',
     authorRole: 'AI 原生这条线',
-    authorNote: '一支自己造工具、每天在用的团队。',
+    authorNote: '一个人。工作室和这条线，都是我。',
     next: '接着读',
     nextNote: '下一篇写好了会出现在这里。RSS 是安静的订阅方式。',
     empty: '还没发。',
