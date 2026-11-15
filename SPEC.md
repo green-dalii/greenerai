@@ -74,7 +74,8 @@
 - **独立的第二层信息架构**：列表页 + 文章页，不并入首页六幕的叙事链；首页只多一个 `Blog / 博客` 入口。
 - **列表页**：报头（栏目名 / 标题 / 导语 / 条目数 / 双语 / RSS）+ 期号式条目列表 + 右栏「关于这个栏目」。条目是目录行，不是卡片。
 - **文章页**：kicker（栏目 / 日期 / 期号）→ 大标题 → dek → 署名行（作者 / 日期 / 阅读时长 / 另一语言）→ 引文带 → 左侧目录（桌面）/ 可折叠目录（移动）→ 正文 → 终稿方点 → 作者栏 → 分享 → 下一篇 / RSS。
-- **Markdown 排版契约**：`.prose-blog`（36rem 阅读栏宽；标题 / 列表 / 引用 / 代码 / 表格 / 图注 / 脚注全覆盖）；Shiki 主题 `github-light`。
+- **Markdown 排版契约**：`.prose-blog`（36rem 阅读栏宽；标题 / 列表 / 引用 / 代码 / 表格 / 图注 / 脚注全覆盖）；Shiki 主题 `github-light`。**H1 与引文带保留衬线；正文 H2/H3 与正文同用 Inter（中文 PingFang）**，不让正文与小标题出现两种声线。
+- **目录**：以视口 28% 处为阅读线判定当前节；桌面 rail 与移动 details 两份同名目录**成组**同步 `data-active`，当前项用主色、左侧 2px 标与浅底强调。
 - **首篇**：`lever-not-headcount`（EN / ZH 同名），2026-11-14。中文独立创作，不是逐句翻译。
 - **SEO**：列表页与文章页各自 canonical / hreflang / x-default；文章页 `og:type=article` + `article:*` + `BlogPosting` / `BreadcrumbList` JSON-LD；`/rss.xml` 与 `/zh/rss.xml`。
 

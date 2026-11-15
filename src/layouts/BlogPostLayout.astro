@@ -288,40 +288,69 @@ const breadcrumbLd = {
     heading.append(anchor);
   });
 
-  /* ---- 目录当前节：IntersectionObserver，零滚动监听 ---- */
+  /* ---- 目录当前节：以视口 28% 处为阅读线。
+     同一条目在桌面 rail 与移动 details 各有一份链接，必须成组点亮；
+     旧实现用 id → 单个 link 的 Map，后一份移动链接覆盖了桌面链接。 ---- */
   const tocLinks = Array.from(
     document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'),
   );
   if (tocLinks.length) {
-    const byId = new Map<string, HTMLAnchorElement>();
-    tocLinks.forEach((link) => byId.set(link.dataset.tocLink ?? '', link));
-    const targets = Array.from(byId.keys())
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => !!el);
+    const groups = new Map<string, HTMLAnchorElement[]>();
+    tocLinks.forEach((link) => {
+      const id = link.dataset.tocLink ?? '';
+      if (!id) return;
+      const group = groups.get(id);
+      if (group) group.push(link);
+      else groups.set(id, [link]);
+    });
+
+    const headings = Array.from(
+      document.querySelectorAll<HTMLElement>('.prose-blog h2[id]'),
+    ).filter((heading) => groups.has(heading.id));
 
     const clear = () => tocLinks.forEach((link) => link.removeAttribute('data-active'));
+    let activeId = '';
     const activate = (id: string) => {
+      if (id === activeId) return;
+      activeId = id;
       clear();
-      byId.get(id)?.setAttribute('data-active', '');
+      groups.get(id)?.forEach((link) => link.setAttribute('data-active', ''));
     };
 
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) activate(entry.target.id);
-          }
-        },
-        { rootMargin: '-12% 0px -72% 0px', threshold: 0 },
-      );
-      targets.forEach((target) => io.observe(target));
-    }
+    const update = () => {
+      const readingLine = window.innerHeight * 0.28;
+      let current = headings[0]?.id;
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top > readingLine) break;
+        current = heading.id;
+      }
+      /* 页面到底时若最后一个小节始终没越过阅读线，仍要让它成为当前项 */
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        current = headings[headings.length - 1]?.id ?? current;
+      }
+      if (current) activate(current);
+    };
 
-    /* 页面顶部时还没有任何小节进入判定带：默认标第一项，
-       读者不会看到一条「全部未选中」的目录。 */
-    if (!tocLinks.some((link) => link.hasAttribute('data-active'))) {
-      tocLinks[0]?.setAttribute('data-active', '');
-    }
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        update();
+        ticking = false;
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+
+    /* 移动端目录在 <details> 里：点完一节就收起，别让读者再手动关一次 */
+    tocLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        link.closest('details')?.removeAttribute('open');
+      });
+    });
   }
 
   /* ---- 复制链接：无 JS 时按钮保持 hidden，不让一个点了没反应的控件出现在页面上 ---- */

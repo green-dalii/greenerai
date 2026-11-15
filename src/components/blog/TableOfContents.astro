@@ -63,6 +63,8 @@ const items = headings.filter((h) => h.depth === 2);
   .post-toc-list a[data-active] {
     color: var(--color-primary);
     border-left-color: var(--color-primary);
+    background: color-mix(in oklab, var(--color-primary) 5%, transparent);
+    box-shadow: inset 2px 0 0 var(--color-primary);
   }
   .post-toc-index {
     padding-top: 0.1em;
