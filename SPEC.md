@@ -61,7 +61,7 @@
 1. **Hero** — 口号两行 + 时代副句（≤2 句，无产品名）+ 双 CTA + 右侧轻量面板（**知/品/行 三行 + 一句话注解**，无状态徽章；底部 you→company-scale 杠杆线）
 2. **信念（Thesis）** — 五条：翻转 → 知是护城河 → 品是分野 → 行是证明 → 杠杆综合条（闭环论证口号第二行）
 3. **我们（Organism）** — 小团队高杠杆 + 双轨结构卡：两品牌并列（格润达理 × 格润达理工作室），桥线点明「同一批人 · 同一个信念」——用结构表达双轨，不伪装成终端输出
-4. **实践（Practice）** — 两旗舰卡：**Karpathy LLM Wiki**（tag: Know · 知；产品名=Karpathy LLM Wiki，obsidian-llm-wiki 只是仓库名，展示层一律用产品名）/ **Shift-Router**（tag: Do · 行）。**Shift-Router 是统一品牌产品名**，其下分两个宿主实现（pi-shift-router / dsh-shift-router）——卡片必须表达「一个品牌、两个宿主」的包含关系，**严禁拆成并列两张卡**。
+4. **实践（Practice）** — 两旗舰卡：**Karpathy LLM Wiki**（tag: Know · 知；产品名=Karpathy LLM Wiki，obsidian-llm-wiki 只是仓库名，展示层一律用产品名）/ **Shift-Router**（tag: Do · 行）。**Shift-Router 是统一品牌产品名**，其下分两个宿主实现（pi-shift-router / dsh-shift-router）——卡片必须表达「一个品牌、两个宿主」的包含关系，**严禁拆成并列两张卡**。卡后接一条**轻量条目**「Also open / 另外」：**dsh-plugin-dev-skill**，是造工具用的说明，不是产品，不放数字、不占卡片位。
 5. **下一步（Road）** — 新主题「让作品自己开口 / Proof over promises」：方向 + 当下练习，零产品承诺，**无状态卡**
 6. **开放（Open）** — CTA 收尾 + 真实邮箱 `hi@greenerai.top`（mailto）
 + **Footer** — 品牌 + 项目链接带 + 语言切换 + 版权
@@ -120,7 +120,7 @@
 
 ### Open / Footer
 - Open body 三个动作（读源码 / 查数字 / 自己跑）+ 写信必回 → **mailto:hi@greenerai.top 真实链接**；修掉 "Browse the org" 类行话（文案轮）
-- Footer tagline = 品类句；项目链接带保留（wiki / Shift-Router 官网 / Diflowy / d2l-note）
+- Footer tagline = 品类句；项目链接带保留（wiki / Shift-Router 官网 / DSH Plugin Skill / Diflowy / d2l-note）
 
 ## 4. 设计系统
 
@@ -284,4 +284,4 @@ Thesis 编号为 I–IV + 收束项；收束项不用第五个序号，改用一
 - [ ] **Blog 路由**：`/blog/`、`/zh/blog/`、两篇文章页、两个 RSS 均 200；文章页 canonical / hreflang / `og:type=article` 正确
 - [ ] **Blog 结构化数据**：文章页 JSON-LD = Organization / WebSite / BlogPosting / BreadcrumbList（不混入产品实体）
 - [ ] **Blog 排版**：`.prose-blog` 阅读栏宽 36rem；中文标题走 PingFang（不是宋体）；TOC 锚点可用；390 / 768 / 1024 / 1440 无横向溢出
-- [ ] **Blog 内容**：中英同名文件配对；中文不是逐句翻译；产品名只出现在「头两个工具」证据节；不复述口号、无 Trust/Judge 展示词
+- [ ] **Blog 内容**：中英同名文件配对；中文不是逐句翻译；产品名只出现在「头两个工具」证据节（含第三个非产品手册）；不复述口号、无 Trust/Judge 展示词

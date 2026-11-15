@@ -71,11 +71,21 @@ A task-level router for coding agents. It runs inside the agent harness, watches
   - **For Pi (the coding agent)**: https://www.npmjs.com/package/pi-shift-router · repository https://github.com/green-dalii/pi-shift-router
   - **For DeepSeek Harness**: repository https://github.com/green-dalii/dsh-shift-router
 
+### dsh-plugin-dev-skill
+
+An agent skill for developing DeepSeek Harness (DSH) plugins. It is not a product; it is the manual we load before extending the harness.
+
+- **What it does**: load `SKILL.md` into a coding agent and it gets the mental model, code templates, a four-phase workflow (recon → implement → verify → deliver), and a verification checklist.
+- **What it covers**: tool contracts (`defineTool`), LLM adapters, services and `inject` dependencies, event dispatch modes, configuration schemas, and packaging that actually installs.
+- **Why it matters**: we kept explaining the same rules to our own agents. Writing them down once makes the next instrument cheaper to build.
+- **License**: MIT
+- **Repository**: https://github.com/green-dalii/dsh-plugin-dev-skill
+
 ## Blog
 
 The blog is where we publish the long-form argument: what changed, what we built, what we got wrong. English and Chinese are written as independent pieces, not literal translations.
 
-- **A company is a lever, not a headcount.** — the first essay. A small group building its own instruments is not a smaller version of a large company; it is a different unit of leverage. It covers the collapsed price of intelligence, the three things a model cannot hold (know / taste / do), the two open-source instruments, three working rules, and the proof layer that does not exist yet.
+- **A company is a lever, not a headcount.** — the first essay. A small group building its own instruments is not a smaller version of a large company; it is a different unit of leverage. It covers the collapsed price of intelligence, the three things a model cannot hold (know / taste / do), the two open-source products plus the manual for building more, three working rules, and the proof layer that does not exist yet.
   - EN: https://greenerai.top/blog/lever-not-headcount/
   - 中文: https://greenerai.top/zh/blog/lever-not-headcount/
 - **Index**: https://greenerai.top/blog/ · https://greenerai.top/zh/blog/

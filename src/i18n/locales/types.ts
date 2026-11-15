@@ -153,6 +153,14 @@ export interface Dict {
       verify: string;
     };
     cards: ProofCardData[];
+    /** 卡片之后的轻量条目：不是产品，是造工具用的工具（不占卡片位） */
+    more: {
+      label: string;
+      title: string;
+      body: string;
+      cta: string;
+      href: string;
+    };
   };
   organism: {
     eyebrow: string;
@@ -224,6 +232,8 @@ export interface Dict {
     cta2Href: string;
     cta3: string;
     cta3Href: string;
+    cta4: string;
+    cta4Href: string;
     /** 写信入口（mailto，真实可达） */
     email: { label: string; href: string };
     note: string;

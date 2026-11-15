@@ -272,6 +272,14 @@ export const en: Dict = {
         href: 'https://shiftrouter.greenerai.top',
       },
     ],
+    more: {
+      label: 'Also open',
+      title: 'dsh-plugin-dev-skill',
+      body:
+        'A skill for coding agents. Load it and the agent knows how to extend DeepSeek Harness — tools, adapters, services, events, packaging — without being told the same rules again. It is how we make the next instrument faster to build.',
+      cta: 'Source on GitHub',
+      href: 'https://github.com/green-dalii/dsh-plugin-dev-skill',
+    },
   },
 
   organism: {
@@ -306,10 +314,10 @@ export const en: Dict = {
     eyebrow: 'Blog',
     heading: 'Notes on leverage.',
     intro:
-      'Essays on the parts that do not fit in a prompt: what we know, what we choose, what we finish — and the instruments we build to close the distance between them.',
+      'We write about the work while it is still close: what we decided, what we built, and what broke.',
     aboutLabel: 'About this journal',
     aboutBody:
-      'We publish when there is something we can stand behind: a judgment we changed, a thing we shipped, a mistake we can name. No cadence. No growth hacks.',
+      'No fixed schedule. A post goes up when there is something to show — a tool that held up, a call we had to reverse, a stretch where nothing worked. When there is nothing, the page stays quiet.',
     startHere: 'Start with the front page',
     rss: 'RSS feed',
     rssTitle: 'Greener-Dalii · Blog',
@@ -350,6 +358,8 @@ export const en: Dict = {
     cta2Href: 'https://shiftrouter.greenerai.top',
     cta3: 'Our GitHub',
     cta3Href: 'https://github.com/green-dalii',
+    cta4: 'DSH Plugin Dev Skill',
+    cta4Href: 'https://github.com/green-dalii/dsh-plugin-dev-skill',
     email: { label: 'Write to us', href: 'mailto:hi@greenerai.top' },
     note: 'Apache-2.0 · MIT',
   },
@@ -367,6 +377,7 @@ export const en: Dict = {
       items: [
         { name: 'Karpathy LLM Wiki', href: 'https://llmwiki.greenerai.top' },
         { name: 'Shift-Router', href: 'https://shiftrouter.greenerai.top' },
+        { name: 'DSH Plugin Dev Skill', href: 'https://github.com/green-dalii/dsh-plugin-dev-skill' },
         { name: 'Diflowy', href: 'https://diflowy.greenerai.top' },
         { name: 'd2l-note', href: 'https://github.com/green-dalii/d2l-note' },
       ],

@@ -8,6 +8,7 @@ Greener-Dalii (格润达理) company site. We turn what you know into leverage �
 - **Live site**: https://greenerai.top/
 - **中文站**: https://greenerai.top/zh/
 - **Design studio (parallel track)**: https://greenerdalii.top
+- **Tooling (open)**: [dsh-plugin-dev-skill](https://github.com/green-dalii/dsh-plugin-dev-skill) — an MIT agent skill for building DeepSeek Harness plugins.
 
 ## Development
 

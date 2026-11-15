@@ -263,6 +263,14 @@ export const zh: Dict = {
         href: 'https://shiftrouter.greenerai.top',
       },
     ],
+    more: {
+      label: '另外',
+      title: 'dsh-plugin-dev-skill',
+      body:
+        '给 coding agent 的一份说明书。装上之后，它知道怎么给 DeepSeek Harness 写插件——工具、适配器、服务、事件、打包——不用每次从头讲一遍。下一件工具，能造得快一点。',
+      cta: 'GitHub 源码',
+      href: 'https://github.com/green-dalii/dsh-plugin-dev-skill',
+    },
   },
 
   organism: {
@@ -294,11 +302,10 @@ export const zh: Dict = {
     },
     eyebrow: '博客',
     heading: '把杠杆写清楚。',
-    intro:
-      '写那些塞不进一条提示词的东西：我们知道的、我们选的、我们做完的，以及为了缩短这三者之间的距离而造的工具。',
+    intro: '趁事情还热着写下来：我们定了什么，做了什么，哪一步做坏了。',
     aboutLabel: '关于这个栏目',
     aboutBody:
-      '有话可讲、有东西能拿出来时才写：改过的判断，做完的东西，肯认的错。不追频率，不做流量。',
+      '没有固定档期。有东西可看才写：一个扛住了的工具，一个后来推翻的判断，一段什么都没做成的日子。没东西的时候，这里就空着。',
     startHere: '先看首页',
     rss: 'RSS 订阅',
     rssTitle: '格润达理 · 博客',
@@ -338,6 +345,8 @@ export const zh: Dict = {
     cta2Href: 'https://shiftrouter.greenerai.top',
     cta3: '我们的 GitHub',
     cta3Href: 'https://github.com/green-dalii',
+    cta4: 'DSH 插件开发 Skill',
+    cta4Href: 'https://github.com/green-dalii/dsh-plugin-dev-skill',
     email: { label: '写信给我们', href: 'mailto:hi@greenerai.top' },
     note: 'Apache-2.0 · MIT',
   },
@@ -355,6 +364,7 @@ export const zh: Dict = {
       items: [
         { name: 'Karpathy LLM Wiki', href: 'https://llmwiki.greenerai.top' },
         { name: 'Shift-Router', href: 'https://shiftrouter.greenerai.top' },
+        { name: 'DSH Plugin Dev Skill', href: 'https://github.com/green-dalii/dsh-plugin-dev-skill' },
         { name: 'Diflowy', href: 'https://diflowy.greenerai.top' },
         { name: 'd2l-note', href: 'https://github.com/green-dalii/d2l-note' },
       ],

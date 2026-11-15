@@ -28,6 +28,10 @@
 - [Shift-Router · GitHub](https://github.com/green-dalii/pi-shift-router): Source for the Pi implementation (MIT).
 - [Shift-Router for DeepSeek Harness](https://github.com/green-dalii/dsh-shift-router): Source for the DeepSeek Harness implementation.
 
+## Tooling
+
+- [dsh-plugin-dev-skill](https://github.com/green-dalii/dsh-plugin-dev-skill): An agent skill that teaches coding agents to build DeepSeek Harness plugins — tools, adapters, services, events, packaging. MIT.
+
 ## Other projects
 
 - [Diflowy](https://diflowy.greenerai.top/): Workflow notes tool.
