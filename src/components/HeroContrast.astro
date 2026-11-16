@@ -1,0 +1,117 @@
+---
+/**
+ * Hero 对照面板：AI 改造 / AI 原生。
+ *
+ * 它是首屏唯一的视觉论点，不是装饰：
+ * 两列三行，左列旧跑法（muted），右列新跑法（ink + primary 列头），
+ * 让读者在 5 秒内看到「工具换了，活没变」和「按 AI 重做整条活」的差别。
+ * 无产品名、无徽章、无仪表。
+ */
+import { getDict } from '../i18n';
+const p = getDict(Astro.currentLocale).hero.panel;
+---
+
+<div class="hero-contrast" data-hero-contrast data-reveal data-reveal-delay="520">
+  <div class="contrast-head">
+    <span class="mono-label">{p.oldLabel}</span>
+    <span class="mono-label is-new">{p.newLabel}</span>
+  </div>
+
+  {
+    p.rows.map((row, i) => (
+      <div class="contrast-row" data-reveal data-reveal-delay={600 + i * 60}>
+        <span class="contrast-old">{row.old}</span>
+        <span class="contrast-new">{row.new}</span>
+      </div>
+    ))
+  }
+
+  <p class="contrast-caption">{p.caption}</p>
+</div>
+
+<style>
+  .hero-contrast {
+    width: 100%;
+    border: 1px solid var(--color-rule);
+    border-radius: 12px;
+    background: color-mix(in oklab, var(--color-paper) 94%, transparent);
+    overflow: hidden;
+  }
+
+  .contrast-head,
+  .contrast-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .contrast-head {
+    border-bottom: 1px solid var(--color-rule);
+    padding: 13px 0;
+  }
+
+  .contrast-head .mono-label {
+    padding-inline: 18px;
+    color: var(--color-muted);
+  }
+
+  .contrast-head .is-new {
+    color: var(--color-primary);
+    border-left: 1px solid var(--color-rule);
+  }
+
+  .contrast-row + .contrast-row {
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .contrast-row {
+    transition:
+      opacity 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  @media (hover: hover) {
+    .hero-contrast:hover .contrast-row {
+      opacity: 0.55;
+    }
+    .hero-contrast .contrast-row:hover {
+      opacity: 1;
+      background: color-mix(in oklab, var(--color-primary) 3%, transparent);
+    }
+  }
+
+  .contrast-old,
+  .contrast-new {
+    padding: 15px 18px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .contrast-old {
+    color: var(--color-muted);
+  }
+
+  .contrast-new {
+    color: var(--color-ink);
+    border-left: 1px solid var(--color-rule);
+  }
+
+  .contrast-caption {
+    padding: 14px 18px 16px;
+    border-top: 1px solid var(--color-rule);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+
+  html[lang^='zh'] .contrast-old,
+  html[lang^='zh'] .contrast-new {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+
+  html[lang^='zh'] .contrast-caption {
+    font-size: 0.8125rem;
+    line-height: 1.8;
+  }
+</style>

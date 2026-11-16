@@ -2,49 +2,27 @@
 
 /** 回执：把一条「声称」变成可核验的物件。source/endpoint/verify 必须真实可访问。 */
 export interface Receipt {
-  /** 人类可读的来源名（如 'npm downloads API'） */
   source: string;
-  /** 可直接打开的源地址 */
   endpoint: string;
-  /** 取自源里的哪个字段（存在才显示） */
   key?: string;
-  /** 构建/核对时间（ISO 日期即可，如 '2026-08-28'） */
   fetched: string;
-  /** 可复制执行的核验命令 */
   verify: string;
 }
 
-export interface ProofStat {
+/** 第一个案例的四行索引：名称 / 数字 / 一句话 / 来源 */
+export interface ProofRow {
+  name: string;
   value: string;
-  label: string;
-  /** 若设置，滚动进入视口时数字从 0 计数到此值（value 会被带千分位格式化重写） */
-  countTo?: number;
-  /** 计数后缀，如 ' kB'（仅与 countTo 同用时生效） */
-  suffix?: string;
-  /** 该数字的来源回执 */
-  receipt?: Receipt;
-}
-
-/** 硬声称（依赖数 / 体积 / 许可）：每条都能自证 */
-export interface Claim {
-  text: string;
-  receipt: Receipt;
-}
-
-export interface ProofCardData {
-  tag: string;
-  title: string;
-  /** 副标（产品口径，如 'for Pi & DeepSeek Harness'） */
-  subtag?: string;
-  /** 条目内嵌一行文字微流程（纯文字，无自绘图形） */
-  flow?: string;
+  valueLabel: string;
   body: string;
-  /** 受众有感的权威数字（stat 大字位；工程琐数放 claims 脚注） */
-  stats: ProofStat[];
-  /** 硬声称清单（每条带回执） */
-  claims?: Claim[];
-  cta: string;
   href: string;
+  source: string;
+  /** 该行的可核回执 */
+  receipt: Receipt;
+  /** 滚动进入视口时的计数目标（数字本身仍以 value 为静态兜底） */
+  countTo?: number;
+  /** 计数后缀，如 '%' */
+  suffix?: string;
 }
 
 export interface Dict {
@@ -66,9 +44,9 @@ export interface Dict {
   brand: { homeHref: string };
   langSwitch: { label: string };
   nav: {
-    how: string;
+    native: string;
     work: string;
-    organism: string;
+    team: string;
     blog: string;
     github: string;
     githubHref: string;
@@ -84,109 +62,79 @@ export interface Dict {
     ctaPrimaryHref: string;
     ctaSecondary: string;
     ctaSecondaryHref: string;
-    /** 面板下方的一行图注（杠杆语义收束） */
-    stackCaption: string;
-    /** Hero 底部 mono 脚注 */
-    footnote: string;
-  };
-  /**
-   * 证据层（P5-A 新增命名空间）。
-   * 所有内容都必须能溯源到项目自己的 README / 仓库 —— 在主张「可查验」的站上，
-   * 编造一个看起来像产品的实物是最重的自伤。
-   */
-  evidence: {
-    /** 笔记 → wiki 页的转化（源自 obsidian-llm-wiki README 文档化的原例） */
-    translation: {
-      beforeLabel: string;
-      beforePath: string;
-      beforeNote: string;
-      afterLabel: string;
-      afterPath: string;
-      rows: { k: string; v: string }[];
+    panel: {
+      oldLabel: string;
+      newLabel: string;
+      rows: { old: string; new: string }[];
       caption: string;
-    };
-    /** 真实会话摘录（源自 pi-shift-router README 的 How it works 代码块） */
-    session: {
-      label: string;
-      lines: { text: string; tag: string }[];
-      caption: string;
-    };
-
-    /** 模型卡（TTS 项目内部记录；尚无公开仓库） */
-    model: {
-      label: string;
-      rows: { k: string; v: string }[];
-      caption: string;
-    };
-    /** Agent harness 的三行结构（源自 openttd-agent README） */
-    harness: {
-      label: string;
-      rows: { k: string; v: string }[];
-      caption: string;
-    };
-    /** 满宽数字带：三个带凭据的真实数字 */
-    ledger: {
-      claim: string;
-      items: { value: string; label: string }[];
-      note: string;
-      href: string;
     };
   };
 
-  /** Hero 右侧面板：知/品/行 三行（无徽章、无图例、无杠杆仪表、无产品名） */
-  stack: {
-    rows: { idx: string; name: string; gloss: string }[];
-  };
-  how: {
-    eyebrow: string;
-    heading: string;
-    /** 五个问题，按顺序回答；name 是问题，body 是回答 */
-    stages: { name: string; body: string }[];
-    loopNote: string;
-    /** 整节收束的那一条方法：先写下什么算成，再公开结果 */
-    coda: string;
-  };
-
-  /** 信条带：How 与 Work 之间唯一一次整幅留白 */
-  creed: {
-    big: string;
-    small: string;
-  };
-
-  practice: {
-    eyebrow: string;
-    heading: string;
-    sub: string;
-    /** 右栏凭据区标题 */
-    evidenceLabel: string;
-    /** 回执界面标签 */
-    receiptUi: {
-      open: string;
-      close: string;
-      source: string;
-      endpoint: string;
-      key: string;
-      fetched: string;
-      verify: string;
-    };
-    cards: ProofCardData[];
-    /** 卡片之后的轻量条目：不是产品，是造工具用的工具（不占卡片位） */
-    more: {
-      label: string;
-      title: string;
-      body: string;
-      cta: string;
-      href: string;
-    };
-  };
-  organism: {
+  /** 旧跑法：新工具装在旧流程上，还是旧流程 */
+  retrofit: {
     eyebrow: string;
     heading: string;
     body: string[];
-    /** 双轨结构：一个品牌一轨（用本名，不用域名），桥线点明同源 */
-    tracks: { name: string; role: string }[];
-    bridge: string;
+    oldLabel: string;
+    oldSteps: string[];
+    newLabel: string;
+    newSteps: string[];
+    handoffLabel: string;
+    oldNote: string;
+    nativeNote: string;
+    closing: string;
   };
+
+  /** 定义：原生不是一套工具，是活怎么组织 */
+  native: {
+    eyebrow: string;
+    heading: string;
+    rows: { label: string; body: string }[];
+    closing: string;
+  };
+
+  /** 客户的变化：不是给产品加 AI，是重做活怎么流动 */
+  change: {
+    eyebrow: string;
+    heading: string;
+    body: string[];
+    closing: string;
+  };
+
+  /** 第一个案例：自己的公司 */
+  firstCase: {
+    eyebrow: string;
+    heading: string;
+    body: string[];
+    rows: ProofRow[];
+    closing: string;
+  };
+
+  team: {
+    eyebrow: string;
+    heading: string;
+    body: string[];
+    bridge: string;
+    tracks: { name: string; role: string }[];
+  };
+
+  receiptUi: {
+    label: string;
+    source: string;
+    endpoint: string;
+    field: string;
+    verified: string;
+    verify: string;
+  };
+
+  contact: {
+    eyebrow: string;
+    heading: string;
+    body: string;
+    email: { label: string; href: string };
+    note: string;
+  };
+
   blog: {
     meta: { title: string; description: string };
     eyebrow: string;
@@ -197,17 +145,14 @@ export interface Dict {
     startHere: string;
     rss: string;
     rssTitle: string;
-    /** 条目计数（单/复数），如 `entry` / `entries` */
     entry: string;
     entries: string;
     bilingual: string;
-    /** `{n}` 会被替换成分钟数 */
     readTime: string;
     published: string;
     onThisPage: string;
     anchorLabel: string;
     backToWriting: string;
-    /** 「另有」+ otherLanguage */
     alsoIn: string;
     otherLanguage: string;
     share: string;
@@ -223,16 +168,7 @@ export interface Dict {
     nextNote: string;
     empty: string;
     backHome: string;
-    /** `{n}` 会被替换成两位期号 */
     issue: string;
-  };
-  open: {
-    eyebrow: string;
-    heading: string;
-    body: string;
-    secondary: { label: string; href: string };
-    email: { label: string; href: string };
-    note: string;
   };
 
   footer: {
@@ -242,14 +178,10 @@ export interface Dict {
     writing: string;
     github: string;
     studio: string;
-    /** 邮箱（mailto 直显地址） */
     email: string;
-    /** 低调入口：给投资人 */
     investors: string;
-    /** 项目链接带（diflowy / d2l-note 在此，不占主叙事） */
     projects: { label: string; items: { name: string; href: string }[] };
     rights: string;
-    /** 底行右侧：数字核对日期（必须与 VERIFIED 同步，它是回执的索引，不是口号） */
     verifiedOn: string;
   };
 }

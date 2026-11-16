@@ -1,9 +1,9 @@
 # Greener-Dalii · greenerai.top
 
-> The demo is easy now. Shipping is the work.
-> Demo 谁都会做。难的是落地。
+> AI-native. Not AI-retrofitted.
+> AI 原生。不是给旧流程加 AI。
 
-Greener-Dalii (格润达理) is an AI product studio. We design and build AI products — model, agent, interface, deploy — and show what it took, including what didn't work. Two practices: this AI product track and a design studio. Most tools are open source; every publishable number is traced to its source.
+Greener-Dalii (格润达理) is an AI-native team. We rebuild how businesses run, around what AI can do. Two practices: an AI product practice and a design studio. Most tools are open source; every publishable number is traced to its source.
 
 - **Live site**: https://greenerai.top/
 - **中文站**: https://greenerai.top/zh/
@@ -36,7 +36,7 @@ pnpm build && sh scripts/check-scope.sh  # scope law check
 ## Contracts
 
 - [`SPEC.md`](./SPEC.md) — full content narrative, color tokens, component specs, copy rules.
-- [`COPY-V2.md`](./COPY-V2.md) — the approved copy deck for the 2026-11 rewrite (EN/ZH, voice rules, section-by-section).
+- [`NARRATIVE-V5.md`](./NARRATIVE-V5.md) — the approved narrative and copy deck for the AI-native rebuild (EN/ZH, voice rules, section-by-section).
 - [`AGENTS.md`](./AGENTS.md) — collaboration conventions, banned-word list, brand and copy red lines.
 - [`DESIGN-mistral.ai.md`](./DESIGN-mistral.ai.md) — visual structure reference (Mistral editorial layout adapted to the Greener-Dalii green system).
 
@@ -65,9 +65,9 @@ src/
   layouts/BlogIndexLayout.astro    Blog masthead + entry list
   layouts/BlogPostLayout.astro     Post header / TOC / prose / author / share
   lib/blog.ts                      Reading time, dates, paths, sorting
-  components/                      Hero / How / Creed / Proof / Organism / Open
-                                   ProofCard / ModelCard / HarnessFlow / Ledger
+  components/                      Hero / HeroContrast / RelayDiagram / SectionShell / ProofIndex
                                    Nav / Footer / Brand / LanguageSwitch
+                                   ModelCard / HarnessFlow / Translation / SessionLog (not on the homepage)
   components/blog/                 PostRow / TableOfContents / ShareLinks / AuthorCard
   pages/index.astro                EN homepage (/)
   pages/zh/index.astro             ZH homepage (/zh/)

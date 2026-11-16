@@ -1,53 +1,51 @@
 # Greener-Dalii · 格润达理
 
-> The demo is easy now. Shipping is the work.
-> We design and build AI products. / 我们设计并做出 AI 产品。
+> AI-native. Not AI-retrofitted.
+> We rebuild how businesses run, around what AI can do. / 我们重做企业的活怎么跑。
 
 > Detailed reference (long-form, with mechanism + numbers + sources): [llms-full.txt](https://greenerai.top/llms-full.txt)
 
 ## About
 
-- [Greener-Dalii · 格润达理](https://greenerai.top/): An AI product studio. We design and build AI products — model, agent, interface, deploy — and show what it took, including what didn't work.
-- [How we work](https://greenerai.top/#how): Five questions, in order — what's possible, what to leave out, the smallest version that runs, where it lives, how a stranger would know.
-- [Our story](https://greenerai.top/#organism): A studio, not an agency. Two practices — AI products and a design studio.
+- [Greener-Dalii · 格润达理](https://greenerai.top/): An AI-native team. Not an AI product studio, not an outsourcing shop. We rebuild how businesses run, around what AI can do.
+- [The retrofit](https://greenerai.top/#retrofit): A new tool on an old workflow is still an old workflow. Most companies add AI to the way they already work; the tools change, the work doesn't.
+- [AI-native](https://greenerai.top/#native): Native is not a stack. It is how the work is organized — work designed around the model, tools built in-house, the people who decide are the people who do.
+- [What changes](https://greenerai.top/#change): We do not add AI to your product. We rebuild how the work moves. Output, cost, and roles change together.
+- [The first case](https://greenerai.top/#first-case): We are our own first case. Four public artifacts; no client transformations yet; the failures are part of the case.
+- [The team](https://greenerai.top/#team): A small AI-native team. Not an agency.
+- [Contact](https://greenerai.top/#contact): You don't need an AI project. Bring the workflow that's stuck.
 
 ## Blog
 
-- [Blog · Greener-Dalii](https://greenerai.top/blog/): Notes from the work — what we learned building the last thing, including the parts that didn't work.
+- [Blog · Greener-Dalii](https://greenerai.top/blog/): Notes from an AI-native team — what we learned building the last thing, including the parts that didn't work.
 - [A company is a lever, not a headcount.](https://greenerai.top/blog/lever-not-headcount/): The first essay — the department as a map of handoffs, and why the loop no longer needs one.
-- [A voice that fits in 8 MB.](https://greenerai.top/blog/a-voice-in-8mb/): A field note on compressing a bilingual TTS teacher into 8.46 MB — the gates, the failures, and what is left.
+- [A voice that fits in 8 MB.](https://greenerai.top/blog/a-voice-in-8mb/): A field note on compressing a bilingual TTS teacher into 8.46 MB — the checks, the failures, and what is left.
 - [博客 · 格润达理](https://greenerai.top/zh/blog/): 中文文章，独立写作，不是英文版的逐句翻译。
 - [RSS · EN](https://greenerai.top/rss.xml) / [RSS · 中文](https://greenerai.top/zh/rss.xml): New writing, no cadence.
 
 ## Work
 
-- [Paradee-zh](https://greenerai.top/blog/a-voice-in-8mb/): An 8.46 MB bilingual TTS model (7.885M params, int8, 33.2× real time on one CPU thread); in progress, not open yet.
-- [OpenTTD agent](https://github.com/green-dalii/openttd-agent): An LLM agent harness for a live simulation — facts, mechanisms and protocol, never strategy. MIT.
+- [Karpathy LLM Wiki](https://greenerai.top/#first-case): 71,371 downloads. A knowledge tool that answers from your notes, with sources.
+- [Paradee-zh](https://greenerai.top/blog/a-voice-in-8mb/): 8.46 MB. A bilingual voice model small enough to live inside a product.
+- [Shift-Router](https://shiftrouter.greenerai.top/): 2,110 downloads/month, zero runtime dependencies, in production.
+- [OpenTTD agent](https://github.com/green-dalii/openttd-agent): 70% of 500-second runs deliver nothing; the failures are published. MIT.
 
 ## Products
 
 - [Karpathy LLM Wiki](https://llmwiki.greenerai.top/): Karpathy's LLM Wiki, rebuilt as an Obsidian plugin. Your notes become a knowledge base that answers — every answer links back to the note it came from, and the whole thing runs inside your vault.
-- [Karpathy LLM Wiki · GitHub](https://github.com/GD4AI/obsidian-llm-wiki): Open-source repository for the Karpathy LLM Wiki plugin (Apache-2.0).
-- [Karpathy LLM Wiki · Marketplace](https://community.obsidian.md/plugins/karpathywiki): Official listing on the Obsidian community plugins directory.
-- [Shift-Router](https://shiftrouter.greenerai.top/): Task-level router for coding agents. Every turn is triaged, instant upgrades when it counts, same-turn failover on rate limits. One brand, two hosts.
+- [Karpathy LLM Wiki · GitHub](https://github.com/GD4AI/obsidian-llm-wiki): Open-source repository (Apache-2.0).
+- [Shift-Router](https://shiftrouter.greenerai.top/): Task-level router for coding agents. Every turn is triaged, instant upgrades when it counts, same-turn failover on rate limits.
 - [Shift-Router for Pi](https://www.npmjs.com/package/pi-shift-router): Pi extension. Zero runtime dependencies, 669 kB unpacked, 2,110 monthly downloads.
-- [Shift-Router · GitHub](https://github.com/green-dalii/pi-shift-router): Source for the Pi implementation (MIT).
 - [Shift-Router for DeepSeek Harness](https://github.com/green-dalii/dsh-shift-router): Source for the DeepSeek Harness implementation.
 
 ## Tooling
 
 - [dsh-plugin-dev-skill](https://github.com/green-dalii/dsh-plugin-dev-skill): An agent skill that teaches coding agents to build DeepSeek Harness plugins — tools, adapters, services, events, packaging. MIT.
 
-## Other projects
-
-- [Diflowy](https://diflowy.greenerai.top/): Workflow notes tool.
-- [Diflowy · GitHub](https://github.com/green-dalii/diflowy): Source for Diflowy.
-- [d2l-note](https://github.com/green-dalii/d2l-note): Open-source note utilities.
-
 ## Organization
 
 - [Greener-Dalii on GitHub](https://github.com/green-dalii): All repositories.
-- [Design Studio — greenerdalii.top](https://greenerdalii.top): The parallel design track — where we practice what to leave out.
+- [Design Studio — greenerdalii.top](https://greenerdalii.top): The parallel design practice — where taste is trained.
 - [Contact — hi@greenerai.top](mailto:hi@greenerai.top): We answer.
 
 ## Optional

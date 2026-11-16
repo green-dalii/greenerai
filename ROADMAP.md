@@ -4,7 +4,7 @@
 > 基线得分（自评，Awwwards 权重）：**≈6.0 / 10** — Honorable Mention 边缘，SOTD 无望
 > 目标得分：**8.0+ / 10** — Site of the Day 候选
 
-> **2026-11-15 更新**：本文件是 2026-08/09 的美学改造记录。文中「口号锁定」「Thesis 四支柱」「小团队高杠杆」等表述属于当时版本，不再是当前站点文案。当前叙事以 `SPEC.md` §0–§3、`COPY-V2.md`、`AGENTS.md` 为准：H1 为 `The demo is easy now. / Shipping is the work.` ｜「Demo 谁都会做。 / 难的是落地。」；结构为 Hero → How（五问）→ Creed → Work → About → Contact；展示层不写人数，旧口号已退位。
+> **2026-11-16 更新**：本文件是 2026-08/09 的美学改造记录。文中「口号锁定」「Thesis 四支柱」「小团队高杠杆」等表述属于当时版本，不再是当前站点文案。当前叙事以 `NARRATIVE-V5.md`、`SPEC.md` §0–§3、`AGENTS.md` 为准：H1 为 `AI-native. / Not AI-retrofitted.` ｜「AI 原生。/ 不是给旧流程加 AI。」；结构为 Hero → The retrofit → AI-native → What changes → The first case → The team → Contact；读者是 CEO / 业务负责人，市场不限于 AI 项目。
 
 ---
 
@@ -455,3 +455,27 @@ H1 横贯整个版心；其下一条发丝「版心线」，线下再分 12 栏�
 ### 验收
 
 `pnpm build` / `pnpm typecheck` 0/0/0 / `check-scope.sh` / 390–1440 无溢出 / reveal 全覆盖 / 站内链接 0 错。
+
+
+---
+
+## 9. 2026-11-16 叙事 v5（AI 原生）
+
+### 为什么再改
+
+v3 解决了语言，没解决叙事：五个模块之间没有论证，Hero 面板没有落点，作品是画廊。
+v4 试图用知/品/行分产品，是硬套，作废。
+v5 回到第一性原理：AI 原生不是「用 AI 的工作室」，而是另一种组织方式——按 AI 能做什么来设计活，不是按以前怎么干来设计活。对立面是 AI 改造：工具换了，流程、决策、交接还是旧的。
+
+### 当前基线
+
+- **H1**：`AI-native. / Not AI-retrofitted.` ｜「AI 原生。/ 不是给旧流程加 AI。」
+- **结构**：Hero → The retrofit → AI-native → What changes → The first case → The team → Contact。
+- **读者**：CEO / 业务负责人；**市场不限于 AI 项目**。
+- **证据**：自己的公司是第一个案例；四件早期产物公开；没有客户转型案例，照实说。
+- **产品**：只在 `#first-case` 的四行索引与 footer；不是叙事主语。
+- **语言**：不写行业黑话、伪口语、格言、框架词；标题是事实或结论。
+
+### 验收
+
+`pnpm build` / `typecheck` 0/0/0 / `check-scope.sh` / 390–1440 无溢出 / reveal 0 / 链接 0 错 / OG 中英各一张。

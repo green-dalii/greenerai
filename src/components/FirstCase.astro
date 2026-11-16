@@ -1,0 +1,341 @@
+---
+import SectionShell from './SectionShell.astro';
+import { getDict } from '../i18n';
+const f = getDict(Astro.currentLocale).firstCase;
+const ui = getDict(Astro.currentLocale).receiptUi;
+---
+
+<SectionShell id="first-case" aliases={['proof', 'work']} eyebrow={f.eyebrow} heading={f.heading}>
+  <div class="mt-8 max-w-[44rem] space-y-4">
+    {
+      f.body.map((paragraph, i) => (
+        <p class="t-body text-ink/80" data-reveal data-reveal-delay={i * 70}>
+          {paragraph}
+        </p>
+      ))
+    }
+  </div>
+
+  <div class="mt-12 border-t border-rule-strong md:mt-16">
+    {
+      f.rows.map((row, i) => {
+        const external = row.href.startsWith('http');
+        const panelId = `proof-receipt-${i}`;
+        return (
+          <div class="proof-entry" data-reveal data-reveal-delay={i * 60}>
+            <div class="proof-row">
+              <a
+                class="proof-name"
+                href={row.href}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noreferrer' : undefined}
+              >
+                {row.name}
+              </a>
+
+              <button
+                class="proof-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls={panelId}
+                aria-label={`${row.value} ${row.valueLabel} — ${ui.label}`}
+                data-proof-trigger
+              >
+                <span
+                  class="proof-value"
+                  data-count={row.countTo !== undefined ? '' : undefined}
+                  data-count-to={row.countTo}
+                  data-count-suffix={row.suffix ?? ''}
+                >
+                  {row.value}
+                </span>
+                <span class="proof-label">{row.valueLabel}</span>
+                <span class="proof-cue" aria-hidden="true">＋</span>
+              </button>
+
+              <span class="proof-body">{row.body}</span>
+
+              <a
+                class="proof-source"
+                href={row.href}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noreferrer' : undefined}
+              >
+                {row.source} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div class="proof-receipt-panel" id={panelId} hidden>
+              <dl class="proof-receipt-body">
+                <div>
+                  <dt>{ui.source}</dt>
+                  <dd>{row.receipt.source}</dd>
+                </div>
+                <div>
+                  <dt>{ui.endpoint}</dt>
+                  <dd>
+                    <a href={row.receipt.endpoint} target="_blank" rel="noreferrer">
+                      {row.receipt.endpoint}
+                    </a>
+                  </dd>
+                </div>
+                {row.receipt.key && (
+                  <div>
+                    <dt>{ui.field}</dt>
+                    <dd>{row.receipt.key}</dd>
+                  </div>
+                )}
+                <div>
+                  <dt>{ui.verified}</dt>
+                  <dd>{row.receipt.fetched}</dd>
+                </div>
+                <div>
+                  <dt>{ui.verify}</dt>
+                  <dd><code>{row.receipt.verify}</code></dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
+
+  <p class="section-close" data-reveal>{f.closing}</p>
+</SectionShell>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-proof-trigger]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const panel = document.getElementById(button.getAttribute('aria-controls') ?? '');
+      if (!panel) return;
+      const open = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!open));
+      panel.toggleAttribute('hidden', open);
+      panel.toggleAttribute('data-open', !open);
+    });
+  });
+</script>
+
+<style>
+  .proof-entry {
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .proof-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) minmax(0, 1.6fr) auto;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.35rem 0;
+    transition: background-color 0.2s ease;
+  }
+
+  .proof-name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+    transition: color 0.2s ease;
+  }
+
+  .proof-trigger {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .proof-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: transparent;
+    transition: text-decoration-color 0.2s ease;
+  }
+
+  .proof-trigger:hover .proof-value,
+  .proof-trigger:focus-visible .proof-value {
+    text-decoration-color: color-mix(in oklab, var(--color-primary) 55%, transparent);
+  }
+
+  .proof-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .proof-cue {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    line-height: 1;
+    color: var(--color-muted);
+    transition: transform 0.2s ease;
+  }
+
+  .proof-trigger[aria-expanded='true'] .proof-cue {
+    transform: rotate(45deg);
+  }
+
+  .proof-body {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: color-mix(in oklab, var(--color-ink) 75%, white);
+  }
+
+  .proof-source {
+    font-size: 0.8125rem;
+    color: var(--color-primary);
+    white-space: nowrap;
+    transition: color 0.2s ease;
+  }
+
+  .proof-row:hover {
+    background: color-mix(in oklab, var(--color-primary) 3%, transparent);
+  }
+
+  .proof-row:hover .proof-name,
+  .proof-row:hover .proof-source {
+    color: var(--color-primary);
+  }
+
+  .proof-row:hover .proof-source span {
+    transform: translateX(3px);
+  }
+
+  .proof-source span {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+
+  .proof-receipt-panel {
+    padding: 0 0 1rem;
+  }
+
+  .proof-receipt-panel[data-open] {
+    animation: receipt-in 0.25s ease both;
+  }
+
+  .proof-receipt-body {
+    margin: 0;
+    border-top: 1px solid var(--color-rule);
+    max-width: 52rem;
+  }
+
+  .proof-receipt-body > div {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .proof-receipt-body dt {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.6;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .proof-receipt-body dd {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: color-mix(in oklab, var(--color-ink) 78%, white);
+    overflow-wrap: anywhere;
+  }
+
+  .proof-receipt-body dd a {
+    color: var(--color-primary);
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 0.22em;
+  }
+
+  .proof-receipt-body code {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.6;
+    color: var(--color-ink);
+  }
+
+  @keyframes receipt-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  html[lang^='zh'] .proof-name {
+    font-size: 1.375rem;
+    line-height: 1.35;
+  }
+
+  html[lang^='zh'] .proof-label {
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+
+  html[lang^='zh'] .proof-receipt-body dt {
+    text-transform: none;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 900px) {
+    .proof-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.55rem 1rem;
+      padding: 1.2rem 0;
+    }
+
+    .proof-name {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .proof-source {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+    }
+
+    .proof-trigger {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    .proof-body {
+      grid-column: 1 / -1;
+      grid-row: 3;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .proof-receipt-body > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.15rem;
+    }
+  }
+</style>

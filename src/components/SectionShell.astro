@@ -1,0 +1,35 @@
+---
+interface Props {
+  id: string;
+  eyebrow: string;
+  heading: string;
+  /** 旧锚点：保留 1px 隐藏别名，避免外链断 */
+  aliases?: string[];
+  tone?: 'paper' | 'tint';
+}
+
+const { id, eyebrow, heading, aliases = [], tone = 'paper' } = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={[
+    'pt-24 pb-20 md:pt-28 md:pb-24',
+    tone === 'tint' ? 'bg-paper-tint' : 'bg-paper',
+  ]}
+>
+  {
+    aliases.map((alias) => (
+      <span id={alias} class="sr-only" aria-hidden="true" />
+    ))
+  }
+
+  <div class="container-site">
+    <div class="max-w-[42rem]">
+      <span class="eyebrow block" data-reveal>{eyebrow}</span>
+      <h2 class="t-h2 mt-5 text-ink" data-reveal data-reveal-delay="80">{heading}</h2>
+    </div>
+
+    <slot />
+  </div>
+</section>

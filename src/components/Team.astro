@@ -1,0 +1,56 @@
+---
+import SectionShell from './SectionShell.astro';
+import { getDict } from '../i18n';
+const t = getDict(Astro.currentLocale).team;
+---
+
+<SectionShell id="team" aliases={['organism']} eyebrow={t.eyebrow} heading={t.heading}>
+  <div class="mt-8 max-w-[36rem] space-y-4">
+    {
+      t.body.map((paragraph, i) => (
+        <p class="t-body text-ink/80" data-reveal data-reveal-delay={i * 70}>
+          {paragraph}
+        </p>
+      ))
+    }
+  </div>
+
+  <div class="mt-16 md:mt-20" data-reveal data-reveal-delay="240">
+    <p class="mono-label text-muted">{t.bridge}</p>
+
+    <div class="mt-5 grid grid-cols-1 gap-px border-t border-rule-strong md:grid-cols-2">
+      {
+        t.tracks.map((track, i) => (
+          <div
+            class:list={[
+              'py-7 md:py-8',
+              i > 0 ? 'border-t border-rule md:border-t-0 md:border-l md:pl-10' : 'md:pr-10',
+            ]}
+          >
+            {i === 1 ? (
+              <a
+                href="https://greenerdalii.top"
+                target="_blank"
+                rel="noreferrer"
+                class="group inline-flex items-baseline gap-2"
+              >
+                <span class="t-entry text-ink transition-colors group-hover:text-primary">
+                  {track.name}
+                </span>
+                <span
+                  class="text-xs text-muted transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-primary"
+                  aria-hidden="true"
+                >
+                  ↗
+                </span>
+              </a>
+            ) : (
+              <span class="t-entry text-ink">{track.name}</span>
+            )}
+            <p class="t-note mt-2 text-muted">{track.role}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</SectionShell>
