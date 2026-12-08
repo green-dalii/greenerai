@@ -1,50 +1,50 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getDict } from '../i18n';
 
+const d = getDict('en').investors;
 const alternates = { en: '/investors/', zh: '/zh/investors/' };
 ---
 
 <Base
-  title="For investors · Greener-Dalii"
-  description="The team as an experiment: an AI-native operating model, run on our own company first."
+  title={d.title}
+  description={d.description}
   alternates={alternates}
   langHrefs={alternates}
   includeProductLd={false}
+  initialDarkNav
 >
-  <section class="bg-paper">
-    <article class="container-site pt-24 pb-24 md:pt-32 md:pb-32">
-      <div class="mx-auto max-w-[36rem]">
-        <span class="eyebrow block" data-reveal>For investors</span>
-        <h1 class="t-statement mt-5 text-ink" data-reveal data-reveal-delay="60">
-          The team is the experiment.
+  <section class="stage-obsidian pt-32 pb-20 md:pt-40 md:pb-24" data-nav-theme="dark">
+    <div class="container-site relative z-10">
+      <div class="mx-auto max-w-[42rem]">
+        <span class="eyebrow-dark block" data-reveal>{d.eyebrow}</span>
+        <h1 class="t-display mt-5 text-[var(--color-obsidian-ink)]" data-reveal data-reveal-delay="60">
+          {d.heading}
         </h1>
-
-        <p class="t-lead mt-7 text-ink/85" data-reveal data-reveal-delay="120">
-          Greener-Dalii is an AI-native team. The bet is not that AI makes a small team faster.
-          It is that the operating model changes: fewer handoffs, the people who decide are the
-          people who do, and the work is designed around what AI can do.
+        <p
+          class="t-lead mt-6 text-[var(--color-obsidian-muted)]"
+          data-reveal
+          data-reveal-delay="120"
+        >
+          {d.lead}
         </p>
+      </div>
+    </div>
+  </section>
 
-        <div class="mt-8 space-y-5">
-          <p class="t-body text-ink/80" data-reveal data-reveal-delay="180">
-            We run it on our own company first. Four public artifacts: a knowledge tool with
-            71,371 downloads, a bilingual voice model compressed to 8.46 MB, a router with 2,110
-            monthly downloads, and an agent that publishes the runs where it delivered nothing.
-            The failures are part of the case. We do not have client transformations yet; that is
-            the next proof.
-          </p>
-          <p class="t-body text-ink/80" data-reveal data-reveal-delay="240">
-            The next proof is a client workflow rebuilt end to end, and a model someone else can
-            run without us. If that works, the unit economics change — not because the team is
-            cheaper, but because the handoffs stop being the cost.
-          </p>
-        </div>
+  <section class="bg-paper py-20 md:py-28" data-nav-theme="light">
+    <article class="container-site">
+      <div class="mx-auto max-w-[42rem] space-y-6">
+        <p class="t-body text-ink/85" data-reveal>{d.p1}</p>
+        <p class="t-body text-ink/85" data-reveal data-reveal-delay="60">{d.p2}</p>
 
-        <div class="mt-12 border-t border-rule pt-6" data-reveal data-reveal-delay="300">
-          <span class="mono-label text-muted">No raise</span>
-          <p class="t-note mt-2 text-muted">
-            We are not raising. If this is your thesis, write to
-            <a class="link-underline text-primary" href="mailto:hi@greenerai.top">hi@greenerai.top</a>.
+        <div class="mt-12 border-t border-rule pt-7" data-reveal data-reveal-delay="120">
+          <span class="mono-label text-primary">{d.statusLabel}</span>
+          <p class="t-body mt-2 text-muted">
+            {d.statusBody}{' '}
+            <a class="link-underline font-medium text-primary" href="mailto:hi@greenerai.top">
+              hi@greenerai.top
+            </a>.
           </p>
         </div>
       </div>

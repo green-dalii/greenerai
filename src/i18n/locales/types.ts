@@ -1,28 +1,12 @@
-// 全站文案字典类型 —— 唯一的文案契约。任何组件/页面不得绕过此接口。
+/**
+ * Site-wide typed copy contract — single source of truth for EN and ZH.
+ */
 
-/** 回执：把一条「声称」变成可核验的物件。source/endpoint/verify 必须真实可访问。 */
-export interface Receipt {
+export interface SourceReceipt {
   source: string;
   endpoint: string;
-  key?: string;
-  fetched: string;
-  verify: string;
-}
-
-/** 第一个案例的四行索引：名称 / 数字 / 一句话 / 来源 */
-export interface ProofRow {
-  name: string;
-  value: string;
-  valueLabel: string;
-  body: string;
-  href: string;
-  source: string;
-  /** 该行的可核回执 */
-  receipt: Receipt;
-  /** 滚动进入视口时的计数目标（数字本身仍以 value 为静态兜底） */
-  countTo?: number;
-  /** 计数后缀，如 '%' */
-  suffix?: string;
+  verified: string;
+  verifyCmd: string;
 }
 
 export interface Dict {
@@ -32,7 +16,6 @@ export interface Dict {
     ogTitle: string;
     ogDescription: string;
   };
-  /** 404 是唯一的双语同页：两份字典各取一半，同屏呈现。 */
   notFound: {
     title: string;
     eyebrow: string;
@@ -44,97 +27,253 @@ export interface Dict {
   brand: { homeHref: string };
   langSwitch: { label: string };
   nav: {
-    native: string;
-    work: string;
-    team: string;
+    shift: string;
+    lab: string;
+    craft: string;
     blog: string;
     github: string;
     githubHref: string;
     menuLabel: string;
   };
-
-  hero: {
-    eyebrow: string;
-    h1a: string;
-    h1b: string;
-    sub: string;
-    ctaPrimary: string;
-    ctaPrimaryHref: string;
-    ctaSecondary: string;
-    ctaSecondaryHref: string;
-    panel: {
-      oldLabel: string;
-      newLabel: string;
-      rows: { old: string; new: string }[];
-      caption: string;
+  home: {
+    hero: {
+      eyebrow: string;
+      line1: string;
+      line2Prefix: string;
+      line2Accent: string;
+      sub: string;
+      ctaPrimary: string;
+      ctaSecondary: string;
+      telemetryLabel: string;
+      stats: [
+        { value: string; label: string },
+        { value: string; label: string },
+        { value: string; label: string },
+      ];
+      scrollHint: string;
+    };
+    shift: {
+      eyebrow: string;
+      heading: string;
+      sub: string;
+      modeRetro: string;
+      modeNative: string;
+      retroCaption: string;
+      nativeCaption: string;
+      retroNodes: string[];
+      retroGate: string;
+      retroSticker: string;
+      nativeNodes: string[];
+      nativeLoopLabel: string;
+      metrics: {
+        handoffsLabel: string;
+        contextLabel: string;
+        cadenceLabel: string;
+        retro: { handoffs: string; context: string; cadence: string };
+        native: { handoffs: string; context: string; cadence: string };
+      };
+      pillars: [
+        { index: string; title: string; body: string },
+        { index: string; title: string; body: string },
+        { index: string; title: string; body: string },
+      ];
+    };
+    lab: {
+      eyebrow: string;
+      heading: string;
+      sub: string;
+      verifyToggle: string;
+      verifyClose: string;
+      copyCmd: string;
+      copiedCmd: string;
+      sourceLabel: string;
+      verifiedLabel: string;
+      boundaryLabel: string;
+      paradee: {
+        tag: string;
+        name: string;
+        summary: string;
+        boundary: string;
+        demoCta: string;
+        githubCta: string;
+        hfCta: string;
+        synthBtn: string;
+        synthRunning: string;
+        computeLabel: string;
+        audioLabel: string;
+        ratioLabel: string;
+        sizeLabel: string;
+        samples: [
+          {
+            id: string;
+            label: string;
+            text: string;
+            tokens: { text: string; lang: 'zh' | 'en' }[];
+            metric: string;
+            computeMs: number;
+            audioSec: number;
+          },
+          {
+            id: string;
+            label: string;
+            text: string;
+            tokens: { text: string; lang: 'zh' | 'en' }[];
+            metric: string;
+            computeMs: number;
+            audioSec: number;
+          },
+          {
+            id: string;
+            label: string;
+            text: string;
+            tokens: { text: string; lang: 'zh' | 'en' }[];
+            metric: string;
+            computeMs: number;
+            audioSec: number;
+          },
+        ];
+        receipt: SourceReceipt;
+      };
+      router: {
+        tag: string;
+        name: string;
+        summary: string;
+        boundary: string;
+        siteCta: string;
+        npmCta: string;
+        promptLabel: string;
+        probLabel: string;
+        routeLabel: string;
+        fastTier: string;
+        strongTier: string;
+        failoverTier: string;
+        scenarios: [
+          {
+            id: string;
+            chip: string;
+            prompt: string;
+            prob: number;
+            route: 'fast' | 'strong' | 'failover';
+            detail: string;
+            latency: string;
+          },
+          {
+            id: string;
+            chip: string;
+            prompt: string;
+            prob: number;
+            route: 'fast' | 'strong' | 'failover';
+            detail: string;
+            latency: string;
+          },
+          {
+            id: string;
+            chip: string;
+            prompt: string;
+            prob: number;
+            route: 'fast' | 'strong' | 'failover';
+            detail: string;
+            latency: string;
+          },
+        ];
+        stats: [
+          { value: string; label: string },
+          { value: string; label: string },
+          { value: string; label: string },
+        ];
+        receipt: SourceReceipt;
+      };
+      wiki: {
+        tag: string;
+        name: string;
+        summary: string;
+        boundary: string;
+        siteCta: string;
+        githubCta: string;
+        answerLabel: string;
+        vaultLabel: string;
+        hint: string;
+        claims: [
+          { id: string; text: string; ref: string; line: string },
+          { id: string; text: string; ref: string; line: string },
+          { id: string; text: string; ref: string; line: string },
+        ];
+        vaultLines: { num: string; text: string; claimId?: string }[];
+        stats: [
+          { value: string; label: string },
+          { value: string; label: string },
+        ];
+        receipt: SourceReceipt;
+      };
+      openttd: {
+        tag: string;
+        name: string;
+        summary: string;
+        boundary: string;
+        githubCta: string;
+        tabProfit: string;
+        tabBoundary: string;
+        profitCaption: string;
+        runs: [
+          { label: string; profit: string; delivered: string; pct: number },
+          { label: string; profit: string; delivered: string; pct: number },
+          { label: string; profit: string; delivered: string; pct: number },
+          { label: string; profit: string; delivered: string; pct: number },
+        ];
+        boundaryTitle: string;
+        boundaryBody: string;
+        boundaryStats: [
+          { value: string; label: string },
+          { value: string; label: string },
+          { value: string; label: string },
+          { value: string; label: string },
+        ];
+        receipt: SourceReceipt;
+      };
+    };
+    craft: {
+      eyebrow: string;
+      heading: string;
+      sub: string;
+      wingAi: {
+        label: string;
+        title: string;
+        domain: string;
+        body: string;
+        items: string[];
+      };
+      wingDesign: {
+        label: string;
+        title: string;
+        domain: string;
+        domainHref: string;
+        body: string;
+        items: string[];
+      };
+      howTitle: string;
+      howPoints: [
+        { title: string; body: string },
+        { title: string; body: string },
+        { title: string; body: string },
+      ];
+    };
+    notes: {
+      eyebrow: string;
+      heading: string;
+      allCta: string;
+    };
+    door: {
+      eyebrow: string;
+      line1: string;
+      line2Accent: string;
+      sub: string;
+      email: string;
+      copyBtn: string;
+      copiedBtn: string;
+      writeBtn: string;
+      footnote: string;
     };
   };
-
-  /** 旧跑法：新工具装在旧流程上，还是旧流程 */
-  retrofit: {
-    eyebrow: string;
-    heading: string;
-    body: string[];
-    oldLabel: string;
-    oldSteps: string[];
-    newLabel: string;
-    newSteps: string[];
-    handoffLabel: string;
-    oldNote: string;
-    nativeNote: string;
-    closing: string;
-  };
-
-  /** 定义：原生不是一套工具，是活怎么组织 */
-  native: {
-    eyebrow: string;
-    heading: string;
-    rows: { label: string; body: string }[];
-    closing: string;
-  };
-
-  /** 客户的变化：不是给产品加 AI，是重做活怎么流动 */
-  change: {
-    eyebrow: string;
-    heading: string;
-    body: string[];
-    closing: string;
-  };
-
-  /** 第一个案例：自己的公司 */
-  firstCase: {
-    eyebrow: string;
-    heading: string;
-    body: string[];
-    rows: ProofRow[];
-    closing: string;
-  };
-
-  team: {
-    eyebrow: string;
-    heading: string;
-    body: string[];
-    bridge: string;
-    tracks: { name: string; role: string }[];
-  };
-
-  receiptUi: {
-    label: string;
-    source: string;
-    endpoint: string;
-    field: string;
-    verified: string;
-    verify: string;
-  };
-
-  contact: {
-    eyebrow: string;
-    heading: string;
-    body: string;
-    email: { label: string; href: string };
-    note: string;
-  };
-
   blog: {
     meta: { title: string; description: string };
     eyebrow: string;
@@ -170,17 +309,28 @@ export interface Dict {
     backHome: string;
     issue: string;
   };
-
+  investors: {
+    title: string;
+    description: string;
+    eyebrow: string;
+    heading: string;
+    lead: string;
+    p1: string;
+    p2: string;
+    statusLabel: string;
+    statusBody: string;
+  };
   footer: {
     tagline: string;
-    connectLabel: string;
+    exploreLabel: string;
+    projectsLabel: string;
     langsLabel: string;
     writing: string;
     github: string;
     studio: string;
     email: string;
     investors: string;
-    projects: { label: string; items: { name: string; href: string }[] };
+    projects: { name: string; href: string }[];
     rights: string;
     verifiedOn: string;
   };

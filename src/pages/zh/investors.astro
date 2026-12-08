@@ -1,48 +1,50 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { getDict } from '../../i18n';
 
+const d = getDict('zh').investors;
 const alternates = { en: '/investors/', zh: '/zh/investors/' };
 ---
 
 <Base
-  title="给投资人 · 格润达理"
-  description="团队本身就是实验：一套 AI 原生的跑法，先跑在自己的公司上。"
+  title={d.title}
+  description={d.description}
   alternates={alternates}
   langHrefs={alternates}
   includeProductLd={false}
+  initialDarkNav
 >
-  <section class="bg-paper">
-    <article class="container-site pt-24 pb-24 md:pt-32 md:pb-32">
-      <div class="mx-auto max-w-[36rem]">
-        <span class="eyebrow block" data-reveal>给投资人</span>
-        <h1 class="t-statement mt-5 text-ink" data-reveal data-reveal-delay="60">
-          团队本身就是实验。
+  <section class="stage-obsidian pt-32 pb-20 md:pt-40 md:pb-24" data-nav-theme="dark">
+    <div class="container-site relative z-10">
+      <div class="mx-auto max-w-[42rem]">
+        <span class="eyebrow-dark block" data-reveal>{d.eyebrow}</span>
+        <h1 class="t-display mt-5 text-[var(--color-obsidian-ink)]" data-reveal data-reveal-delay="60">
+          {d.heading}
         </h1>
-
-        <p class="t-lead mt-7 text-ink/85" data-reveal data-reveal-delay="120">
-          格润达理是一支 AI 原生团队。我们要证明的不是「AI 让一个小团队更快」，而是跑法变了：
-          交接更少，做决定的人就是做事的人，活按 AI 能做什么来设计。
+        <p
+          class="t-lead mt-6 text-[var(--color-obsidian-muted)]"
+          data-reveal
+          data-reveal-delay="120"
+        >
+          {d.lead}
         </p>
+      </div>
+    </div>
+  </section>
 
-        <div class="mt-8 space-y-5">
-          <p class="t-body text-ink/80" data-reveal data-reveal-delay="180">
-            我们先把这套跑法跑在自己的公司上。四件公开的产物：一个 71,371 次下载的知识工具，
-            一个压到 8.46 MB 的中英双语语音模型，一个每月 2,110 次下载的路由，一个把「什么都没
-            运出去」的跑局公开的 agent。失败也是案例的一部分。客户转型案例还没有，那是下一个
-            证明。
-          </p>
-          <p class="t-body text-ink/80" data-reveal data-reveal-delay="240">
-            下一个证明，是把一个客户的流程从头到尾重做一遍，以及一套别人不用我们也能跑的模型。
-            如果这两样成立，单位经济会变——不是因为团队更便宜，而是因为交接不再是你付钱的那
-            部分。
-          </p>
-        </div>
+  <section class="bg-paper py-20 md:py-28" data-nav-theme="light">
+    <article class="container-site">
+      <div class="mx-auto max-w-[42rem] space-y-6">
+        <p class="t-body text-ink/85" data-reveal>{d.p1}</p>
+        <p class="t-body text-ink/85" data-reveal data-reveal-delay="60">{d.p2}</p>
 
-        <div class="mt-12 border-t border-rule pt-6" data-reveal data-reveal-delay="300">
-          <span class="mono-label text-muted">不融资</span>
-          <p class="t-note mt-2 text-muted">
-            我们目前不融资。如果这也是你的判断，写信给
-            <a class="link-underline text-primary" href="mailto:hi@greenerai.top">hi@greenerai.top</a>。
+        <div class="mt-12 border-t border-rule pt-7" data-reveal data-reveal-delay="120">
+          <span class="mono-label text-primary">{d.statusLabel}</span>
+          <p class="t-body mt-2 text-muted">
+            {d.statusBody}{' '}
+            <a class="link-underline font-medium text-primary" href="mailto:hi@greenerai.top">
+              hi@greenerai.top
+            </a>。
           </p>
         </div>
       </div>

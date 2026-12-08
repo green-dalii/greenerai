@@ -2,21 +2,19 @@
 import { getDict } from '../i18n';
 
 interface Props {
-  /** 当前页面的语言配对路径；缺省时回到两个语言的首页 */
   enHref?: string;
   zhHref?: string;
+  dark?: boolean;
 }
-const { enHref = '/', zhHref = '/zh/' } = Astro.props;
+const { enHref = '/', zhHref = '/zh/', dark = false } = Astro.props;
 const dict = getDict(Astro.currentLocale);
 const current = Astro.currentLocale;
 ---
 
-<!--
-  语言切换降权：原来是一个绿底白字的分段控件 —— 它是次级控件，却比 logo 还响。
-  现在只是一对文字，当前语言用一条下划线标出。导航里最响的东西应该是品牌与章节，不是语言。
-  触控目标仍 ≥36px（py-2.5 + text-sm）。
--->
-<nav class="lang-switch" aria-label={dict.langSwitch.label}>
+<nav
+  class:list={['lang-switch', dark && 'is-dark']}
+  aria-label={dict.langSwitch.label}
+>
   <a
     href={enHref}
     hreflang="en"
@@ -25,6 +23,7 @@ const current = Astro.currentLocale;
   >
     EN
   </a>
+  <span class="lang-sep" aria-hidden="true">/</span>
   <a
     href={zhHref}
     hreflang="zh-CN"
@@ -37,34 +36,52 @@ const current = Astro.currentLocale;
 
 <style>
   .lang-switch {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 0.9rem;
+    gap: 0.1rem;
+  }
+  .lang-sep {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    opacity: 0.32;
+    user-select: none;
   }
   .lang-switch-item {
     position: relative;
-    display: inline-block;
-    padding: 0.6rem 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    min-height: 36px;
+    padding: 0 0.35rem;
     font-size: 0.8125rem;
+    font-weight: 500;
     line-height: 1;
-    letter-spacing: 0.02em;
-    color: var(--color-muted);
+    color: var(--nav-muted, var(--color-muted));
     transition: color 0.2s ease;
   }
-  .lang-switch-item:hover {
-    color: var(--color-ink);
-  }
+  .lang-switch-item:hover,
   .lang-switch-item.is-current {
-    color: var(--color-ink);
+    color: var(--nav-ink, var(--color-ink));
   }
-  /* 当前语言：一条 2px 下划线，与导航的进度线同一种语言 */
   .lang-switch-item.is-current::after {
     content: '';
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0.28rem;
-    height: 2px;
-    background: var(--color-primary);
+    left: 0.35rem;
+    right: 0.35rem;
+    bottom: 0.45rem;
+    height: 1.5px;
+    background: var(--nav-accent, var(--color-primary));
+  }
+
+  .lang-switch.is-dark .lang-switch-item {
+    color: var(--color-obsidian-muted);
+  }
+  .lang-switch.is-dark .lang-switch-item:hover,
+  .lang-switch.is-dark .lang-switch-item.is-current {
+    color: var(--color-obsidian-ink);
+  }
+  .lang-switch.is-dark .lang-switch-item.is-current::after {
+    background: var(--color-signal);
   }
 </style>

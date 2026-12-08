@@ -22,7 +22,6 @@ const homeHref = isZh ? '/zh/' : '/';
 const blogHref = blogIndexPath(locale);
 const rssHref = isZh ? '/zh/rss.xml' : '/rss.xml';
 
-/* featured 是「置顶」而不是装饰：有置顶就排第一，其余仍按日期。 */
 const lead = posts.find((post) => post.data.featured) ?? posts[0];
 const ordered = lead ? [lead, ...posts.filter((post) => post.id !== lead.id)] : [];
 
@@ -63,18 +62,22 @@ const blogLd = {
   jsonLd={blogLd}
   includeProductLd={false}
   rssHref={rssHref}
+  initialDarkNav
 >
-  <!-- 报头：与首页 Hero 同一套编辑语言，但不复用 Hero 的版式骨架（那是首屏专属） -->
-  <section class="blog-masthead bg-paper-tint">
-    <div class="container-site pt-24 pb-14 md:pt-32 md:pb-20">
+  <section class="stage-obsidian pt-32 pb-16 md:pt-40 md:pb-22" data-nav-theme="dark">
+    <div class="container-site relative z-10">
       <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-x-8">
         <div class="md:col-span-8">
-          <span class="eyebrow block" data-reveal>{dict.blog.eyebrow}</span>
-          <h1 class="blog-title mt-5 text-ink" data-reveal data-reveal-delay="60">
+          <span class="eyebrow-dark block" data-reveal>{dict.blog.eyebrow}</span>
+          <h1
+            class="blog-title mt-5 text-[var(--color-obsidian-ink)]"
+            data-reveal
+            data-reveal-delay="60"
+          >
             {dict.blog.heading}
           </h1>
           <p
-            class="t-lead mt-6 max-w-[36rem] text-ink/85"
+            class="t-lead mt-6 max-w-[38rem] text-[var(--color-obsidian-muted)]"
             data-reveal
             data-reveal-delay="120"
           >
@@ -87,18 +90,19 @@ const blogLd = {
           data-reveal
           data-reveal-delay="180"
         >
-          <p class="mono-label text-muted">
+          <p class="mono-label text-[var(--color-obsidian-muted)]">
             {String(posts.length).padStart(2, '0')}
+            {' '}
             {posts.length === 1 ? dict.blog.entry : dict.blog.entries}
           </p>
-          <p class="mono-label text-muted">{dict.blog.bilingual}</p>
+          <p class="mono-label text-[var(--color-obsidian-muted)]">{dict.blog.bilingual}</p>
           <a class="blog-rss" href={rssHref}>{dict.blog.rss} ↗</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="bg-paper pt-12 pb-24 md:pt-16 md:pb-32">
+  <section class="bg-paper pt-14 pb-24 md:pt-20 md:pb-32" data-nav-theme="light">
     <div class="container-site">
       <div class="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-x-12">
         <div class="md:col-span-8">
@@ -113,11 +117,10 @@ const blogLd = {
           }
         </div>
 
-        <!-- 右栏：这个栏目是什么，以及两条不该藏起来的入口 -->
         <aside class="md:col-span-3 md:col-start-10">
           <div class="md:sticky md:top-24">
-            <p class="mono-label text-muted">{dict.blog.aboutLabel}</p>
-            <p class="t-note mt-3 text-ink/75">{dict.blog.aboutBody}</p>
+            <p class="mono-label text-primary">{dict.blog.aboutLabel}</p>
+            <p class="t-note mt-3 text-muted">{dict.blog.aboutBody}</p>
 
             <div class="mt-7 flex flex-col gap-2.5 border-t border-rule pt-4">
               <a class="blog-rail-link" href={homeHref}>{dict.blog.startHere} →</a>
@@ -140,9 +143,9 @@ const blogLd = {
     text-wrap: balance;
   }
   html[lang^='zh'] .blog-title {
-    font-size: clamp(2.25rem, 5vw, 4rem);
-    line-height: 1.26;
-    letter-spacing: -0.004em;
+    font-size: clamp(2.15rem, 4.8vw, 3.85rem);
+    line-height: 1.24;
+    letter-spacing: -0.01em;
   }
 
   .blog-rss {
@@ -152,14 +155,14 @@ const blogLd = {
     font-size: 11px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--color-primary);
+    color: var(--color-signal);
     text-decoration-line: underline;
     text-decoration-style: dotted;
     text-underline-offset: 0.28em;
     transition: opacity 0.2s ease;
   }
   .blog-rss:hover {
-    opacity: 0.7;
+    opacity: 0.78;
   }
   html[lang^='zh'] .blog-rss {
     font-family: var(--font-sans);
@@ -169,7 +172,7 @@ const blogLd = {
   }
 
   .blog-rail-link {
-    font-size: 0.8125rem;
+    font-size: 0.84rem;
     line-height: 1.6;
     color: var(--color-muted);
     text-decoration-line: underline;
@@ -180,8 +183,5 @@ const blogLd = {
   }
   .blog-rail-link:hover {
     color: var(--color-primary);
-  }
-  html[lang^='zh'] .blog-rail-link {
-    font-size: 0.875rem;
   }
 </style>

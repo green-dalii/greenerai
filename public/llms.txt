@@ -1,54 +1,35 @@
 # Greener-Dalii · 格润达理
 
-> AI-native. Not AI-retrofitted.
-> We rebuild how businesses run, around what AI can do. / 我们重做企业的活怎么跑。
+> From model weights to the final pixel. / 从模型权重，到最终像素。
+> AI Engineering × Design Studio. We design and build AI-native systems, models, and workflows that hold up in production.
 
-> Detailed reference (long-form, with mechanism + numbers + sources): [llms-full.txt](https://greenerai.top/llms-full.txt)
+> Detailed reference: [llms-full.txt](https://greenerai.top/llms-full.txt)
 
-## About
+## Overview
 
-- [Greener-Dalii · 格润达理](https://greenerai.top/): An AI-native team. Not an AI product studio, not an outsourcing shop. We rebuild how businesses run, around what AI can do.
-- [The retrofit](https://greenerai.top/#retrofit): A new tool on an old workflow is still an old workflow. Most companies add AI to the way they already work; the tools change, the work doesn't.
-- [AI-native](https://greenerai.top/#native): Native is not a stack. It is how the work is organized — work designed around the model, tools built in-house, the people who decide are the people who do.
-- [What changes](https://greenerai.top/#change): We do not add AI to your product. We rebuild how the work moves. Output, cost, and roles change together.
-- [The first case](https://greenerai.top/#first-case): We are our own first case. Four public artifacts; no client transformations yet; the failures are part of the case.
-- [The team](https://greenerai.top/#team): A small AI-native team. Not an agency.
-- [Contact](https://greenerai.top/#contact): You don't need an AI project. Bring the workflow that's stuck.
+- [Greener-Dalii · 格润达理](https://greenerai.top/): AI-native engineering and design studio team under one roof.
+- [The Shift](https://greenerai.top/#shift): Rebuilding workflows around what AI can actually do today, rather than bolting chatbots onto legacy relays.
+- [Open Workbench](https://greenerai.top/#work): Four live, open-source artifacts with verifiable sources and honest technical boundaries.
+- [Two Wings, One Hand](https://greenerai.top/#craft): AI Systems Engineering (greenerai.top) paired with Greener-Dalii Design Studio (greenerdalii.top).
+- [Contact](https://greenerai.top/#contact): hi@greenerai.top — direct to the builders.
 
-## Blog
+## Open-Source Artifacts (Verified 2026-12-07)
 
-- [Blog · Greener-Dalii](https://greenerai.top/blog/): Notes from an AI-native team — what we learned building the last thing, including the parts that didn't work.
-- [A company is a lever, not a headcount.](https://greenerai.top/blog/lever-not-headcount/): The first essay — the department as a map of handoffs, and why the loop no longer needs one.
-- [A voice that fits in 8 MB.](https://greenerai.top/blog/a-voice-in-8mb/): A field note on compressing a bilingual TTS teacher into 8.46 MB — the checks, the failures, and what is left.
-- [博客 · 格润达理](https://greenerai.top/zh/blog/): 中文文章，独立写作，不是英文版的逐句翻译。
-- [RSS · EN](https://greenerai.top/rss.xml) / [RSS · 中文](https://greenerai.top/zh/rss.xml): New writing, no cadence.
+- [Paradee-zh](https://green-dalii.github.io/paradee-zh/): 8.46 MB int8 ONNX bilingual Mandarin/English TTS (7.885M params, distilled from 82M teacher), 35–37× real time on one CPU thread, runs in-browser. Apache-2.0. Honest trade-off: −0.38 MOS Mandarin naturalness vs teacher (UTMOS22, no human listening panel).
+- [Shift-Router](https://shiftrouter.greenerai.top/): 2,156 downloads/month on npm (pi 893 + dsh 1,263), 0 runtime dependencies, 710 KB unpacked. Turn-by-turn probabilistic model router with instant escalation and same-turn failover. MIT.
+- [Karpathy LLM Wiki](https://llmwiki.greenerai.top/): 76,894 Obsidian downloads, 837 stars, 100 forks. Local-first Markdown knowledge base where every synthesized answer cites its exact source line. Apache-2.0.
+- [OpenTTD Agent](https://github.com/green-dalii/openttd-agent): Live simulation harness running verified profitable freight lines (+20.66 / +36.90 / +36.91 operating profit per game day across promotion gate runs, zero scripted strategy) while publishing honest statistical boundaries (cross-run memory remains `not determinable` at n=2, paired CV 1.12). MIT.
 
-## Work
+## Field Notes
 
-- [Karpathy LLM Wiki](https://greenerai.top/#first-case): 71,371 downloads. A knowledge tool that answers from your notes, with sources.
-- [Paradee-zh](https://greenerai.top/blog/a-voice-in-8mb/): 8.46 MB. A bilingual voice model small enough to live inside a product.
-- [Shift-Router](https://shiftrouter.greenerai.top/): 2,110 downloads/month, zero runtime dependencies, in production.
-- [OpenTTD agent](https://github.com/green-dalii/openttd-agent): 70% of 500-second runs deliver nothing; the failures are published. MIT.
-
-## Products
-
-- [Karpathy LLM Wiki](https://llmwiki.greenerai.top/): Karpathy's LLM Wiki, rebuilt as an Obsidian plugin. Your notes become a knowledge base that answers — every answer links back to the note it came from, and the whole thing runs inside your vault.
-- [Karpathy LLM Wiki · GitHub](https://github.com/GD4AI/obsidian-llm-wiki): Open-source repository (Apache-2.0).
-- [Shift-Router](https://shiftrouter.greenerai.top/): Task-level router for coding agents. Every turn is triaged, instant upgrades when it counts, same-turn failover on rate limits.
-- [Shift-Router for Pi](https://www.npmjs.com/package/pi-shift-router): Pi extension. Zero runtime dependencies, 669 kB unpacked, 2,110 monthly downloads.
-- [Shift-Router for DeepSeek Harness](https://github.com/green-dalii/dsh-shift-router): Source for the DeepSeek Harness implementation.
-
-## Tooling
-
-- [dsh-plugin-dev-skill](https://github.com/green-dalii/dsh-plugin-dev-skill): An agent skill that teaches coding agents to build DeepSeek Harness plugins — tools, adapters, services, events, packaging. MIT.
+- [Blog · EN](https://greenerai.top/blog/) / [笔记 · 中文](https://greenerai.top/zh/blog/)
+- [A voice that fits in 8 MB.](https://greenerai.top/blog/a-voice-in-8mb/)
+- [A company is a lever, not a headcount.](https://greenerai.top/blog/lever-not-headcount/)
+- [RSS · EN](https://greenerai.top/rss.xml) / [RSS · 中文](https://greenerai.top/zh/rss.xml)
 
 ## Organization
 
-- [Greener-Dalii on GitHub](https://github.com/green-dalii): All repositories.
-- [Design Studio — greenerdalii.top](https://greenerdalii.top): The parallel design practice — where taste is trained.
-- [Contact — hi@greenerai.top](mailto:hi@greenerai.top): We answer.
-
-## Optional
-
-- [Sitemap](https://greenerai.top/sitemap-index.xml): All pages, en + zh-CN.
-- [robots.txt](https://greenerai.top/robots.txt): Crawler policy, with explicit allow-listing for GPTBot, ClaudeBot, PerplexityBot, CCBot, and Google-Extended.
+- [GitHub](https://github.com/green-dalii)
+- [Design Studio](https://greenerdalii.top)
+- [For investors](https://greenerai.top/investors/)
+- [Contact](mailto:hi@greenerai.top)

@@ -530,16 +530,11 @@ const breadcrumbLd = {
     margin: 0;
   }
   html[lang^='zh'] .post-plate blockquote {
-    font-family:
-      'Instrument Serif',
-      'PingFang SC',
-      'Hiragino Sans GB',
-      'Microsoft YaHei',
-      'Noto Sans CJK SC',
-      'Source Han Sans SC',
-      sans-serif;
+    /* 中文引文与中文标题同一套声线：--font-display 在 zh 下已切到无衬线 */
+    font-family: var(--font-display);
+    font-weight: 500;
     line-height: 1.58;
-    letter-spacing: -0.004em;
+    letter-spacing: 0;
   }
   @media (min-width: 768px) {
     .post-plate {

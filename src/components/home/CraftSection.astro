@@ -1,0 +1,265 @@
+---
+/**
+ * Act 4 — Two Wings, One Hand.
+ * Engineering depth (greenerai.top) × Design Studio taste (greenerdalii.top).
+ */
+import { getDict } from '../../i18n';
+
+const d = getDict(Astro.currentLocale).home.craft;
+---
+
+<section id="craft" class="craft-section" data-nav-theme="light">
+  <span id="team" class="sr-only"></span>
+  <span id="organism" class="sr-only"></span>
+  <span id="offer" class="sr-only"></span>
+
+  <div class="container-site">
+    <div class="craft-head" data-reveal>
+      <div>
+        <span class="eyebrow block">{d.eyebrow}</span>
+        <h2 class="t-display mt-4 max-w-[19ch] text-ink">{d.heading}</h2>
+      </div>
+      <p class="t-lead max-w-[34rem] text-muted">{d.sub}</p>
+    </div>
+
+    <!-- Asymmetric Dual-Wing Architectural Spread -->
+    <div class="wings-grid" data-reveal data-reveal-delay="80">
+      <div class="wing-card wing-ai">
+        <div class="wing-top">
+          <span class="mono-label text-primary">{d.wingAi.label}</span>
+          <span class="wing-domain">{d.wingAi.domain}</span>
+        </div>
+        <h3 class="t-statement mt-5 text-ink">{d.wingAi.title}</h3>
+        <p class="t-body mt-3 max-w-[34rem] text-muted">{d.wingAi.body}</p>
+        <ul class="wing-list mt-7">
+          {
+            d.wingAi.items.map((item) => (
+              <li>
+                <span class="wing-bullet" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="wing-card wing-design">
+        <div class="wing-top">
+          <span class="mono-label text-[var(--color-signal)]">{d.wingDesign.label}</span>
+          <a
+            href={d.wingDesign.domainHref}
+            target="_blank"
+            rel="noreferrer"
+            class="wing-domain wing-domain-link"
+          >
+            {d.wingDesign.domain} ↗
+          </a>
+        </div>
+        <h3 class="t-statement mt-5 text-[var(--color-obsidian-ink)]">{d.wingDesign.title}</h3>
+        <p class="t-body mt-3 max-w-[34rem] text-[var(--color-obsidian-muted)]">
+          {d.wingDesign.body}
+        </p>
+        <ul class="wing-list wing-list-dark mt-7">
+          {
+            d.wingDesign.items.map((item) => (
+              <li>
+                <span class="wing-bullet wing-bullet-dark" aria-hidden="true"></span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <!-- How we work with teams -->
+    <div class="how-wrap" data-reveal data-reveal-delay="120">
+      <div class="how-title-col">
+        <span class="eyebrow block">{d.howTitle}</span>
+      </div>
+      <div class="how-points">
+        {
+          d.howPoints.map((pt, i) => (
+            <div class="how-row">
+              <span class="how-idx">0{i + 1}</span>
+              <div>
+                <h4 class="how-pt-title">{pt.title}</h4>
+                <p class="t-body mt-2 text-muted">{pt.body}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .craft-section {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-rule);
+    padding-block: clamp(5rem, 11vh, 8.5rem);
+  }
+
+  .craft-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 1.5rem clamp(2rem, 5vw, 5rem);
+    align-items: end;
+  }
+
+  .wings-grid {
+    margin-top: clamp(2.5rem, 6vh, 4rem);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .wing-card {
+    border-radius: var(--radius-card);
+    padding: clamp(1.75rem, 3.5vw, 2.75rem);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s var(--ease-signature), border-color 0.3s ease;
+  }
+  .wing-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .wing-ai {
+    background: var(--color-paper);
+    border: 1px solid var(--color-rule);
+  }
+  .wing-ai:hover {
+    border-color: var(--color-primary);
+  }
+
+  .wing-design {
+    background: var(--color-obsidian-elevated);
+    border: 1px solid rgba(46, 229, 157, 0.22);
+    position: relative;
+    overflow: hidden;
+  }
+  .wing-design::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(46, 229, 157, 0.14), transparent 70%);
+    pointer-events: none;
+  }
+
+  .wing-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .wing-design .wing-top {
+    border-bottom-color: var(--color-obsidian-rule);
+  }
+
+  .wing-domain {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--color-muted);
+  }
+  .wing-domain-link {
+    color: var(--color-obsidian-muted);
+    transition: color 0.2s ease;
+  }
+  .wing-domain-link:hover {
+    color: var(--color-signal);
+  }
+
+  .wing-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 0;
+    display: grid;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 1.75rem;
+  }
+  .wing-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: 0.9rem;
+    color: var(--color-ink);
+  }
+  .wing-list-dark li {
+    color: color-mix(in oklab, var(--color-obsidian-ink) 88%, transparent);
+  }
+  .wing-bullet {
+    margin-top: 0.55em;
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background: var(--color-primary);
+  }
+  .wing-bullet-dark {
+    background: var(--color-signal);
+  }
+
+  /* How we work */
+  .how-wrap {
+    margin-top: clamp(3.5rem, 8vh, 5.5rem);
+    padding-top: clamp(2.25rem, 5vh, 3.25rem);
+    border-top: 1px solid var(--color-rule);
+    display: grid;
+    grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 5vw, 4.5rem);
+  }
+  .how-points {
+    display: grid;
+    gap: 0;
+  }
+  .how-row {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.45rem;
+    border-bottom: 1px solid var(--color-rule);
+    align-items: baseline;
+  }
+  .how-row:first-child {
+    padding-top: 0;
+  }
+  .how-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .how-idx {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-primary);
+    letter-spacing: 0.12em;
+  }
+  .how-pt-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--color-ink);
+  }
+  html[lang^='zh'] .how-pt-title {
+    font-weight: 500;
+    font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  }
+
+  @media (max-width: 960px) {
+    .craft-head,
+    .wings-grid,
+    .how-wrap {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

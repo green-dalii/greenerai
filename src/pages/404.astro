@@ -2,45 +2,42 @@
 import Base from '../layouts/Base.astro';
 import { getDict } from '../i18n';
 
-/* 全站唯一的双语同页：一个静态 404 要同时招呼两种语言的访客。
-   文案仍走字典（components 内不写死文案），两份各取一半。 */
 const enDict = getDict('en');
 const zhDict = getDict('zh');
 const en = enDict.notFound;
 const zh = zhDict.notFound;
 ---
 
-<!--
-  真实的 404。之前没有这个文件，Cloudflare Pages 把所有未知路径回落到 index.html
-  并返回 200 —— 即「软 404」：任何拼错的 URL 都变成首页的一份重复副本，可无限爬。
-  这里必须同时给出状态码与去向。
--->
-<Base title={en.title} description={en.body} noindex includeProductLd={false}>
-  <section class="relative overflow-hidden bg-paper-tint">
-    <div class="container-site relative z-10 pt-24 pb-20 md:pt-32 md:pb-28">
-      <span class="eyebrow block">{en.eyebrow}</span>
+<Base title={en.title} description={en.body} noindex includeProductLd={false} initialDarkNav>
+  <section class="stage-obsidian min-h-[76vh] flex items-center pt-32 pb-24" data-nav-theme="dark">
+    <div class="container-site relative z-10">
+      <span class="eyebrow-dark block">{en.eyebrow}</span>
+      <h1 class="t-hero mt-6 text-[var(--color-obsidian-ink)]">{en.heading}</h1>
+      <p class="t-lead mt-7 max-w-xl text-[var(--color-obsidian-muted)]">{en.body}</p>
+      <p lang="zh-CN" class="t-body mt-3 max-w-xl text-[var(--color-obsidian-muted)]/85">
+        {zh.body}
+      </p>
 
-      <h1 class="t-hero mt-6 text-ink">{en.heading}</h1>
-
-      <p class="t-lead mt-8 max-w-xl text-ink/85">{en.body}</p>
-
-      <p lang="zh-CN" class="t-lead mt-4 max-w-xl text-ink/85">{zh.body}</p>
-
-      <div class="mt-10 flex flex-col gap-3 sm:flex-row">
-        <a class="btn-primary" href="/">{en.home}</a>
-        <a class="btn-secondary" href="/zh/">{zh.home}</a>
-        <a class="btn-secondary" href="https://github.com/green-dalii" rel="noreferrer">
-          GitHub
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a class="btn-signal" href="/">{en.home}</a>
+        <a class="btn-ghost-dark" href="/zh/">{zh.home}</a>
+        <a
+          class="btn-ghost-dark"
+          href="https://github.com/green-dalii"
+          target="_blank"
+          rel="noreferrer"
+        >
+          GitHub ↗
         </a>
       </div>
 
-      <p class="t-note mt-8 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <a class="link-underline text-primary" href="/blog/">{enDict.nav.blog}</a>
-        <span class="text-rule-strong" aria-hidden="true">·</span>
-        <a class="link-underline text-primary" href="/zh/blog/">{zhDict.nav.blog}</a>
+      <p class="t-note mt-9 flex flex-wrap items-center gap-4 text-[var(--color-obsidian-muted)]">
+        <a class="link-underline text-[var(--color-signal)]" href="/blog/">{enDict.nav.blog}</a>
+        <span aria-hidden="true">·</span>
+        <a class="link-underline text-[var(--color-signal)]" href="/zh/blog/">{zhDict.nav.blog}</a>
       </p>
 
-      <p class="mono-label mt-9 text-muted">{en.note}</p>
+      <p class="mono-label mt-10 text-[var(--color-obsidian-muted)]/75">{en.note}</p>
     </div>
   </section>
 </Base>

@@ -1,28 +1,22 @@
 ---
 import '../styles/global.css';
-// 自托管字体（@fontsource，latin 子集）—— 替代 Google Fonts 渲染阻塞
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
 import '@fontsource/instrument-serif/latin-400.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
-import '@fontsource/jetbrains-mono/latin-600.css';
-/* 预加载首屏 LCP 字体。Instrument Serif 只用于 display 字号（H1 100px），
-   它晚到 300ms 就是一次肉眼可见的字体重排；preload 让它与 CSS 并行下载。 */
 import serifRoman from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
 import serifItalic from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
+import ZhFonts from '../components/ZhFonts.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { getDict } from '../i18n';
 
-/* 允许页面覆写 head —— 404 需要自己的 title / description / noindex。
-   不传时行为与以前完全一致（全站文案仍以字典为唯一来源）。 */
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
-  /** 社交卡标题/描述默认继承首页口号；文章页传自己的 */
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
@@ -34,15 +28,14 @@ interface Props {
     section?: string;
     tags?: string[];
   };
-  /** 语言配对：canonical 的 hreflang 与语言切换共用一份路径，避免两处各写一套 */
   alternates?: { en: string; zh: string };
   langHrefs?: { en: string; zh: string };
-  /** 追加的 JSON-LD（BlogPosting / BreadcrumbList 等） */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
-  /** 首页才输出产品结构化数据；文章页关掉，避免无关实体稀释页面主题 */
   includeProductLd?: boolean;
   rssHref?: string;
+  initialDarkNav?: boolean;
 }
+
 const {
   title,
   description,
@@ -57,6 +50,7 @@ const {
   jsonLd,
   includeProductLd = true,
   rssHref,
+  initialDarkNav = false,
 } = Astro.props;
 
 const dict = getDict(Astro.currentLocale);
@@ -64,15 +58,14 @@ const pageTitle = title ?? dict.meta.title;
 const pageDescription = description ?? dict.meta.description;
 const socialTitle = ogTitle ?? dict.meta.ogTitle;
 const socialDescription = ogDescription ?? dict.meta.ogDescription;
-const lang = Astro.currentLocale === 'zh' ? 'zh-CN' : 'en';
 const isZh = Astro.currentLocale === 'zh';
+const lang = isZh ? 'zh-CN' : 'en';
 
 const siteUrl = 'https://greenerai.top';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const altEn = new URL(alternates?.en ?? '/', Astro.site).toString();
 const altZh = new URL(alternates?.zh ?? '/zh/', Astro.site).toString();
 const ldLang = isZh ? 'zh-CN' : 'en-US';
-// 分享卡按语言各一张 —— 与站点同一套 token / 字体 / 口号渲染（源：/og-card、/zh/og-card）
 const ogImage = ogImageProp
   ? new URL(ogImageProp, Astro.site).toString()
   : siteUrl + (isZh ? '/og-image-zh.jpg' : '/og-image.jpg');
@@ -80,7 +73,6 @@ const extraLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const rss = rssHref ?? (isZh ? '/zh/rss.xml' : '/rss.xml');
 const rssUrl = new URL(rss, Astro.site).toString();
 
-// JSON-LD —— 机器可读实体（LLM 引擎/GEO 关键）
 const organizationLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -95,20 +87,29 @@ const organizationLd = {
     email: 'hi@greenerai.top',
     availableLanguage: ['English', 'zh-Hans'],
   },
-  knowsAbout: ['leverage for the AI-native era', 'local-first knowledge tools', 'model routing for coding agents', 'open source'],
+  knowsAbout: [
+    'AI-native systems engineering',
+    'on-device speech models',
+    'model routing for coding agents',
+    'local-first knowledge tools',
+    'product design',
+  ],
   industry: 'Software',
   sameAs: [
     'https://github.com/green-dalii',
     'https://greenerdalii.top',
-    // 仓库已迁至 GD4AI（旧路径 301 指过去，但实体声明要用规范地址）
     'https://github.com/GD4AI/obsidian-llm-wiki',
     'https://github.com/green-dalii/pi-shift-router',
     'https://github.com/green-dalii/dsh-shift-router',
     'https://llmwiki.greenerai.top',
     'https://shiftrouter.greenerai.top',
+    'https://github.com/green-dalii/paradee-zh',
+    'https://huggingface.co/greenerdalii/paradee-zh-8m-bilingual',
+    'https://github.com/green-dalii/openttd-agent',
     'https://x.com/greenerdalii',
   ],
 };
+
 const websiteLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -116,8 +117,14 @@ const websiteLd = {
   url: siteUrl + '/',
   inLanguage: ldLang,
 };
-// GEO 关键：让 LLM 拿到两个产品的机器可读字段（license / 价格 / 来源 / 同件）
-const productLd = (name: string, url: string, license: string, repoUrl: string, description: string) => ({
+
+const productLd = (
+  name: string,
+  url: string,
+  license: string,
+  repoUrl: string,
+  desc: string,
+) => ({
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name,
@@ -128,21 +135,29 @@ const productLd = (name: string, url: string, license: string, repoUrl: string, 
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   codeRepository: repoUrl,
   publisher: { '@type': 'Organization', name: 'Greener-Dalii', url: siteUrl + '/' },
-  description,
+  description: desc,
 });
+
 const karpathyWikiLd = productLd(
   'Karpathy LLM Wiki',
   'https://llmwiki.greenerai.top/',
   'Apache-2.0',
-  'https://github.com/green-dalii/obsidian-llm-wiki',
-  "Karpathy's LLM Wiki, rebuilt as an Obsidian plugin. Your notes become a knowledge base that answers — every answer cites its source, nothing leaves your machine.",
+  'https://github.com/GD4AI/obsidian-llm-wiki',
+  'Local-first Obsidian plugin turning personal notes into a source-cited knowledge wiki.',
+);
+const paradeeLd = productLd(
+  'Paradee-zh',
+  'https://green-dalii.github.io/paradee-zh/',
+  'Apache-2.0',
+  'https://github.com/green-dalii/paradee-zh',
+  'An 8.46 MB int8 ONNX bilingual Mandarin/English TTS model (7.885M params) running 35-37x real time on one CPU thread.',
 );
 const shiftRouterLd = productLd(
   'Shift-Router',
   'https://shiftrouter.greenerai.top/',
   'MIT',
   'https://github.com/green-dalii/pi-shift-router',
-  'Task-level router for coding agents. Every turn is triaged, instant upgrades when it counts, same-turn failover on rate limits. One brand, two hosts (Pi & DeepSeek Harness).',
+  'Zero-dependency probabilistic task-level model router for coding agents with instant escalation and same-turn failover.',
 );
 ---
 
@@ -161,14 +176,22 @@ const shiftRouterLd = productLd(
         <meta name="robots" content="index,follow,max-image-preview:large" />
       )
     }
-    <meta name="theme-color" content="#0a6c4b" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#080b09" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
 
-    <link rel="preload" as="font" type="font/woff2" href={serifRoman} crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href={serifItalic} crossorigin />
+    {
+      isZh ? (
+        <ZhFonts />
+      ) : (
+        <>
+          <link rel="preload" as="font" type="font/woff2" href={serifRoman} crossorigin />
+          <link rel="preload" as="font" type="font/woff2" href={serifItalic} crossorigin />
+        </>
+      )
+    }
 
     {!noindex && <link rel="canonical" href={canonical} />}
     {
@@ -180,12 +203,7 @@ const shiftRouterLd = productLd(
         </>
       )
     }
-    <link
-      rel="alternate"
-      type="application/rss+xml"
-      title={dict.blog.rssTitle}
-      href={rssUrl}
-    />
+    <link rel="alternate" type="application/rss+xml" title={dict.blog.rssTitle} href={rssUrl} />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Greener-Dalii" />
@@ -211,11 +229,7 @@ const shiftRouterLd = productLd(
     }
     {article?.author && <meta property="article:author" content={article.author} />}
     {article?.section && <meta property="article:section" content={article.section} />}
-    {
-      article?.tags?.map((tag) => (
-        <meta property="article:tag" content={tag} />
-      ))
-    }
+    {article?.tags?.map((tag) => <meta property="article:tag" content={tag} />)}
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@greenerdalii" />
@@ -224,35 +238,25 @@ const shiftRouterLd = productLd(
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={socialTitle} />
 
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(organizationLd)}></script>
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteLd)}></script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(organizationLd)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteLd)} />
     {
       includeProductLd && (
         <>
-          <script
-            type="application/ld+json"
-            is:inline
-            set:html={JSON.stringify(karpathyWikiLd)}
-          ></script>
-          <script
-            type="application/ld+json"
-            is:inline
-            set:html={JSON.stringify(shiftRouterLd)}
-          ></script>
+          <script type="application/ld+json" is:inline set:html={JSON.stringify(karpathyWikiLd)} />
+          <script type="application/ld+json" is:inline set:html={JSON.stringify(shiftRouterLd)} />
+          <script type="application/ld+json" is:inline set:html={JSON.stringify(paradeeLd)} />
         </>
       )
     }
     {
       extraLd.map((ld) => (
-        <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)}></script>
+        <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
       ))
     }
-
-    <!-- 注意：内容隐藏由 motion.ts 成功初始化后加上的 .motion-ready 门控。
-         无 JS / 脚本失败 → 不加该类 → 内容保持可见（不会再出现整页空白）。 -->
   </head>
   <body>
-    <Nav langHrefs={langHrefs} />
+    <Nav langHrefs={langHrefs} initialDark={initialDarkNav} />
     <main><slot /></main>
     <Footer langHrefs={langHrefs} />
     <script src="../scripts/motion.ts"></script>

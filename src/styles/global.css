@@ -1,213 +1,193 @@
 @import "tailwindcss";
 
-/* ============================================================
-   Design tokens — 8 colors, each with one job.
-   增减任何一个 token 都必须先说明它替掉了谁。
-   ============================================================ */
+/* ==========================================================================
+   Greener-Dalii Design System — Obsidian × Alabaster × Signal Emerald
+   --------------------------------------------------------------------------
+   Cinema polarity: Deep Obsidian Dark (#080b09) ↔ Museum Alabaster (#f6f7f4)
+   Brand green DNA: Forest Primary (#0a6c4b) + Signal Emerald (#2ee59d)
+   Typography: Instrument Serif (EN) / Noto Serif SC (ZH) + Inter + JetBrains Mono
+   ========================================================================== */
+
 @theme {
-  /* 签名缓动：GSAP 侧用 expo.out，CSS 侧用这条 —— 同一条手感，改一起改 */
   --ease-signature: cubic-bezier(0.16, 0.84, 0.24, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --color-ink: #14161a; /* 标题 + 正文 — 17.6:1 */
-  --color-muted: #6b7280; /* 次级文字 / 图注 — 4.83:1 (AA) */
-  --color-paper: #ffffff;
-  --color-paper-tint: #f7faf8;
-  --color-rule: #e6e8e6; /* 发丝分隔线 */
-  --color-rule-strong: #cfd2cf; /* 需要被看见的规则线 */
-  --color-primary: #0a6c4b; /* 6.44:1 */
-  --color-accent: #34d399; /* 纯装饰 — 全站 ≤3 处 */
+  /* Light museum surfaces */
+  --color-paper: #f6f7f4;
+  --color-surface: #ffffff;
+  --color-paper-tint: #eef2ee;
+  --color-ink: #111513;
+  --color-muted: #56615b;
+  --color-rule: #dfe4df;
+  --color-rule-strong: #c5cdc6;
 
-  /* 字体：编辑感衬线 display + Inter UI + JetBrains Mono（自托管，latin 子集） */
-  --font-display: "Instrument Serif", "Greener Serif CJK", Georgia, "Songti SC", "Noto Serif SC",
-    "Source Han Serif SC", serif;
-  --font-sans: "Inter", "Greener Sans CJK", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Dark obsidian stages */
+  --color-obsidian: #080b09;
+  --color-obsidian-elevated: #0f1411;
+  --color-obsidian-panel: #141b17;
+  --color-obsidian-ink: #f3f5f2;
+  --color-obsidian-muted: #93a098;
+  --color-obsidian-rule: rgba(243, 245, 242, 0.11);
+  --color-obsidian-rule-strong: rgba(243, 245, 242, 0.22);
+
+  /* Brand greens */
+  --color-primary: #0a6c4b;
+  --color-primary-deep: #074f37;
+  --color-signal: #2ee59d;
+  --color-signal-soft: rgba(46, 229, 157, 0.14);
+  --color-accent: #10b981;
+  --color-amber: #f59e0b;
+
+  /* Typography */
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", "Source Han Sans SC", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  /* 圆形度：按钮 8px / 卡片 12px —— 无胶囊 */
+  /* Geometry — architectural, never pill-soft */
   --radius-btn: 8px;
-  --radius-card: 12px;
+  --radius-card: 14px;
 }
 
-/* ============================================================
+/* ==========================================================================
+   Chinese Editorial Display Voice — Self-Hosted Noto Serif SC
+   ========================================================================== */
+html[lang^="zh"] {
+  --font-display: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+}
+
+/* ==========================================================================
    Base
-   ============================================================ */
+   ========================================================================== */
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    background: var(--color-obsidian);
   }
+
   body {
-    @apply bg-paper font-sans text-ink antialiased;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
     font-size: 1rem;
-    line-height: 1.7;
+    line-height: 1.68;
     font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
   }
+
   ::selection {
-    background: color-mix(in oklab, var(--color-accent) 45%, white);
-    color: var(--color-primary);
+    background: color-mix(in oklab, var(--color-signal) 34%, transparent);
+    color: inherit;
   }
-  /* 表单控件不吃页面字体 —— 在 base 层统一，组件层仍可覆盖 */
+
   :is(button, input, select, textarea) {
     font: inherit;
     color: inherit;
   }
-  /* 标题不吃段落行高；字距收紧是衬线 display 的必须动作 */
+
   h1,
   h2,
   h3 {
     text-wrap: balance;
   }
-  /* 中文：正文行高 1.85、字距微开、标点挤压、中西文自动间隙 */
+
   html[lang^="zh"] body {
     line-height: 1.85;
     letter-spacing: 0.01em;
   }
+
   html[lang^="zh"] :is(h1, h2, h3) {
-    line-height: 1.34;
-    letter-spacing: -0.004em;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
     line-break: strict;
     word-break: normal;
-    text-autospace: normal;
   }
-  /* 行首全角标点负缩进（悬挂标点），Safari/新版 Chrome 生效，其余静默降级 */
+
   :is(p, h1, h2, h3, li) {
     hanging-punctuation: first allow-end;
   }
+
   html[lang^="zh"] p {
     text-spacing-trim: trim-start;
   }
 }
 
-/* ============================================================
-   Layout
-   ============================================================ */
+/* ==========================================================================
+   Core Layout & Typographic Scale
+   ========================================================================== */
 @layer components {
   .container-site {
-    @apply mx-auto w-full max-w-[1280px] px-6 md:px-8;
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1320px;
+    padding-inline: clamp(1.25rem, 3.6vw, 3rem);
   }
 
-  /* ---------- 排版阶梯：每级只承担一种职能 ----------
-     30/34/36/48/60  Hero（受栏宽硬约束，逐断点标定）
-     28 → 44        论点陈述（本节主角，刻意大于节标题）
-     26 → 34        节标题
-     20 → 28        条目名
-     19             导语
-     16             正文
-     13             注脚
-     11             mono 标签                                                 */
-
+  /* Monumental Hero Display */
   .t-hero {
     font-family: var(--font-display);
-    /* 宣言是首屏唯一的主体物，尺度必须配得上它的重量。
-       下限/上限由实测字宽反推：EN 每 1px 字号宽 10.17×，容器 1216px → 上限 119px。
-       取 108px 是留 10% 余量，保证两行结构不被折行破坏。 */
-    font-size: clamp(2rem, 7vw, 6.75rem);
-    line-height: 1.04;
+    font-weight: 400;
+    font-size: clamp(3.15rem, 8.2vw, 7.25rem);
+    line-height: 0.96;
+    letter-spacing: -0.028em;
+  }
+
+  /* Section Display Headline */
+  .t-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 4.4vw, 3.85rem);
+    line-height: 1.06;
     letter-spacing: -0.022em;
   }
+
+  /* Sub-headline / Statement */
   .t-statement {
     font-family: var(--font-display);
-    font-size: clamp(1.75rem, 3.1vw, 2.75rem);
-    line-height: 1.14;
-    letter-spacing: -0.015em;
-  }
-  .t-h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.625rem, 2.5vw, 2.125rem);
+    font-weight: 400;
+    font-size: clamp(1.65rem, 2.8vw, 2.55rem);
     line-height: 1.16;
-    letter-spacing: -0.012em;
+    letter-spacing: -0.018em;
   }
+
+  /* Exhibit / Card Title */
   .t-entry {
     font-family: var(--font-display);
-    font-size: clamp(1.25rem, 1.7vw, 1.75rem);
-    line-height: 1.2;
-    letter-spacing: -0.01em;
+    font-weight: 400;
+    font-size: clamp(1.45rem, 2vw, 1.95rem);
+    line-height: 1.15;
+    letter-spacing: -0.014em;
   }
+
   .t-lead {
-    font-size: 1.1875rem;
-    line-height: 1.65;
+    font-size: clamp(1.0625rem, 1.25vw, 1.22rem);
+    line-height: 1.62;
   }
+
   .t-body {
-    font-size: 1rem;
+    font-size: 0.96875rem;
     line-height: 1.7;
   }
+
   .t-note {
     font-size: 0.8125rem;
     line-height: 1.6;
   }
-  /* 幽灵编号：大到成为版面元素，而非文字 */
-  .t-numeral {
-    font-family: var(--font-display);
-    font-size: clamp(3rem, 7vw, 5.5rem);
-    line-height: 0.82;
-    letter-spacing: -0.02em;
-    font-variant-numeric: lining-nums;
-  }
-  /* 统计数字 —— 数字走 UI 字体，不走装饰衬线。
-     原因：Instrument Serif 的 1 是一根纯竖线，`11`（语言数）会被读成 `II`（罗马数字二），
-     与 How 的序号同形。字体跟随功能：可核的数字必须能被精确阅读。
-     tabular-nums 让 71,371 / 794 / 11 共享同一右边界。 */
+
   .t-figure {
     font-family: var(--font-sans);
-    font-size: clamp(1.625rem, 2.3vw, 2rem);
     font-weight: 500;
+    letter-spacing: -0.03em;
     line-height: 1;
-    letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums lining-nums;
-    font-feature-settings: 'tnum' 1;
+    font-feature-settings: "tnum" 1;
   }
-  /* 叙述性数字（Ledger 里作为句子的一部分）仍用衬线 —— 那里数字是语言，不是凭据 */
-  .t-stat {
-    font-family: var(--font-display);
-    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
-    line-height: 1;
-    letter-spacing: -0.01em;
-    font-variant-numeric: tabular-nums lining-nums;
-  }
-}
 
-
-/* ---------- 中文显示字体：逐字形对位，零字体下载 ----------
-   拉丁走 Instrument Serif（编辑感衬线），中文走当代黑体。
-   为什么不是 CJK 衬线子集：npm 上 Noto Serif SC 只有 unicode-range 分片（每字重 ~200 片），
-   要拿到完整字体文件并自建子集需要联网取字体源，成本与风险不成比例。
-   为什么不是系统 Songti：Songti SC 只在 Apple 平台存在，Windows 会掉到 SimSun，字面失控。
-   为什么是黑体：PingFang SC / 微软雅黑 / Noto Sans CJK 是三大平台各自的 CJK 无衬线基准，
-   字面接近、跨端一致，且「拉丁衬线 × 中文黑体」是当代中文编辑设计里成立的双语对位 ——
-   它让中文版拥有自己的声线，而不是英文版式的译文。 */
-html[lang^="zh"] .t-hero {
-  /* 「拼的不再是人头，是杠杆。」12 字 × 11.85 = 142× 字号；容器 1216 → 上限 102px。
-     取 92px。中文需要更大的行距，否则两行会粘在一起。 */
-  font-size: clamp(1.75rem, 6.2vw, 5.75rem);
-  line-height: 1.18;
-  letter-spacing: -0.01em;
-}
-html[lang^="zh"] :is(
-  .t-hero,
-  .t-statement,
-  .t-h2,
-  .t-entry,
-  .t-stat,
-  .t-numeral,
-  .blog-title,
-  .post-title,
-  .post-row-title,
-  .post-plate blockquote,
-  .prose-blog blockquote
-) {
-  font-family:
-    "Instrument Serif",
-    "PingFang SC",
-    "Hiragino Sans GB",
-    "Microsoft YaHei",
-    "Noto Sans CJK SC",
-    "Source Han Sans SC",
-    sans-serif;
-}
-
-@layer components {
-  /* ---------- 标签 ---------- */
+  /* Eyebrow & Metadata Labels */
   .eyebrow {
     font-family: var(--font-mono);
     font-size: 11px;
@@ -216,418 +196,334 @@ html[lang^="zh"] :is(
     text-transform: uppercase;
     color: var(--color-primary);
   }
-  /* CJK 场景 JetBrains Mono 无字形 → 回落 sans，避免混排两种质感 */
+
+  .eyebrow-dark {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-signal);
+  }
+
   .mono-label {
     font-family: var(--font-mono);
     font-size: 11px;
+    font-weight: 500;
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
-  html[lang^="zh"] .mono-label {
-    font-family: var(--font-sans);
-    letter-spacing: 0.08em;
-    text-transform: none;
-  }
-  /* eyebrow 同理：JetBrains Mono 无 CJK 字形，回落 generic monospace 会挑到系统衬线，
-     与拉丁部分产生两种质感 */
-  html[lang^="zh"] .eyebrow {
-    font-family: var(--font-sans);
-    letter-spacing: 0.09em;
-    text-transform: none;
-    font-size: 12px;
-    font-weight: 500;
-  }
 
-  /* ---------- 按钮：8px 圆角，无胶囊 ---------- */
+  /* Architectural Buttons — 8px radius, crisp borders, tactile hover */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-btn px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.78rem 1.4rem;
+    border-radius: var(--radius-btn);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
     background: var(--color-primary);
+    color: #ffffff;
+    border: 1px solid transparent;
+    transition:
+      background-color 0.25s var(--ease-signature),
+      transform 0.25s var(--ease-signature),
+      box-shadow 0.25s var(--ease-signature);
+    cursor: pointer;
   }
   .btn-primary:hover {
-    background: color-mix(in oklab, var(--color-primary) 86%, black);
+    background: var(--color-primary-deep);
+    transform: translateY(-1px);
   }
+
+  .btn-signal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.82rem 1.5rem;
+    border-radius: var(--radius-btn);
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    background: var(--color-signal);
+    color: #06130d;
+    border: 1px solid transparent;
+    transition:
+      background-color 0.25s var(--ease-signature),
+      transform 0.25s var(--ease-signature),
+      box-shadow 0.25s var(--ease-signature);
+    cursor: pointer;
+  }
+  .btn-signal:hover {
+    background: #4ef0b0;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 30px -10px rgba(46, 229, 157, 0.45);
+  }
+
+  .btn-ghost-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.82rem 1.45rem;
+    border-radius: var(--radius-btn);
+    font-size: 0.92rem;
+    font-weight: 500;
+    background: rgba(243, 245, 242, 0.04);
+    color: var(--color-obsidian-ink);
+    border: 1px solid var(--color-obsidian-rule-strong);
+    transition:
+      background-color 0.25s var(--ease-signature),
+      border-color 0.25s var(--ease-signature),
+      transform 0.25s var(--ease-signature);
+    cursor: pointer;
+  }
+  .btn-ghost-dark:hover {
+    background: rgba(243, 245, 242, 0.09);
+    border-color: rgba(243, 245, 242, 0.42);
+    transform: translateY(-1px);
+  }
+
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-btn border bg-transparent px-5 py-2.5 text-sm font-medium transition-colors duration-200;
-    border-color: var(--color-rule-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.72rem 1.3rem;
+    border-radius: var(--radius-btn);
+    font-size: 0.875rem;
+    font-weight: 500;
+    background: transparent;
     color: var(--color-ink);
+    border: 1px solid var(--color-rule-strong);
+    transition:
+      background-color 0.22s var(--ease-signature),
+      border-color 0.22s var(--ease-signature);
+    cursor: pointer;
   }
   .btn-secondary:hover {
     background: var(--color-paper-tint);
     border-color: var(--color-ink);
   }
-}
 
-/* ============================================================
-   Editorial devices — 结构可见，而非装饰堆叠
-   ============================================================ */
+  /* Obsidian Stage Atmospheric Grain */
+  .stage-obsidian {
+    position: relative;
+    background: var(--color-obsidian);
+    color: var(--color-obsidian-ink);
+    isolation: isolate;
+  }
+  .stage-obsidian::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.028;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 
-/* 版式骨架：12 栏发丝线（Hero 用）。极淡，只暗示结构，不构成图形 */
-.scaffold-cols {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-/* 11 根内心线（容器左右边缘由四角裁切标记承担，不重复画）
-   入场时从上往下逐根画下来 —— 样张先被划好格，字才落上去。
-   无 JS 时默认就是画好的（transform: none），动画只由 .motion-ready 触发。 */
-.scaffold-cols i {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(var(--i) * 8.333333%);
-  width: 1px;
-  background: color-mix(in oklab, var(--color-primary) 11%, transparent);
-}
-.motion-ready .scaffold-cols i {
-  transform-origin: top center;
-  animation: rule-draw-y 0.58s var(--ease-signature) both;
-  animation-delay: calc(var(--i) * 20ms);
-}
-@keyframes rule-draw-y {
-  from {
-    transform: scaleY(0);
+  /* Optical signature rule */
+  .signature-rule {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in oklab, var(--color-signal) 60%, var(--color-primary)) 18%,
+      var(--color-primary) 50%,
+      rgba(243, 245, 242, 0.14) 100%
+    );
   }
-  to {
-    transform: scaleY(1);
-  }
-}
 
-/* 窄屏隐藏骨架：12 栏在 390px 下退化成密梳，既噪声又违背「不用密集图形」 */
-@media (max-width: 767.98px) {
-  .scaffold-cols,
-  .crop-marks {
-    display: none;
+  /* Underline link sweep */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s var(--ease-signature);
   }
-}
-
-/* 裁切标记：印前套准记号，四角 L 形 */
-.crop-marks {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-/* 套准记号最后落版：格子画完、字落定之后。 */
-.motion-ready .crop-marks {
-  animation: crop-in 0.46s var(--ease-signature) both;
-  animation-delay: 0.18s;
-}
-@keyframes crop-in {
-  from {
-    opacity: 0;
-    transform: scale(0.94);
-  }
-  to {
-    opacity: 1;
-    transform: none;
+  .link-underline:hover {
+    background-size: 100% 1px;
   }
 }
-.crop-marks i {
-  position: absolute;
-  width: 11px;
-  height: 11px;
-  border-color: var(--color-rule-strong);
-  border-style: solid;
-  border-width: 0;
-}
-.crop-marks i:nth-child(1) {
-  top: 0;
-  left: 0;
-  border-top-width: 1px;
-  border-left-width: 1px;
-}
-.crop-marks i:nth-child(2) {
-  top: 0;
-  right: 0;
-  border-top-width: 1px;
-  border-right-width: 1px;
-}
-.crop-marks i:nth-child(3) {
-  bottom: 0;
-  left: 0;
-  border-bottom-width: 1px;
-  border-left-width: 1px;
-}
-.crop-marks i:nth-child(4) {
-  bottom: 0;
-  right: 0;
-  border-bottom-width: 1px;
-  border-right-width: 1px;
+
+/* ==========================================================================
+   Chinese Typographic Overrides (Noto Serif SC Display + Clean Sans Labels)
+   Unlayered so they reliably win over component styles.
+   ========================================================================== */
+html[lang^="zh"] .t-hero {
+  font-size: clamp(2.55rem, 6.2vw, 5.5rem);
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  font-weight: 500;
 }
 
-/* 幽灵编号：淡品牌绿，纯装饰（宿主已 aria-hidden） */
-.numeral-ghost {
-  color: color-mix(in oklab, var(--color-primary) 30%, white);
+html[lang^="zh"] .t-display {
+  font-size: clamp(1.85rem, 3.6vw, 3.15rem);
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  font-weight: 500;
 }
 
-/* 自有签名线：primary 实线 + 12% 长 accent 短划（不是借来的彩虹渐变） */
-.signature-rule {
-  position: relative;
-  height: 2px;
-  background: var(--color-primary);
-}
-/* 曾经在左端叠一段 12% 宽的 mint 前导条。
-   问题是：一道主色轨 + 一段高亮前导 = 进度条的形状，而 header 里真的有一条进度条。
-   同一个视觉母题用两次、含义不同，读者只会读到更熟悉的那个。
-   签名改由「粗细」承担：全站只有这一条 2px 主色横贯线，其余都是 1px 发丝。 */
-
-/* 链接下划线生长 */
-.link-underline {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 1px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.link-underline:hover {
-  background-size: 100% 1px;
+html[lang^="zh"] .t-statement {
+  font-size: clamp(1.45rem, 2.3vw, 2.15rem);
+  line-height: 1.34;
+  letter-spacing: -0.008em;
+  font-weight: 500;
 }
 
-/* 键盘可达性：统一 focus 环 */
-:where(a, button, [role="button"], summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-primary);
+html[lang^="zh"] .t-entry {
+  font-size: clamp(1.3rem, 1.8vw, 1.7rem);
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+html[lang^="zh"] :is(
+  .eyebrow,
+  .eyebrow-dark,
+  .mono-label,
+  .post-back,
+  .post-back-bottom,
+  .post-byline-author,
+  .post-row-index,
+  .post-toc-index,
+  .rail-count
+) {
+  font-family: var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: none;
+  font-size: 12px;
+}
+
+html[lang^="zh"] :is(.blog-title, .post-title, .post-row-title, .post-plate blockquote, .prose-blog h2, .prose-blog h3, .prose-blog h4, .prose-blog blockquote) {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Accessibility & Scroll Anchors
+   ========================================================================== */
+:where(a, button, [role="button"], [role="tab"], summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-signal);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
-/* 锚点滚动留白 */
 section[id] {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 0;
+}
+div[id] {
+  scroll-margin-top: 5.5rem;
 }
 
-/* ============================================================
-   Receipt — 回执：把「声称」变成「可核验的物件」
-   ============================================================ */
-/* 回执单元：竖排（触发 → 固定标签 → 面板），保证展开时标签位置稳定 */
-.receipt {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 100%;
+/* ==========================================================================
+   Motion Reveal Contract — Failsafe First
+   Hidden state ONLY activates after motion.ts successfully adds .motion-ready
+   ========================================================================== */
+.motion-ready [data-reveal] {
+  opacity: 0;
+}
+[data-reveal].is-in {
+  opacity: 1;
 }
 
-.receipt-trigger {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.35em;
-  cursor: pointer;
-  text-align: left;
-  text-decoration-line: underline;
-  text-decoration-style: dotted;
-  text-decoration-color: color-mix(in oklab, var(--color-primary) 45%, transparent);
-  text-underline-offset: 0.32em;
-  transition:
-    text-decoration-color 0.2s ease,
-    opacity 0.2s ease;
-}
-.receipt-trigger:hover {
-  text-decoration-color: var(--color-primary);
-}
-/* 触发提示：原来是一个 12×12 的空心小方角 —— 读作复选框或乱码，没人会点。
-   现在直接写字。可被发现的交互才是交互，藏起来的想法等于没做。 */
-.receipt-trigger {
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.4em 0.55em;
-}
-.receipt-claim {
-  display: block;
-}
-.receipt-meta {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.55em;
-}
-.receipt-cue {
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: color-mix(in oklab, var(--color-primary) 78%, var(--color-muted));
-  white-space: nowrap;
-  transition: color 0.2s ease;
-}
-.receipt-cue::before {
-  content: "·";
-  margin-right: 0.45em;
-  opacity: 0.5;
-}
-.receipt-trigger:hover .receipt-cue,
-.receipt-trigger[aria-expanded="true"] .receipt-cue {
-  color: var(--color-primary);
-}
-.receipt-trigger[aria-expanded="true"] .receipt-cue::before {
-  content: "−";
-}
-
-/* block 布局：统计数字把提示另起一行，不挤在数字右边 */
-.receipt[data-layout="block"] .receipt-trigger {
-  flex-direction: column;
-  align-items: flex-start;
-}
-.receipt[data-layout="block"] .receipt-meta {
-  flex-direction: row;
-  margin-top: 0.45rem;
-}
-/* 内联声称：只留一个 +/−，不要整句 */
-.receipt[data-layout="inline"] .receipt-cue {
-  font-family: var(--font-sans);
-  font-size: 0.85em;
-  letter-spacing: 0;
-  line-height: 1;
-  color: color-mix(in oklab, var(--color-primary) 70%, var(--color-muted));
-}
-.receipt[data-layout="inline"] .receipt-cue::before {
-  content: none;
-}
-.receipt[data-layout="inline"] .receipt-trigger[aria-expanded="true"] .receipt-cue::before {
-  content: none;
-}
-html[lang^="zh"] .receipt-cue {
-  font-family: var(--font-sans);
-  letter-spacing: 0.06em;
-  text-transform: none;
-  font-size: 0.6875rem;
-}
-
-.receipt-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.42s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.receipt-panel[data-open="true"] {
-  grid-template-rows: 1fr;
-}
-.receipt-panel > div {
+.hero-line-mask {
   overflow: hidden;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
 }
-.receipt-body {
-  margin-top: 0.85rem;
-  border-top: 1px dashed var(--color-rule-strong);
-  padding-top: 0.85rem;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.9;
-  letter-spacing: 0.01em;
-  color: var(--color-muted);
-  /* 回执内部始终 mono：它是单据，不是叙述 */
-}
-html[lang^="zh"] .receipt-body {
-  font-family: var(--font-mono);
-  letter-spacing: 0.02em;
-}
-.receipt-row {
-  display: grid;
-  grid-template-columns: 5.5rem 1fr;
-  gap: 0.75rem;
-}
-.receipt-key {
-  color: var(--color-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-.receipt-val {
-  color: var(--color-ink);
-  overflow-wrap: anywhere;
-}
-.receipt-val a {
-  color: var(--color-primary);
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-underline-offset: 0.25em;
-}
-.receipt-verify-wrap {
-  margin-top: 0.75rem;
-  padding-top: 0.7rem;
-  border-top: 1px dashed var(--color-rule);
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-.receipt-verify {
-  margin-top: 0.4rem;
-  padding: 0.5rem 0.65rem;
-  background: var(--color-paper-tint);
-  border: 1px solid var(--color-rule);
-  border-radius: 4px;
-  color: var(--color-ink);
-  /* 换行而非裁切：被截断的命令看起来像坏了，也复制不全 */
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  user-select: all;
+.hero-line-inner {
+  display: inline-block;
+  will-change: transform;
 }
 
-/* ============================================================
-   Blog prose — Markdown 渲染结果的排版契约
-   ------------------------------------------------------------
-   正文栏宽 36rem（不是 ch）：中文的 ch 与字宽不等价，会制造孤字。
-   段落/标题/列表收在 36rem；代码块、表格、图可以占满所在的 7 栏，
-   于是正文有一道可读的栏宽，而「实物」可以向外伸出去一格。
-   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .motion-ready [data-reveal] {
+    opacity: 1;
+  }
+}
+
+@media print {
+  [data-reveal],
+  .motion-ready [data-reveal] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   Blog Prose — Editorial Reading Contract (.prose-blog)
+   ========================================================================== */
 @layer components {
   .prose-blog {
     font-size: 1.0625rem;
-    line-height: 1.78;
-    color: color-mix(in oklab, var(--color-ink) 88%, white);
+    line-height: 1.8;
+    color: color-mix(in oklab, var(--color-ink) 88%, var(--color-paper));
     font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
-    text-rendering: optimizeLegibility;
   }
-  html[lang^='zh'] .prose-blog {
-    line-height: 1.92;
+  html[lang^="zh"] .prose-blog {
+    line-height: 1.94;
     letter-spacing: 0.01em;
   }
 
-  /* 默认收在阅读栏宽内 */
   .prose-blog > * {
-    max-width: 36rem;
+    max-width: 38rem;
   }
-  /* 实物（代码、表、图）可以更宽，但不越过所在的栏 */
   .prose-blog > :is(pre, table, figure) {
     max-width: 100%;
   }
-
   .prose-blog > * + * {
     margin-top: 1.35em;
   }
   .prose-blog > p:first-child {
     font-size: 1.1875rem;
-    line-height: 1.66;
+    line-height: 1.68;
     color: var(--color-ink);
   }
-  html[lang^='zh'] .prose-blog > p:first-child {
-    line-height: 1.85;
+  html[lang^="zh"] .prose-blog > p:first-child {
+    line-height: 1.88;
   }
 
   .prose-blog :is(h2, h3, h4) {
     scroll-margin-top: 6rem;
     color: var(--color-ink);
     text-wrap: balance;
+    position: relative;
   }
   .prose-blog h2 {
     margin-top: 3.25rem;
-    font-family: var(--font-sans);
-    font-size: clamp(1.375rem, 1.9vw, 1.625rem);
-    font-weight: 600;
-    line-height: 1.32;
-    letter-spacing: -0.014em;
+    font-family: var(--font-display);
+    font-size: clamp(1.55rem, 2.2vw, 2rem);
+    font-weight: 400;
+    line-height: 1.24;
+    letter-spacing: -0.012em;
   }
   .prose-blog h3 {
-    margin-top: 2.5rem;
-    font-family: var(--font-sans);
-    font-size: clamp(1.125rem, 1.35vw, 1.25rem);
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: -0.008em;
+    margin-top: 2.4rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+    font-weight: 400;
+    line-height: 1.32;
   }
   .prose-blog h4 {
     margin-top: 2rem;
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    font-weight: 600;
-    line-height: 1.45;
-  }
-  html[lang^='zh'] .prose-blog :is(h2, h3, h4) {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 400;
     line-height: 1.4;
-    letter-spacing: -0.004em;
+  }
+  html[lang^="zh"] .prose-blog :is(h2, h3, h4) {
+    line-height: 1.4;
   }
 
   .prose-blog p {
@@ -637,10 +533,7 @@ html[lang^="zh"] .receipt-body {
     font-weight: 600;
     color: var(--color-ink);
   }
-  .prose-blog em {
-    font-style: italic;
-  }
-  html[lang^='zh'] .prose-blog em {
+  html[lang^="zh"] .prose-blog em {
     font-style: normal;
     color: var(--color-primary);
   }
@@ -649,19 +542,13 @@ html[lang^="zh"] .receipt-body {
     color: var(--color-primary);
     text-decoration-line: underline;
     text-decoration-style: dotted;
-    text-decoration-color: color-mix(in oklab, var(--color-primary) 45%, transparent);
+    text-decoration-color: color-mix(in oklab, var(--color-primary) 48%, transparent);
     text-underline-offset: 0.24em;
-    transition:
-      text-decoration-color 0.2s ease,
-      background-color 0.2s ease;
+    transition: text-decoration-color 0.2s ease;
   }
   .prose-blog a:hover {
     text-decoration-style: solid;
     text-decoration-color: var(--color-primary);
-  }
-  /* 正文里的产品/外链，不要变成一排绿色下划线；只让指向本页的锚点保持轻 */
-  .prose-blog a[href^='#'] {
-    text-decoration-style: dotted;
   }
 
   .prose-blog :is(ul, ol) {
@@ -673,21 +560,13 @@ html[lang^="zh"] .receipt-body {
   .prose-blog li::marker {
     color: var(--color-primary);
   }
-  .prose-blog ol li::marker {
-    font-family: var(--font-mono);
-    font-size: 0.8125em;
-    font-variant-numeric: tabular-nums;
-  }
-  .prose-blog li > :is(ul, ol) {
-    margin-top: 0.45rem;
-  }
 
   .prose-blog blockquote {
     margin-block: 2.5rem;
     padding-left: 1.35rem;
     border-left: 2px solid var(--color-primary);
     font-family: var(--font-display);
-    font-size: clamp(1.3125rem, 2vw, 1.625rem);
+    font-size: clamp(1.3rem, 2vw, 1.65rem);
     line-height: 1.38;
     letter-spacing: -0.008em;
     color: var(--color-ink);
@@ -695,46 +574,28 @@ html[lang^="zh"] .receipt-body {
   .prose-blog blockquote p {
     margin: 0;
   }
-  .prose-blog blockquote p + p {
-    margin-top: 0.8em;
-  }
-  .prose-blog blockquote cite {
-    display: block;
-    margin-top: 0.85rem;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-style: normal;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-  }
-  html[lang^='zh'] .prose-blog blockquote {
+  html[lang^="zh"] .prose-blog blockquote {
     line-height: 1.7;
   }
 
   .prose-blog :not(pre) > code {
-    padding: 0.1em 0.35em;
+    padding: 0.12em 0.38em;
     border: 1px solid var(--color-rule);
     border-radius: 4px;
-    background: var(--color-paper-tint);
+    background: var(--color-surface);
     font-family: var(--font-mono);
     font-size: 0.84em;
     color: var(--color-ink);
-    overflow-wrap: anywhere;
   }
   .prose-blog pre {
     margin-block: 1.9rem;
-    padding: 1.1rem 1.25rem;
+    padding: 1.15rem 1.3rem;
     border: 1px solid var(--color-rule);
     border-radius: var(--radius-card);
-    background: var(--color-paper-tint) !important;
+    background: var(--color-surface) !important;
     overflow-x: auto;
     font-size: 0.8125rem;
     line-height: 1.75;
-  }
-  /* Shiki 会给 pre 写内联背景色；容器色由设计系统接管 */
-  .prose-blog pre.astro-code {
-    background: var(--color-paper-tint) !important;
   }
   .prose-blog pre code {
     font-family: var(--font-mono);
@@ -747,17 +608,15 @@ html[lang^="zh"] .receipt-body {
   .prose-blog table {
     display: block;
     width: 100%;
-    max-width: 100%;
     overflow-x: auto;
     border-collapse: collapse;
     font-size: 0.875rem;
-    line-height: 1.6;
   }
   .prose-blog thead {
     border-bottom: 1px solid var(--color-rule-strong);
   }
   .prose-blog th {
-    padding: 0.55rem 0.75rem 0.6rem;
+    padding: 0.6rem 0.75rem;
     text-align: left;
     font-family: var(--font-mono);
     font-size: 10px;
@@ -772,9 +631,6 @@ html[lang^="zh"] .receipt-body {
     border-bottom: 1px solid var(--color-rule);
     vertical-align: top;
   }
-  .prose-blog tbody tr:last-child td {
-    border-bottom: 0;
-  }
 
   .prose-blog hr {
     height: 1px;
@@ -783,55 +639,6 @@ html[lang^="zh"] .receipt-body {
     background: var(--color-rule);
   }
 
-  .prose-blog figure {
-    margin-block: 2rem;
-  }
-  .prose-blog img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--color-rule);
-    border-radius: var(--radius-card);
-  }
-  .prose-blog figcaption {
-    margin-top: 0.7rem;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    line-height: 1.6;
-    letter-spacing: 0.02em;
-    color: var(--color-muted);
-  }
-  html[lang^='zh'] .prose-blog figcaption {
-    font-family: var(--font-sans);
-    font-size: 12px;
-  }
-
-  .prose-blog mark {
-    background: color-mix(in oklab, var(--color-accent) 32%, white);
-    color: var(--color-ink);
-    padding: 0.05em 0.15em;
-  }
-
-  /* 脚注（remark-gfm）—— 只在正文末尾出现，像一条尾注 */
-  .prose-blog .footnotes {
-    margin-top: 3rem;
-    border-top: 1px solid var(--color-rule);
-    padding-top: 1.25rem;
-    font-size: 0.8125rem;
-    line-height: 1.7;
-    color: var(--color-muted);
-  }
-  .prose-blog .footnotes ol {
-    padding-left: 1.15rem;
-  }
-  .prose-blog .footnotes a {
-    color: var(--color-primary);
-  }
-
-  /* 标题锚点：JS 增强后出现，悬停/聚焦才显形 */
-  .prose-blog :is(h2, h3) {
-    position: relative;
-  }
   .heading-anchor {
     margin-left: 0.35rem;
     font-family: var(--font-mono);
@@ -840,94 +647,11 @@ html[lang^="zh"] .receipt-body {
     color: var(--color-rule-strong);
     text-decoration: none;
     opacity: 0;
-    transition:
-      opacity 0.2s ease,
-      color 0.2s ease;
+    transition: opacity 0.2s ease, color 0.2s ease;
   }
   .prose-blog :is(h2, h3):hover .heading-anchor,
   .heading-anchor:focus-visible {
     opacity: 1;
     color: var(--color-primary);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .heading-anchor {
-      transition: none;
-    }
-  }
-}
-
-/* ============================================================
-   Motion — 初始态由 GSAP 接管；无 JS / reduced-motion / 打印必须可见
-   ============================================================ */
-/* 注意：门控类是 .motion-ready（由 motion.ts 在成功初始化后才加上），
-   不是 .js。脚本自身失败时内容保持可见 —— 不会整页空白。 */
-.motion-ready [data-reveal] {
-  opacity: 0;
-}
-[data-reveal].is-in {
-  opacity: 1;
-}
-
-/* Hero 大标题：遮罩内上滑（mask = 行盒）
-   line-height 1.04 是为紧凑行距，但 Instrument Serif 的字身是 1.17em，
-   超出部分（降部 g/y/p）会被 overflow:hidden 切掉 —— 实测切掉 13px。
-   用 padding-bottom 把遮罩加高、再用等量负 margin 抵消行距，
-   行距保持 1.04，降部不丢。motion.ts 的起始位移因此提到 125%。
-   中文同理（PingFang 字身 1.06em，切掉 6px）。 */
-.hero-line-mask {
-  overflow: hidden;
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
-}
-.hero-line-inner {
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .motion-ready [data-reveal] {
-    opacity: 1;
-  }
-  .receipt-panel {
-    transition: none;
-  }
-  .motion-ready .scaffold-cols i,
-  .motion-ready .crop-marks,
-  .motion-ready .stack-row::before {
-    animation: none !important;
-  }
-}
-
-/* 打印 / PDF：任何依赖 reveal 的内容都必须可见（否则整页空白） */
-@media print {
-  [data-reveal],
-  .motion-ready [data-reveal] {
-    opacity: 1 !important;
-    visibility: visible !important;
-    transform: none !important;
-  }
-  .scaffold-cols,
-  .crop-marks {
-    display: none !important;
-  }
-}
-
-/* 章节收束句：所有 section 共用，避免每节重复定义 */
-.section-close {
-  margin-top: 3.5rem;
-  max-width: 46rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--color-rule-strong);
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-  color: var(--color-ink);
-  text-wrap: pretty;
-}
-html[lang^='zh'] .section-close {
-  line-height: 1.65;
-  letter-spacing: -0.004em;
 }

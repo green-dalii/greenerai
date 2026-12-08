@@ -1,20 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Hero from '../../components/Hero.astro';
-import Retrofit from '../../components/Retrofit.astro';
-import Native from '../../components/Native.astro';
-import Change from '../../components/Change.astro';
-import FirstCase from '../../components/FirstCase.astro';
-import Team from '../../components/Team.astro';
-import Contact from '../../components/Contact.astro';
+import HeroStage from '../../components/home/HeroStage.astro';
+import ShiftMorph from '../../components/home/ShiftMorph.astro';
+import LiveWorkbench from '../../components/home/LiveWorkbench.astro';
+import CraftSection from '../../components/home/CraftSection.astro';
+import FieldNotes from '../../components/home/FieldNotes.astro';
+import DoorFinale from '../../components/home/DoorFinale.astro';
 ---
 
-<Base>
-  <Hero />
-  <Retrofit />
-  <Native />
-  <Change />
-  <FirstCase />
-  <Team />
-  <Contact />
+<Base initialDarkNav>
+  <HeroStage />
+  <ShiftMorph />
+  <LiveWorkbench />
+  <CraftSection />
+  <FieldNotes />
+  <DoorFinale />
 </Base>

@@ -1,0 +1,463 @@
+---
+/**
+ * Act 1 — Obsidian Optical Stage.
+ * Monumental typography over a custom architectural optical reticle field
+ * derived from Greener-Dalii's interlocking logomark geometry.
+ */
+import { getDict } from '../../i18n';
+
+const isZh = Astro.currentLocale === 'zh';
+const d = getDict(Astro.currentLocale).home.hero;
+---
+
+<section
+  id="top"
+  class="hero-stage stage-obsidian"
+  data-nav-theme="dark"
+>
+  <!-- Interactive precision optical field -->
+  <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
+
+  <!-- Subtle architectural radial illumination (no neon blob, pure darkroom optics) -->
+  <div class="hero-vignette" aria-hidden="true"></div>
+
+  <!-- Legacy anchor aliases preserved silently for external links -->
+  <span id="retrofit" class="sr-only"></span>
+  <span id="native" class="sr-only"></span>
+  <span id="how" class="sr-only"></span>
+  <span id="thesis" class="sr-only"></span>
+
+  <div class="container-site hero-inner">
+    <div class="hero-main">
+      <div class="hero-kicker" data-reveal>
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span class="eyebrow-dark">{d.eyebrow}</span>
+      </div>
+
+      <h1 class="t-hero hero-title">
+        <span class="hero-line-mask block">
+          <span class="hero-line-inner" data-hero-line data-hero-line-delay="0">{d.line1}</span>
+        </span>
+        <span class="hero-line-mask block">
+          <span class="hero-line-inner" data-hero-line data-hero-line-delay="110">
+            {d.line2Prefix}{isZh ? '' : ' '}<em class="hero-accent">{d.line2Accent}</em>
+          </span>
+        </span>
+      </h1>
+
+      <div class="hero-lower">
+        <p class="t-lead hero-sub" data-reveal data-reveal-delay="180">{d.sub}</p>
+
+        <div class="hero-actions" data-reveal data-reveal-delay="260">
+          <a href="#work" class="btn-signal">
+            <span>{d.ctaPrimary}</span>
+            <span class="btn-arrow" aria-hidden="true">↓</span>
+          </a>
+          <a href="#contact" class="btn-ghost-dark">
+            <span>{d.ctaSecondary}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grounded architectural proof telemetry strip -->
+    <div class="hero-footer" data-reveal data-reveal-delay="340">
+      <div class="hero-telemetry-meta">
+        <span class="mono-label text-[var(--color-obsidian-muted)]/75">{d.telemetryLabel}</span>
+      </div>
+
+      <dl class="hero-stats">
+        {
+          d.stats.map((s) => (
+            <div class="hero-stat">
+              <dt>{s.label}</dt>
+              <dd class="t-figure">{s.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <a href="#shift" class="hero-scroll" aria-label={d.scrollHint}>
+        <span class="mono-label">{d.scrollHint}</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-hero-canvas]');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const section = canvas.closest('section');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let raf = 0;
+    let visible = true;
+
+    const pointer = { x: 0.72, y: 0.38, tx: 0.72, ty: 0.38, active: false };
+
+    const resize = () => {
+      if (!section) return;
+      const r = section.getBoundingClientRect();
+      width = Math.max(320, Math.round(r.width));
+      height = Math.max(480, Math.round(r.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (reduced) draw(0);
+    };
+
+    const draw = (time: number) => {
+      ctx.clearRect(0, 0, width, height);
+
+      const t = time * 0.00055;
+      if (!pointer.active) {
+        pointer.tx = 0.68 + Math.sin(t * 0.9) * 0.14;
+        pointer.ty = 0.36 + Math.cos(t * 0.65) * 0.12;
+      }
+      pointer.x += (pointer.tx - pointer.x) * 0.06;
+      pointer.y += (pointer.ty - pointer.y) * 0.06;
+
+      const fx = pointer.x * width;
+      const fy = pointer.y * height;
+      const radius = Math.min(width, height) * 0.44;
+
+      /* 1. Soft optical lens glow centered on cursor/focal point */
+      const glow = ctx.createRadialGradient(fx, fy, 0, fx, fy, radius * 1.15);
+      glow.addColorStop(0, 'rgba(46, 229, 157, 0.14)');
+      glow.addColorStop(0.42, 'rgba(10, 108, 75, 0.07)');
+      glow.addColorStop(1, 'rgba(8, 11, 9, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, width, height);
+
+      /* 2. Architectural coordinate vector field (responds cleanly to optical focus) */
+      const spacing = width < 640 ? 44 : 52;
+      const cols = Math.ceil(width / spacing) + 1;
+      const rows = Math.ceil(height / spacing) + 1;
+      const offsetX = (width - (cols - 1) * spacing) * 0.5;
+      const offsetY = (height - (rows - 1) * spacing) * 0.5;
+
+      /* Subtle structural hairlines */
+      ctx.strokeStyle = 'rgba(243, 245, 242, 0.032)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let c = 0; c < cols; c += 2) {
+        const x = Math.round(offsetX + c * spacing) + 0.5;
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+      }
+      ctx.stroke();
+
+      /* Precision optical needles (tilted at logomark shear angle, deflecting near beam) */
+      const baseAngle = -0.18;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const x = offsetX + c * spacing;
+          const y = offsetY + r * spacing;
+          const dx = fx - x;
+          const dy = fy - y;
+          const dist = Math.hypot(dx, dy);
+          const influence = Math.max(0, 1 - dist / radius);
+          const smooth = influence * influence * (3 - 2 * influence);
+
+          /* Subtle traveling harmonic wave */
+          const wave = Math.sin(c * 0.28 + r * 0.16 - t * 2.1) * 0.5 + 0.5;
+          const targetAngle = Math.atan2(dy, dx);
+          const angle = baseAngle + (targetAngle - baseAngle) * smooth * 0.55;
+          const len = 5 + smooth * 14 + wave * 2.2;
+          const alpha = 0.09 + smooth * 0.52 + wave * 0.04;
+
+          const cos = Math.cos(angle) * len * 0.5;
+          const sin = Math.sin(angle) * len * 0.5;
+
+          ctx.beginPath();
+          ctx.moveTo(x - cos, y - sin);
+          ctx.lineTo(x + cos, y + sin);
+          ctx.strokeStyle =
+            smooth > 0.18
+              ? `rgba(46, 229, 157, ${alpha.toFixed(3)})`
+              : `rgba(243, 245, 242, ${(alpha * 0.72).toFixed(3)})`;
+          ctx.lineWidth = smooth > 0.35 ? 1.4 : 1;
+          ctx.stroke();
+
+          /* Micro reticle intersection dots inside optical beam */
+          if (smooth > 0.55) {
+            ctx.fillStyle = `rgba(46, 229, 157, ${(smooth * 0.65).toFixed(3)})`;
+            ctx.fillRect(x - 1, y - 1, 2, 2);
+          }
+        }
+      }
+
+      /* 3. Signature interlocking architectural frame silhouette on the right */
+      if (width >= 960) {
+        const cx = width * 0.82;
+        const cy = height * 0.44;
+        const s = Math.min(width, height) * 0.24;
+        const driftX = (pointer.x - 0.5) * 18;
+        const driftY = (pointer.y - 0.5) * 14;
+        ctx.save();
+        ctx.translate(cx + driftX, cy + driftY);
+        ctx.strokeStyle = 'rgba(46, 229, 157, 0.26)';
+        ctx.lineWidth = 1.15;
+        /* Upper interlocking frame */
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.5, -s * 0.06);
+        ctx.lineTo(-s * 0.5, -s * 0.5);
+        ctx.lineTo(s * 0.5, -s * 0.5);
+        ctx.lineTo(s * 0.5, s * 0.02);
+        ctx.stroke();
+        /* Inner architectural gate legs echoing logomark.svg */
+        ctx.strokeStyle = 'rgba(243, 245, 242, 0.14)';
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.14, -s * 0.5);
+        ctx.lineTo(-s * 0.14, -s * 0.04);
+        ctx.moveTo(s * 0.14, -s * 0.5);
+        ctx.lineTo(s * 0.14, -s * 0.01);
+        ctx.moveTo(-s * 0.14, s * 0.5);
+        ctx.lineTo(-s * 0.14, s * 0.1);
+        ctx.moveTo(s * 0.14, s * 0.5);
+        ctx.lineTo(s * 0.14, s * 0.13);
+        ctx.stroke();
+        /* Lower interlocking frame separated by logomark diagonal slit */
+        ctx.strokeStyle = 'rgba(46, 229, 157, 0.26)';
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.5, s * 0.08);
+        ctx.lineTo(-s * 0.5, s * 0.5);
+        ctx.lineTo(s * 0.5, s * 0.5);
+        ctx.lineTo(s * 0.5, s * 0.14);
+        ctx.stroke();
+        /* Diagonal optical slit */
+        ctx.strokeStyle = 'rgba(46, 229, 157, 0.54)';
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.66, -s * 0.02);
+        ctx.lineTo(s * 0.66, s * 0.13);
+        ctx.stroke();
+        ctx.restore();
+      }
+    };
+
+    const tick = (time: number) => {
+      if (!visible) {
+        raf = 0;
+        return;
+      }
+      draw(time);
+      raf = requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (reduced) {
+        draw(0);
+        return;
+      }
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    if (section && finePointer && !reduced) {
+      section.addEventListener('pointermove', (e) => {
+        const r = section.getBoundingClientRect();
+        pointer.tx = (e.clientX - r.left) / r.width;
+        pointer.ty = (e.clientY - r.top) / r.height;
+        pointer.active = true;
+      });
+      section.addEventListener('pointerleave', () => {
+        pointer.active = false;
+      });
+    }
+
+    if ('IntersectionObserver' in window && section) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          visible = entries[0]?.isIntersecting ?? true;
+          if (visible) start();
+        },
+        { threshold: 0.02 },
+      );
+      io.observe(section);
+    }
+
+    window.addEventListener('resize', resize, { passive: true });
+    resize();
+    start();
+  })();
+</script>
+
+<style>
+  .hero-stage {
+    min-height: min(96svh, 960px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-top: clamp(6.5rem, 13vh, 9.5rem);
+    padding-bottom: clamp(2rem, 5vh, 3.25rem);
+    overflow: hidden;
+  }
+
+  .hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(8, 11, 9, 0.55) 0%, rgba(8, 11, 9, 0.08) 32%, rgba(8, 11, 9, 0.72) 100%),
+      radial-gradient(ellipse 68% 58% at 24% 48%, rgba(8, 11, 9, 0.62) 0%, transparent 100%);
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(3rem, 7vh, 5.5rem);
+  }
+
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.38rem 0.78rem;
+    border-radius: 6px;
+    border: 1px solid rgba(46, 229, 157, 0.24);
+    background: rgba(16, 24, 19, 0.72);
+    backdrop-filter: blur(8px);
+    width: fit-content;
+  }
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-signal);
+    box-shadow: 0 0 12px var(--color-signal);
+  }
+
+  .hero-title {
+    margin-top: clamp(1.4rem, 3vh, 2.2rem);
+    max-width: 15ch;
+    color: var(--color-obsidian-ink);
+  }
+  html[lang^='zh'] .hero-title {
+    max-width: 12em;
+  }
+  .hero-accent {
+    font-style: italic;
+    color: var(--color-signal);
+  }
+  html[lang^='zh'] .hero-accent {
+    font-style: normal;
+  }
+
+  .hero-lower {
+    margin-top: clamp(1.75rem, 4vh, 2.75rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    max-width: 44rem;
+  }
+  .hero-sub {
+    color: color-mix(in oklab, var(--color-obsidian-ink) 80%, var(--color-obsidian));
+    margin: 0;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .btn-arrow {
+    display: inline-block;
+    transition: transform 0.25s var(--ease-signature);
+  }
+  .btn-signal:hover .btn-arrow {
+    transform: translateY(2px);
+  }
+
+  /* Bottom grounded telemetry strip */
+  .hero-footer {
+    border-top: 1px solid var(--color-obsidian-rule);
+    padding-top: 1.35rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: end;
+    gap: 1.25rem 2.5rem;
+  }
+  .hero-telemetry-meta {
+    display: flex;
+    align-items: center;
+  }
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem 2.8rem;
+    margin: 0;
+    justify-content: center;
+  }
+  .hero-stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.3rem;
+  }
+  .hero-stat dt {
+    font-size: 0.78rem;
+    color: var(--color-obsidian-muted);
+  }
+  .hero-stat dd {
+    margin: 0;
+    font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+    color: var(--color-obsidian-ink);
+  }
+
+  .hero-scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--color-obsidian-muted);
+    transition: color 0.2s ease;
+  }
+  .hero-scroll:hover {
+    color: var(--color-signal);
+  }
+  .scroll-line {
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+    transition: width 0.3s var(--ease-signature);
+  }
+  .hero-scroll:hover .scroll-line {
+    width: 42px;
+  }
+
+  @media (max-width: 960px) {
+    .hero-footer {
+      grid-template-columns: 1fr;
+      align-items: start;
+      gap: 1.25rem;
+    }
+    .hero-stats {
+      justify-content: flex-start;
+    }
+    .hero-scroll {
+      display: none;
+    }
+  }
+</style>

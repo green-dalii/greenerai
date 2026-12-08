@@ -1,0 +1,155 @@
+---
+/**
+ * Act 5 — Field Notes Bridge.
+ * Pulls live published essays from Astro Content Collections so the Blog feels
+ * woven organically into the main narrative.
+ */
+import { getCollection } from 'astro:content';
+import { getDict } from '../../i18n';
+import {
+  blogIndexPath,
+  estimateReadingTime,
+  formatDate,
+  postPath,
+  sortByDateDesc,
+  type BlogLocale,
+} from '../../lib/blog';
+
+const locale: BlogLocale = Astro.currentLocale === 'zh' ? 'zh' : 'en';
+const dict = getDict(locale);
+const d = dict.home.notes;
+
+const posts = (
+  locale === 'zh'
+    ? await getCollection('blogZh', ({ data }) => !data.draft)
+    : await getCollection('blogEn', ({ data }) => !data.draft)
+)
+  .sort(sortByDateDesc)
+  .slice(0, 3);
+---
+
+<section id="writing" class="notes-section" data-nav-theme="light">
+  <span id="open" class="sr-only"></span>
+  <span id="road" class="sr-only"></span>
+
+  <div class="container-site">
+    <div class="notes-head" data-reveal>
+      <div>
+        <span class="eyebrow block">{d.eyebrow}</span>
+        <h2 class="t-display mt-4 text-ink">{d.heading}</h2>
+      </div>
+      <a href={blogIndexPath(locale)} class="btn-secondary">
+        <span>{d.allCta}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="notes-list" data-reveal data-reveal-delay="80">
+      {
+        posts.map((post, i) => {
+          const readTime = dict.blog.readTime.replace(
+            '{n}',
+            String(estimateReadingTime(post.body, locale)),
+          );
+          return (
+            <a href={postPath(locale, post.id)} class="note-row group">
+              <span class="note-num">{String(i + 1).padStart(2, '0')}</span>
+              <div class="note-main">
+                <div class="note-meta">
+                  <span class="mono-label text-primary">{post.data.category}</span>
+                  <span aria-hidden="true" class="text-rule-strong">·</span>
+                  <span class="mono-label text-muted">
+                    {formatDate(post.data.publishedAt, locale)}
+                  </span>
+                  <span aria-hidden="true" class="text-rule-strong">·</span>
+                  <span class="mono-label text-muted">{readTime}</span>
+                </div>
+                <h3 class="t-statement note-title">{post.data.title}</h3>
+                <p class="t-body mt-2 max-w-[44rem] text-muted">{post.data.dek}</p>
+              </div>
+              <span class="note-arrow" aria-hidden="true">→</span>
+            </a>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .notes-section {
+    background: var(--color-paper);
+    border-top: 1px solid var(--color-rule);
+    padding-block: clamp(4.5rem, 10vh, 7.5rem);
+  }
+
+  .notes-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .notes-list {
+    margin-top: clamp(2.25rem, 5vh, 3.25rem);
+    border-top: 1px solid var(--color-rule-strong);
+  }
+
+  .note-row {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+    gap: 1rem 2rem;
+    align-items: center;
+    padding-block: clamp(1.6rem, 3.2vh, 2.35rem);
+    border-bottom: 1px solid var(--color-rule);
+    transition: background-color 0.25s ease, padding-inline 0.3s var(--ease-signature);
+  }
+  .note-row:hover {
+    background: color-mix(in oklab, var(--color-surface) 75%, transparent);
+    padding-inline: 1rem;
+  }
+
+  .note-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-muted);
+    letter-spacing: 0.1em;
+  }
+  .note-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .note-title {
+    margin-top: 0.55rem;
+    color: var(--color-ink);
+    transition: color 0.22s ease;
+  }
+  .note-row:hover .note-title {
+    color: var(--color-primary);
+  }
+  .note-arrow {
+    font-size: 1.35rem;
+    color: var(--color-muted);
+    transition: transform 0.28s var(--ease-signature), color 0.22s ease;
+  }
+  .note-row:hover .note-arrow {
+    transform: translateX(6px);
+    color: var(--color-primary);
+  }
+
+  @media (max-width: 720px) {
+    .note-row {
+      grid-template-columns: 1fr auto;
+      gap: 0.65rem 1rem;
+    }
+    .note-num {
+      grid-column: 1 / -1;
+    }
+    .note-row:hover {
+      padding-inline: 0.35rem;
+    }
+  }
+</style>

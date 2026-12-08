@@ -1,26 +1,44 @@
 ---
 import { getDict } from '../i18n';
+
+interface Props {
+  invert?: boolean;
+}
+const { invert = false } = Astro.props;
 const dict = getDict(Astro.currentLocale);
 ---
 
-<!-- 沿用 Greener-Dalii Studio 官方品牌资产：logomark（黑色）+ wordmark.svg -->
-<!--
-  链接的可访问名由 wordmark 的 alt 承担，不再用 aria-label。
-  两者同时存在会重复播报；而 alt="" 会让品牌名对搜索引擎完全不可见
-  —— 这是全站唯一一处品牌名出现却拿不到文本权重的地方。
--->
-<a href={dict.brand.homeHref} class="flex items-center gap-2.5">
-  <svg viewBox="-40 -20 820 820" fill="none" class="h-7 w-7 text-ink" aria-hidden="true">
+<a
+  href={dict.brand.homeHref}
+  class:list={['brand-mark inline-flex items-center gap-2.5', invert && 'is-inverted']}
+>
+  <svg viewBox="-40 -20 820 820" fill="none" class="brand-logo h-7 w-7" aria-hidden="true">
     <polygon
-      points="325.5,129.7 325.5,303.2 424.7,322 424.7,129.7 643.8,129.7 643.8,340.9 743,359.8 743,30.4 7.2,30.4 7.2,340.9
-		106.4,359.8 106.4,129.7"
-      fill="currentColor"
-    />
+      points="325.5,129.7 325.5,303.2 424.7,322 424.7,129.7 643.8,129.7 643.8,340.9 743,359.8 743,30.4 7.2,30.4 7.2,340.9 106.4,359.8 106.4,129.7"
+      fill="currentColor"></polygon>
     <polygon
-      points="424.7,621.2 424.7,447.5 325.5,428.6 325.5,621.2 106.4,621.2 106.4,409.7 7.2,390.9 7.2,720.4 743,720.4
-		743,409.7 643.8,390.9 643.8,621.2"
-      fill="currentColor"
-    />
+      points="424.7,621.2 424.7,447.5 325.5,428.6 325.5,621.2 106.4,621.2 106.4,409.7 7.2,390.9 7.2,720.4 743,720.4 743,409.7 643.8,390.9 643.8,621.2"
+      fill="currentColor"></polygon>
   </svg>
-  <img src="/wordmark.svg" alt="Greener-Dalii" class="h-6 w-auto" />
+  <img src="/wordmark.svg" alt="Greener-Dalii" class="brand-wordmark h-[22px] w-auto" />
 </a>
+
+<style>
+  .brand-mark {
+    color: var(--color-ink);
+    transition: opacity 0.2s ease;
+  }
+  .brand-mark:hover {
+    opacity: 0.82;
+  }
+  .brand-wordmark {
+    display: block;
+    transition: filter 0.28s var(--ease-signature);
+  }
+  .brand-mark.is-inverted {
+    color: var(--color-obsidian-ink);
+  }
+  .brand-mark.is-inverted .brand-wordmark {
+    filter: invert(1) brightness(1.06);
+  }
+</style>

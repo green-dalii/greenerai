@@ -1,0 +1,1695 @@
+---
+/**
+ * Act 3 — The Open Workbench: 4 Playable Proof Instruments.
+ * Every metric is verified against 2026-12-07 authoritative sources with
+ * expandable verifiable receipts and honest engineering boundaries.
+ */
+import { getDict } from '../../i18n';
+
+const d = getDict(Astro.currentLocale).home.lab;
+const p = d.paradee;
+const r = d.router;
+const w = d.wiki;
+const o = d.openttd;
+
+/* Deterministic 44-bar acoustic envelope heights for the Paradee oscilloscope */
+const waveHeights = [
+  18, 28, 42, 68, 54, 82, 92, 62, 48, 76, 88, 70, 38, 24, 52, 86, 96, 78, 56, 64, 90, 84,
+  58, 34, 46, 74, 94, 80, 66, 44, 72, 88, 62, 40, 26, 58, 84, 76, 50, 36, 48, 32, 22, 16,
+];
+---
+
+<section id="work" class="lab-section" data-nav-theme="light">
+  <!-- Legacy anchor aliases -->
+  <span id="first-case" class="sr-only"></span>
+  <span id="proof" class="sr-only"></span>
+  <span id="instrument" class="sr-only"></span>
+  <span id="readings" class="sr-only"></span>
+
+  <div class="container-site">
+    <header class="lab-head" data-reveal>
+      <div>
+        <span class="eyebrow block">{d.eyebrow}</span>
+        <h2 class="t-display mt-4 max-w-[19ch] text-ink">{d.heading}</h2>
+      </div>
+      <p class="t-lead max-w-[34rem] text-muted">{d.sub}</p>
+    </header>
+
+    <div class="lab-grid">
+      <!-- ================================================================
+           EXHIBIT 01 · PARADEE-ZH (Full 12 Columns — Lead Interactive)
+           ================================================================ -->
+      <article class="exhibit exhibit-wide" data-reveal>
+        <div class="exhibit-split">
+          <!-- Spec Column -->
+          <div class="exhibit-spec">
+            <div class="exhibit-meta-row">
+              <span class="exhibit-num">01</span>
+              <span class="mono-label text-primary">{p.tag}</span>
+            </div>
+
+            <h3 class="t-statement mt-4 text-ink">{p.name}</h3>
+            <p class="t-body mt-4 text-muted">{p.summary}</p>
+
+            <div class="boundary-box mt-6">
+              <span class="boundary-tag">{d.boundaryLabel}</span>
+              <p class="boundary-text">{p.boundary}</p>
+            </div>
+
+            <div class="exhibit-links mt-auto pt-6">
+              <a
+                href="https://green-dalii.github.io/paradee-zh/"
+                target="_blank"
+                rel="noreferrer"
+                class="btn-primary text-xs"
+              >
+                {p.demoCta} ↗
+              </a>
+              <a
+                href="https://github.com/green-dalii/paradee-zh"
+                target="_blank"
+                rel="noreferrer"
+                class="ext-link"
+              >
+                {p.githubCta} ↗
+              </a>
+              <a
+                href="https://huggingface.co/greenerdalii/paradee-zh-8m-bilingual"
+                target="_blank"
+                rel="noreferrer"
+                class="ext-link"
+              >
+                {p.hfCta} ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Playable Instrument: 35× Bilingual CPU Synthesis Oscilloscope -->
+          <div class="instrument-bay paradee-bay" data-paradee>
+            <div class="bay-bar">
+              <div class="chip-group" role="tablist" aria-label="Speech samples">
+                {
+                  p.samples.map((s, i) => (
+                    <button
+                      type="button"
+                      role="tab"
+                      class:list={['bay-chip', i === 0 && 'is-active']}
+                      aria-selected={i === 0 ? 'true' : 'false'}
+                      data-paradee-sample={i}
+                      data-sample={JSON.stringify(s)}
+                    >
+                      {s.label}
+                    </button>
+                  ))
+                }
+              </div>
+              <button type="button" class="run-pill" data-paradee-run>
+                <span class="run-dot" aria-hidden="true"></span>
+                <span data-paradee-btn-label data-idle={p.synthBtn} data-running={p.synthRunning}>
+                  {p.synthBtn}
+                </span>
+              </button>
+            </div>
+
+            <!-- Bilingual Unified-Vocabulary Token Visualizer -->
+            <div class="token-strip" data-paradee-tokens>
+              {
+                p.samples[0].tokens.map((tk) => (
+                  <span class:list={['v-tok', tk.lang === 'en' ? 'tok-en' : 'tok-zh']}>
+                    <span class="tok-lang">{tk.lang.toUpperCase()}</span>
+                    <span class="tok-word">{tk.text}</span>
+                  </span>
+                ))
+              }
+            </div>
+
+            <!-- 44-bar Acoustic Oscilloscope -->
+            <div class="scope-box" data-paradee-scope>
+              <div class="scope-scan" aria-hidden="true"></div>
+              <div class="wave-bars" aria-hidden="true">
+                {
+                  waveHeights.map((h, i) => (
+                    <span
+                      class="wave-bar"
+                      style={`--h:${h}%; --i:${i}`}
+                    ></span>
+                  ))
+                }
+              </div>
+            </div>
+
+            <!-- Visual Speed Contrast: 138ms CPU compute vs 5.0s audio -->
+            <div class="speed-compare">
+              <div class="speed-row">
+                <div class="speed-head">
+                  <span class="mono-label text-[var(--color-signal)]">{p.computeLabel}</span>
+                  <span class="t-figure text-xs text-[var(--color-signal)]" data-paradee-compute>
+                    {p.samples[0].computeMs} ms
+                  </span>
+                </div>
+                <div class="speed-track">
+                  <div class="speed-fill-compute" data-paradee-compute-bar style="width: 3.5%"></div>
+                </div>
+              </div>
+              <div class="speed-row">
+                <div class="speed-head">
+                  <span class="mono-label text-[var(--color-obsidian-muted)]">{p.audioLabel}</span>
+                  <span class="t-figure text-xs text-[var(--color-obsidian-ink)]" data-paradee-audio>
+                    {p.samples[0].audioSec.toFixed(1)} s
+                  </span>
+                </div>
+                <div class="speed-track">
+                  <div class="speed-fill-audio" data-paradee-audio-bar style="width: 100%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Telemetry Footer -->
+            <div class="bay-foot">
+              <div class="bay-stat">
+                <span class="mono-label text-[var(--color-obsidian-muted)]">{p.ratioLabel}</span>
+                <strong class="t-figure text-base text-[var(--color-signal)]" data-paradee-rtf>
+                  36.2×
+                </strong>
+              </div>
+              <div class="bay-stat">
+                <span class="mono-label text-[var(--color-obsidian-muted)]">{p.sizeLabel}</span>
+                <strong class="t-figure text-base text-[var(--color-obsidian-ink)]">
+                  8.46 MB <span class="text-xs font-normal text-[var(--color-obsidian-muted)]">/ 7.885M</span>
+                </strong>
+              </div>
+              <span class="bay-metric-note" data-paradee-metric>{p.samples[0].metric}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expandable Verifiable Source Receipt -->
+        <div class="receipt-bar">
+          <button
+            type="button"
+            class="receipt-btn"
+            aria-expanded="false"
+            data-receipt-toggle
+            data-label-open={d.verifyToggle}
+            data-label-close={d.verifyClose}
+          >
+            <span class="receipt-plus" aria-hidden="true">+</span>
+            <span data-receipt-label>{d.verifyToggle}</span>
+          </button>
+          <div class="receipt-drawer" hidden>
+            <div class="receipt-grid">
+              <div>
+                <span class="mono-label text-muted">{d.sourceLabel}</span>
+                <p class="mt-1 text-xs text-ink">{p.receipt.source}</p>
+              </div>
+              <div>
+                <span class="mono-label text-muted">{d.verifiedLabel}</span>
+                <p class="mt-1 font-mono text-xs text-ink">{p.receipt.verified}</p>
+              </div>
+            </div>
+            <div class="receipt-cmd-row">
+              <code class="receipt-cmd">{p.receipt.verifyCmd}</code>
+              <button
+                type="button"
+                class="copy-mini"
+                data-copy-text={p.receipt.verifyCmd}
+                data-idle={d.copyCmd}
+                data-done={d.copiedCmd}
+              >
+                {d.copyCmd}
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================================================================
+           EXHIBIT 02 · SHIFT-ROUTER (7 Columns — Playable Routing Sandbox)
+           ================================================================ -->
+      <article class="exhibit exhibit-seven" data-reveal>
+        <div class="exhibit-top">
+          <div class="exhibit-meta-row">
+            <span class="exhibit-num">02</span>
+            <span class="mono-label text-primary">{r.tag}</span>
+          </div>
+          <h3 class="t-statement mt-3 text-ink">{r.name}</h3>
+          <p class="t-body mt-3 text-muted">{r.summary}</p>
+        </div>
+
+        <!-- Interactive Prompt Triage Instrument -->
+        <div class="instrument-bay router-bay mt-6" data-router>
+          <div class="router-head">
+            <span class="mono-label text-[var(--color-obsidian-muted)]">{r.promptLabel}</span>
+            <div class="chip-group" role="tablist" aria-label="Coding agent prompts">
+              {
+                r.scenarios.map((sc, i) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    class:list={['bay-chip', i === 0 && 'is-active']}
+                    aria-selected={i === 0 ? 'true' : 'false'}
+                    data-router-btn={i}
+                    data-scenario={JSON.stringify(sc)}
+                  >
+                    {sc.chip}
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="router-prompt">
+            <span class="prompt-chevron" aria-hidden="true">›</span>
+            <code data-router-prompt>{r.scenarios[0].prompt}</code>
+          </div>
+
+          <!-- Probability Gauge + Active Signal Rails -->
+          <div class="router-engine">
+            <div class="router-gauge">
+              <div class="gauge-top">
+                <span class="mono-label text-[var(--color-obsidian-muted)]">{r.probLabel}</span>
+                <strong class="t-figure text-xl text-[var(--color-signal)]" data-router-prob>
+                  {r.scenarios[0].prob.toFixed(2)}
+                </strong>
+              </div>
+              <div class="gauge-track">
+                <div class="gauge-threshold" title="Threshold 0.50"></div>
+                <div
+                  class="gauge-fill"
+                  data-router-bar
+                  style={`width: ${Math.round(r.scenarios[0].prob * 100)}%`}
+                ></div>
+              </div>
+              <p class="gauge-detail" data-router-detail>{r.scenarios[0].detail}</p>
+            </div>
+
+            <div class="router-rails" data-router-rails data-active-route="fast">
+              <span class="mono-label text-[var(--color-obsidian-muted)]">{r.routeLabel}</span>
+              <div class="rail-list">
+                <div class="signal-rail is-lit" data-rail="fast">
+                  <span class="rail-led" aria-hidden="true"></span>
+                  <span class="rail-name">{r.fastTier}</span>
+                  <span class="rail-meta" data-rail-meta="fast">{r.scenarios[0].latency}</span>
+                </div>
+                <div class="signal-rail" data-rail="strong">
+                  <span class="rail-led" aria-hidden="true"></span>
+                  <span class="rail-name">{r.strongTier}</span>
+                  <span class="rail-meta" data-rail-meta="strong">Frontier</span>
+                </div>
+                <div class="signal-rail" data-rail="failover">
+                  <span class="rail-led" aria-hidden="true"></span>
+                  <span class="rail-name">{r.failoverTier}</span>
+                  <span class="rail-meta" data-rail-meta="failover">Fallback</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <dl class="exhibit-stats mt-6">
+          {
+            r.stats.map((s) => (
+              <div>
+                <dd class="t-figure text-xl text-ink">{s.value}</dd>
+                <dt class="mt-1 text-xs text-muted">{s.label}</dt>
+              </div>
+            ))
+          }
+        </dl>
+
+        <div class="boundary-box mt-5">
+          <span class="boundary-tag">{d.boundaryLabel}</span>
+          <p class="boundary-text">{r.boundary}</p>
+        </div>
+
+        <div class="exhibit-links mt-5">
+          <a href="https://shiftrouter.greenerai.top/" target="_blank" rel="noreferrer" class="ext-link is-strong">
+            {r.siteCta} ↗
+          </a>
+          <a
+            href="https://www.npmjs.com/package/pi-shift-router"
+            target="_blank"
+            rel="noreferrer"
+            class="ext-link"
+          >
+            {r.npmCta} ↗
+          </a>
+        </div>
+
+        <div class="receipt-bar mt-auto">
+          <button
+            type="button"
+            class="receipt-btn"
+            aria-expanded="false"
+            data-receipt-toggle
+            data-label-open={d.verifyToggle}
+            data-label-close={d.verifyClose}
+          >
+            <span class="receipt-plus" aria-hidden="true">+</span>
+            <span data-receipt-label>{d.verifyToggle}</span>
+          </button>
+          <div class="receipt-drawer" hidden>
+            <div class="receipt-grid">
+              <div>
+                <span class="mono-label text-muted">{d.sourceLabel}</span>
+                <p class="mt-1 text-xs text-ink">{r.receipt.source}</p>
+              </div>
+              <div>
+                <span class="mono-label text-muted">{d.verifiedLabel}</span>
+                <p class="mt-1 font-mono text-xs text-ink">{r.receipt.verified}</p>
+              </div>
+            </div>
+            <div class="receipt-cmd-row">
+              <code class="receipt-cmd">{r.receipt.verifyCmd}</code>
+              <button
+                type="button"
+                class="copy-mini"
+                data-copy-text={r.receipt.verifyCmd}
+                data-idle={d.copyCmd}
+                data-done={d.copiedCmd}
+              >
+                {d.copyCmd}
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================================================================
+           EXHIBIT 03 · KARPATHY LLM WIKI (5 Columns — Optical Citation Lens)
+           ================================================================ -->
+      <article class="exhibit exhibit-five" data-reveal data-reveal-delay="80">
+        <div class="exhibit-top">
+          <div class="exhibit-meta-row">
+            <span class="exhibit-num">03</span>
+            <span class="mono-label text-primary">{w.tag}</span>
+          </div>
+          <h3 class="t-statement mt-3 text-ink">{w.name}</h3>
+          <p class="t-body mt-3 text-muted">{w.summary}</p>
+        </div>
+
+        <!-- Interactive Optical Citation Lens -->
+        <div class="instrument-bay wiki-bay mt-6" data-wiki>
+          <div class="wiki-panel">
+            <div class="wiki-head">
+              <span class="mono-label text-[var(--color-signal)]">{w.answerLabel}</span>
+              <span class="wiki-hint">{w.hint}</span>
+            </div>
+            <ul class="wiki-claims">
+              {
+                w.claims.map((c, i) => (
+                  <li>
+                    <button
+                      type="button"
+                      class:list={['claim-btn', i === 0 && 'is-active']}
+                      data-wiki-claim={c.id}
+                    >
+                      <span class="claim-text">{c.text}</span>
+                      <span class="claim-ref">{c.ref}</span>
+                    </button>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="wiki-bridge" aria-hidden="true">
+            <span class="bridge-beam"></span>
+            <span class="bridge-tag" data-wiki-bridge>↳ architecture.md : L14</span>
+            <span class="bridge-beam"></span>
+          </div>
+
+          <div class="wiki-vault">
+            <span class="mono-label text-[var(--color-obsidian-muted)]">{w.vaultLabel}</span>
+            <div class="vault-code">
+              {
+                w.vaultLines.map((ln) => (
+                  <div
+                    class:list={[
+                      'vault-line',
+                      ln.claimId === 'c1' && 'is-lit',
+                    ]}
+                    data-vault-claim={ln.claimId ?? undefined}
+                  >
+                    <span class="vault-num">{ln.num}</span>
+                    <span class="vault-text">{ln.text}</span>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+
+        <dl class="exhibit-stats exhibit-stats-2 mt-6">
+          {
+            w.stats.map((s) => (
+              <div>
+                <dd class="t-figure text-xl text-ink">{s.value}</dd>
+                <dt class="mt-1 text-xs text-muted">{s.label}</dt>
+              </div>
+            ))
+          }
+        </dl>
+
+        <div class="boundary-box mt-5">
+          <span class="boundary-tag">{d.boundaryLabel}</span>
+          <p class="boundary-text">{w.boundary}</p>
+        </div>
+
+        <div class="exhibit-links mt-5">
+          <a href="https://llmwiki.greenerai.top/" target="_blank" rel="noreferrer" class="ext-link is-strong">
+            {w.siteCta} ↗
+          </a>
+          <a href="https://github.com/GD4AI/obsidian-llm-wiki" target="_blank" rel="noreferrer" class="ext-link">
+            {w.githubCta} ↗
+          </a>
+        </div>
+
+        <div class="receipt-bar mt-auto">
+          <button
+            type="button"
+            class="receipt-btn"
+            aria-expanded="false"
+            data-receipt-toggle
+            data-label-open={d.verifyToggle}
+            data-label-close={d.verifyClose}
+          >
+            <span class="receipt-plus" aria-hidden="true">+</span>
+            <span data-receipt-label>{d.verifyToggle}</span>
+          </button>
+          <div class="receipt-drawer" hidden>
+            <div class="receipt-grid">
+              <div>
+                <span class="mono-label text-muted">{d.sourceLabel}</span>
+                <p class="mt-1 text-xs text-ink">{w.receipt.source}</p>
+              </div>
+              <div>
+                <span class="mono-label text-muted">{d.verifiedLabel}</span>
+                <p class="mt-1 font-mono text-xs text-ink">{w.receipt.verified}</p>
+              </div>
+            </div>
+            <div class="receipt-cmd-row">
+              <code class="receipt-cmd">{w.receipt.verifyCmd}</code>
+              <button
+                type="button"
+                class="copy-mini"
+                data-copy-text={w.receipt.verifyCmd}
+                data-idle={d.copyCmd}
+                data-done={d.copiedCmd}
+              >
+                {d.copyCmd}
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================================================================
+           EXHIBIT 04 · OPENTTD AGENT (Full 12 Columns — Dual Telemetry Deck)
+           ================================================================ -->
+      <article class="exhibit exhibit-wide" data-reveal>
+        <div class="exhibit-split">
+          <div class="exhibit-spec">
+            <div class="exhibit-meta-row">
+              <span class="exhibit-num">04</span>
+              <span class="mono-label text-primary">{o.tag}</span>
+            </div>
+            <h3 class="t-statement mt-4 text-ink">{o.name}</h3>
+            <p class="t-body mt-4 text-muted">{o.summary}</p>
+
+            <div class="boundary-box mt-6">
+              <span class="boundary-tag">{d.boundaryLabel}</span>
+              <p class="boundary-text">{o.boundary}</p>
+            </div>
+
+            <div class="exhibit-links mt-auto pt-6">
+              <a
+                href="https://github.com/green-dalii/openttd-agent"
+                target="_blank"
+                rel="noreferrer"
+                class="ext-link is-strong"
+              >
+                {o.githubCta} ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="instrument-bay openttd-bay" data-openttd>
+            <div class="bay-bar">
+              <div class="chip-group" role="tablist" aria-label="OpenTTD evaluation views">
+                <button
+                  type="button"
+                  role="tab"
+                  class="bay-chip is-active"
+                  aria-selected="true"
+                  data-ttd-tab="profit"
+                >
+                  {o.tabProfit}
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  class="bay-chip"
+                  aria-selected="false"
+                  data-ttd-tab="boundary"
+                >
+                  {o.tabBoundary}
+                </button>
+              </div>
+              <span class="mono-label text-[var(--color-obsidian-muted)]">SAVEGAMES PUBLIC</span>
+            </div>
+
+            <!-- Panel 1: Verified Profitable Freight Runs -->
+            <div class="ttd-panel" data-ttd-panel="profit">
+              <p class="ttd-caption">{o.profitCaption}</p>
+              <div class="ttd-bars">
+                {
+                  o.runs.map((run) => (
+                    <div class="ttd-row">
+                      <div class="ttd-row-head">
+                        <span class="ttd-label">{run.label}</span>
+                        <div class="ttd-vals">
+                          <span class="ttd-deliv">{run.delivered}</span>
+                          <strong class="t-figure text-sm text-[var(--color-signal)]">
+                            {run.profit}
+                          </strong>
+                        </div>
+                      </div>
+                      <div class="ttd-track">
+                        <div class="ttd-fill" style={`width: ${run.pct}%`}></div>
+                      </div>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+
+            <!-- Panel 2: Honest Statistical Boundary -->
+            <div class="ttd-panel" data-ttd-panel="boundary" hidden>
+              <h4 class="ttd-b-title">{o.boundaryTitle}</h4>
+              <p class="ttd-b-body">{o.boundaryBody}</p>
+              <dl class="ttd-b-grid">
+                {
+                  o.boundaryStats.map((st) => (
+                    <div class="ttd-b-cell">
+                      <dd class="t-figure text-lg text-[var(--color-obsidian-ink)]">{st.value}</dd>
+                      <dt>{st.label}</dt>
+                    </div>
+                  ))
+                }
+              </dl>
+            </div>
+          </div>
+        </div>
+
+        <div class="receipt-bar">
+          <button
+            type="button"
+            class="receipt-btn"
+            aria-expanded="false"
+            data-receipt-toggle
+            data-label-open={d.verifyToggle}
+            data-label-close={d.verifyClose}
+          >
+            <span class="receipt-plus" aria-hidden="true">+</span>
+            <span data-receipt-label>{d.verifyToggle}</span>
+          </button>
+          <div class="receipt-drawer" hidden>
+            <div class="receipt-grid">
+              <div>
+                <span class="mono-label text-muted">{d.sourceLabel}</span>
+                <p class="mt-1 text-xs text-ink">{o.receipt.source}</p>
+              </div>
+              <div>
+                <span class="mono-label text-muted">{d.verifiedLabel}</span>
+                <p class="mt-1 font-mono text-xs text-ink">{o.receipt.verified}</p>
+              </div>
+            </div>
+            <div class="receipt-cmd-row">
+              <code class="receipt-cmd">{o.receipt.verifyCmd}</code>
+              <button
+                type="button"
+                class="copy-mini"
+                data-copy-text={o.receipt.verifyCmd}
+                data-idle={d.copyCmd}
+                data-done={d.copiedCmd}
+              >
+                {d.copyCmd}
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* ---- 1. Paradee-zh 35× Synthesis Oscilloscope ---- */
+  (() => {
+    const bay = document.querySelector<HTMLElement>('[data-paradee]');
+    if (!bay) return;
+
+    const sampleBtns = Array.from(bay.querySelectorAll<HTMLButtonElement>('[data-paradee-sample]'));
+    const runBtn = bay.querySelector<HTMLButtonElement>('[data-paradee-run]');
+    const btnLabel = bay.querySelector<HTMLElement>('[data-paradee-btn-label]');
+    const tokenStrip = bay.querySelector<HTMLElement>('[data-paradee-tokens]');
+    const scope = bay.querySelector<HTMLElement>('[data-paradee-scope]');
+    const computeEl = bay.querySelector<HTMLElement>('[data-paradee-compute]');
+    const audioEl = bay.querySelector<HTMLElement>('[data-paradee-audio]');
+    const computeBar = bay.querySelector<HTMLElement>('[data-paradee-compute-bar]');
+    const rtfEl = bay.querySelector<HTMLElement>('[data-paradee-rtf]');
+    const metricEl = bay.querySelector<HTMLElement>('[data-paradee-metric]');
+
+    type Sample = {
+      id: string;
+      label: string;
+      text: string;
+      tokens: { text: string; lang: 'zh' | 'en' }[];
+      metric: string;
+      computeMs: number;
+      audioSec: number;
+    };
+
+    let current: Sample = JSON.parse(sampleBtns[0]?.dataset.sample ?? '{}');
+    let timer = 0;
+
+    const renderSample = (s: Sample) => {
+      current = s;
+      if (tokenStrip) {
+        tokenStrip.innerHTML = '';
+        s.tokens.forEach((tk) => {
+          const span = document.createElement('span');
+          span.className = `v-tok ${tk.lang === 'en' ? 'tok-en' : 'tok-zh'}`;
+          const langTag = document.createElement('span');
+          langTag.className = 'tok-lang';
+          langTag.textContent = tk.lang.toUpperCase();
+          const word = document.createElement('span');
+          word.className = 'tok-word';
+          word.textContent = tk.text;
+          span.append(langTag, word);
+          tokenStrip.append(span);
+        });
+      }
+      const rtf = (s.audioSec * 1000) / s.computeMs;
+      if (computeEl) computeEl.textContent = `${s.computeMs} ms`;
+      if (audioEl) audioEl.textContent = `${s.audioSec.toFixed(1)} s`;
+      if (rtfEl) rtfEl.textContent = `${rtf.toFixed(1)}×`;
+      if (metricEl) metricEl.textContent = s.metric;
+      if (computeBar) {
+        const pct = Math.max(2.6, (s.computeMs / (s.audioSec * 1000)) * 100);
+        computeBar.style.width = `${pct.toFixed(1)}%`;
+      }
+    };
+
+    const pulseTrace = () => {
+      window.clearTimeout(timer);
+      scope?.classList.remove('is-playing');
+      void scope?.offsetWidth;
+      scope?.classList.add('is-playing');
+      if (btnLabel) btnLabel.textContent = btnLabel.dataset.running ?? '';
+      runBtn?.classList.add('is-busy');
+
+      /* Subtle Web Audio tactile synthesis ping (pure optional delight) */
+      try {
+        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        if (AudioCtx) {
+          const ac = new AudioCtx();
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, ac.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(780, ac.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.025, ac.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.14);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start();
+          osc.stop(ac.currentTime + 0.15);
+          window.setTimeout(() => ac.close().catch(() => {}), 260);
+        }
+      } catch {
+        /* ignore if autoplay audio restricted */
+      }
+
+      timer = window.setTimeout(() => {
+        if (btnLabel) btnLabel.textContent = btnLabel.dataset.idle ?? '';
+        runBtn?.classList.remove('is-busy');
+      }, 950);
+    };
+
+    sampleBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sampleBtns.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        renderSample(JSON.parse(btn.dataset.sample ?? '{}'));
+        pulseTrace();
+      });
+    });
+
+    runBtn?.addEventListener('click', () => {
+      renderSample(current);
+      pulseTrace();
+    });
+  })();
+
+  /* ---- 2. Shift-Router Interactive Triage Sandbox ---- */
+  (() => {
+    const bay = document.querySelector<HTMLElement>('[data-router]');
+    if (!bay) return;
+
+    const btns = Array.from(bay.querySelectorAll<HTMLButtonElement>('[data-router-btn]'));
+    const promptEl = bay.querySelector<HTMLElement>('[data-router-prompt]');
+    const probEl = bay.querySelector<HTMLElement>('[data-router-prob]');
+    const barEl = bay.querySelector<HTMLElement>('[data-router-bar]');
+    const detailEl = bay.querySelector<HTMLElement>('[data-router-detail]');
+    const railsWrap = bay.querySelector<HTMLElement>('[data-router-rails]');
+    const rails = Array.from(bay.querySelectorAll<HTMLElement>('[data-rail]'));
+
+    type Scenario = {
+      prompt: string;
+      prob: number;
+      route: 'fast' | 'strong' | 'failover';
+      detail: string;
+      latency: string;
+    };
+
+    const activate = (sc: Scenario) => {
+      if (promptEl) promptEl.textContent = sc.prompt;
+      if (probEl) probEl.textContent = sc.prob.toFixed(2);
+      if (barEl) barEl.style.width = `${Math.round(sc.prob * 100)}%`;
+      if (detailEl) detailEl.textContent = sc.detail;
+      if (railsWrap) railsWrap.dataset.activeRoute = sc.route;
+
+      rails.forEach((rail) => {
+        const match = rail.dataset.rail === sc.route;
+        rail.classList.toggle('is-lit', match);
+        if (match) {
+          const meta = rail.querySelector<HTMLElement>('[data-rail-meta]');
+          if (meta) meta.textContent = sc.latency;
+        }
+      });
+    };
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btns.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+        activate(JSON.parse(btn.dataset.scenario ?? '{}'));
+      });
+    });
+  })();
+
+  /* ---- 3. Karpathy LLM Wiki Optical Citation Lens ---- */
+  (() => {
+    const bay = document.querySelector<HTMLElement>('[data-wiki]');
+    if (!bay) return;
+
+    const claimBtns = Array.from(bay.querySelectorAll<HTMLButtonElement>('[data-wiki-claim]'));
+    const vaultLines = Array.from(bay.querySelectorAll<HTMLElement>('[data-vault-claim]'));
+    const bridge = bay.querySelector<HTMLElement>('[data-wiki-bridge]');
+
+    const selectClaim = (id: string, refText: string) => {
+      claimBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.wikiClaim === id));
+      vaultLines.forEach((ln) => ln.classList.toggle('is-lit', ln.dataset.vaultClaim === id));
+      if (bridge) bridge.textContent = `↳ architecture.md : ${refText}`;
+    };
+
+    claimBtns.forEach((btn) => {
+      const id = btn.dataset.wikiClaim ?? '';
+      const refText = btn.querySelector('.claim-ref')?.textContent?.trim() ?? '';
+      btn.addEventListener('mouseenter', () => selectClaim(id, refText));
+      btn.addEventListener('click', () => selectClaim(id, refText));
+      btn.addEventListener('focus', () => selectClaim(id, refText));
+    });
+  })();
+
+  /* ---- 4. OpenTTD Agent Dual Telemetry Switch ---- */
+  (() => {
+    const bay = document.querySelector<HTMLElement>('[data-openttd]');
+    if (!bay) return;
+
+    const tabs = Array.from(bay.querySelectorAll<HTMLButtonElement>('[data-ttd-tab]'));
+    const panels = Array.from(bay.querySelectorAll<HTMLElement>('[data-ttd-panel]'));
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.ttdTab;
+        tabs.forEach((t) => {
+          const on = t === tab;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', String(on));
+        });
+        panels.forEach((p) => {
+          p.hidden = p.dataset.ttdPanel !== key;
+        });
+      });
+    });
+  })();
+
+  /* ---- 5. Source Receipt Drawers & One-Click Copy ---- */
+  document.querySelectorAll<HTMLButtonElement>('[data-receipt-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const drawer = btn.nextElementSibling as HTMLElement | null;
+      if (!drawer) return;
+      const opening = drawer.hidden;
+      drawer.hidden = !opening;
+      btn.setAttribute('aria-expanded', String(opening));
+      const label = btn.querySelector<HTMLElement>('[data-receipt-label]');
+      const plus = btn.querySelector<HTMLElement>('.receipt-plus');
+      if (label) label.textContent = opening ? (btn.dataset.labelClose ?? '') : (btn.dataset.labelOpen ?? '');
+      if (plus) plus.textContent = opening ? '−' : '+';
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-text]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copyText ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = btn.dataset.done ?? 'Copied';
+        btn.classList.add('is-copied');
+        window.setTimeout(() => {
+          btn.textContent = btn.dataset.idle ?? 'Copy';
+          btn.classList.remove('is-copied');
+        }, 1600);
+      } catch {
+        /* ignore clipboard errors */
+      }
+    });
+  });
+</script>
+
+<style>
+  .lab-section {
+    background: var(--color-paper);
+    padding-block: clamp(3rem, 7vh, 5.5rem) clamp(5rem, 11vh, 8.5rem);
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .lab-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 1.5rem clamp(2rem, 5vw, 5rem);
+    align-items: end;
+  }
+
+  .lab-grid {
+    margin-top: clamp(2.5rem, 6vh, 4rem);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.2vw, 1.75rem);
+  }
+
+  /* Museum Architectural Exhibit Frame */
+  .exhibit {
+    background: var(--color-surface);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-card);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.28s var(--ease-signature);
+  }
+  .exhibit:hover {
+    border-color: var(--color-rule-strong);
+  }
+  .exhibit-wide {
+    grid-column: span 12;
+  }
+  .exhibit-seven {
+    grid-column: span 7;
+  }
+  .exhibit-five {
+    grid-column: span 5;
+  }
+
+  .exhibit-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: clamp(1.75rem, 3.5vw, 3.25rem);
+    align-items: stretch;
+  }
+  .exhibit-spec {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .exhibit-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .exhibit-num {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--color-paper-tint);
+    border: 1px solid var(--color-rule-strong);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  /* Honest Boundary Callout */
+  .boundary-box {
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    background: var(--color-paper);
+    border: 1px solid var(--color-rule);
+  }
+  .boundary-tag {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  html[lang^='zh'] .boundary-tag {
+    font-family: var(--font-sans);
+    letter-spacing: 0.06em;
+    font-size: 11px;
+    text-transform: none;
+  }
+  .boundary-text {
+    margin: 0.35rem 0 0;
+    font-size: 0.825rem;
+    line-height: 1.58;
+    color: var(--color-muted);
+  }
+
+  .exhibit-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.25rem;
+  }
+  .ext-link {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--color-muted);
+    transition: color 0.2s ease;
+  }
+  .ext-link:hover,
+  .ext-link.is-strong {
+    color: var(--color-primary);
+  }
+
+  .exhibit-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-rule);
+  }
+  .exhibit-stats-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .exhibit-stats dd {
+    margin: 0;
+  }
+
+  /* ========================================================================
+     Dark Embedded Precision Instrument Bays (Leica / Teenage Engineering)
+     ======================================================================== */
+  .instrument-bay {
+    border-radius: 12px;
+    background: var(--color-obsidian-elevated);
+    color: var(--color-obsidian-ink);
+    border: 1px solid rgba(17, 21, 19, 0.14);
+    padding: clamp(1.1rem, 2.2vw, 1.55rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .bay-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .bay-chip {
+    padding: 0.38rem 0.72rem;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(243, 245, 242, 0.12);
+    color: var(--color-obsidian-muted);
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .bay-chip:hover {
+    color: var(--color-obsidian-ink);
+    border-color: rgba(243, 245, 242, 0.28);
+  }
+  .bay-chip.is-active {
+    background: rgba(46, 229, 157, 0.14);
+    border-color: rgba(46, 229, 157, 0.52);
+    color: var(--color-signal);
+  }
+
+  .run-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.85rem;
+    border-radius: 7px;
+    background: var(--color-signal);
+    color: #06130d;
+    border: 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s var(--ease-signature), background-color 0.2s ease;
+  }
+  .run-pill:hover {
+    background: #53f2b3;
+    transform: translateY(-1px);
+  }
+  .run-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #06130d;
+  }
+
+  /* ---- Paradee-zh Oscilloscope ---- */
+  .token-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0.85rem;
+    border-radius: 9px;
+    background: rgba(0, 0, 0, 0.34);
+    border: 1px solid var(--color-obsidian-rule);
+  }
+  .token-strip :global(.v-tok) {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.28rem 0.58rem;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    border: 1px solid transparent;
+  }
+  .token-strip :global(.tok-zh) {
+    background: rgba(46, 229, 157, 0.1);
+    border-color: rgba(46, 229, 157, 0.26);
+    color: var(--color-obsidian-ink);
+  }
+  .token-strip :global(.tok-en) {
+    background: rgba(243, 245, 242, 0.08);
+    border-color: rgba(243, 245, 242, 0.2);
+    color: var(--color-obsidian-ink);
+  }
+  .token-strip :global(.tok-lang) {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    opacity: 0.7;
+  }
+  .token-strip :global(.tok-zh .tok-lang) {
+    color: var(--color-signal);
+    opacity: 1;
+  }
+
+  .scope-box {
+    position: relative;
+    height: 92px;
+    border-radius: 9px;
+    background:
+      linear-gradient(rgba(46, 229, 157, 0.04) 1px, transparent 1px),
+      rgba(5, 8, 6, 0.75);
+    background-size: 100% 23px;
+    border: 1px solid var(--color-obsidian-rule);
+    padding: 0.85rem 1rem;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  .scope-scan {
+    position: absolute;
+    inset-block: 0;
+    left: -18%;
+    width: 18%;
+    background: linear-gradient(90deg, transparent, rgba(46, 229, 157, 0.28), transparent);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .scope-box.is-playing .scope-scan {
+    animation: scope-sweep 0.85s var(--ease-signature) forwards;
+  }
+  @keyframes scope-sweep {
+    0% {
+      left: -18%;
+      opacity: 1;
+    }
+    100% {
+      left: 105%;
+      opacity: 0.4;
+    }
+  }
+  .wave-bars {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px;
+  }
+  .wave-bar {
+    flex: 1;
+    height: var(--h);
+    border-radius: 2px;
+    background: color-mix(in oklab, var(--color-signal) 78%, white);
+    opacity: 0.55;
+    transform-origin: center;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .scope-box.is-playing .wave-bar {
+    animation: bar-bounce 0.72s ease-out calc(var(--i) * 14ms);
+  }
+  @keyframes bar-bounce {
+    0% {
+      transform: scaleY(0.25);
+      opacity: 0.35;
+    }
+    40% {
+      transform: scaleY(1.18);
+      opacity: 1;
+    }
+    100% {
+      transform: scaleY(1);
+      opacity: 0.72;
+    }
+  }
+
+  .speed-compare {
+    display: grid;
+    gap: 0.65rem;
+  }
+  .speed-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.3rem;
+  }
+  .speed-track {
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(243, 245, 242, 0.08);
+    overflow: hidden;
+  }
+  .speed-fill-compute {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--color-signal);
+    box-shadow: 0 0 10px var(--color-signal);
+    transition: width 0.4s var(--ease-spring);
+  }
+  .speed-fill-audio {
+    height: 100%;
+    border-radius: 3px;
+    background: rgba(243, 245, 242, 0.32);
+  }
+
+  .bay-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--color-obsidian-rule);
+  }
+  .bay-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .bay-metric-note {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-obsidian-muted);
+  }
+  html[lang^='zh'] .bay-metric-note {
+    font-family: var(--font-sans);
+    font-size: 12px;
+  }
+
+  /* ---- Shift-Router Sandbox ---- */
+  .router-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+  .router-prompt {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.36);
+    border: 1px solid var(--color-obsidian-rule);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--color-obsidian-ink);
+  }
+  html[lang^='zh'] .router-prompt {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+  }
+  .prompt-chevron {
+    color: var(--color-signal);
+    font-weight: 700;
+  }
+  .router-engine {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.15rem;
+    align-items: start;
+  }
+  .gauge-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .gauge-track {
+    position: relative;
+    margin-top: 0.55rem;
+    height: 8px;
+    border-radius: 4px;
+    background: rgba(243, 245, 242, 0.1);
+    overflow: hidden;
+  }
+  .gauge-threshold {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(243, 245, 242, 0.45);
+    z-index: 2;
+  }
+  .gauge-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-signal));
+    transition: width 0.45s var(--ease-spring);
+  }
+  .gauge-detail {
+    margin: 0.7rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--color-obsidian-muted);
+  }
+  .rail-list {
+    margin-top: 0.5rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .signal-rail {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.48rem 0.7rem;
+    border-radius: 7px;
+    border: 1px solid rgba(243, 245, 242, 0.08);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--color-obsidian-muted);
+    font-size: 0.78rem;
+    transition: all 0.25s ease;
+  }
+  .rail-led {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(243, 245, 242, 0.2);
+  }
+  .rail-meta {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    opacity: 0.7;
+  }
+  .signal-rail.is-lit {
+    background: rgba(46, 229, 157, 0.12);
+    border-color: rgba(46, 229, 157, 0.52);
+    color: var(--color-obsidian-ink);
+  }
+  .signal-rail.is-lit .rail-led {
+    background: var(--color-signal);
+    box-shadow: 0 0 10px var(--color-signal);
+  }
+  .signal-rail.is-lit .rail-meta {
+    color: var(--color-signal);
+    opacity: 1;
+  }
+  .signal-rail[data-rail='failover'].is-lit {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.55);
+  }
+  .signal-rail[data-rail='failover'].is-lit .rail-led {
+    background: var(--color-amber);
+    box-shadow: 0 0 10px var(--color-amber);
+  }
+  .signal-rail[data-rail='failover'].is-lit .rail-meta {
+    color: #fbbf24;
+  }
+
+  /* ---- Karpathy Wiki Optical Citation Lens ---- */
+  .wiki-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.55rem;
+  }
+  .wiki-hint {
+    font-size: 0.72rem;
+    color: var(--color-obsidian-muted);
+  }
+  .wiki-claims {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.42rem;
+  }
+  .claim-btn {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(243, 245, 242, 0.08);
+    color: var(--color-obsidian-muted);
+    font-size: 0.8rem;
+    line-height: 1.48;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .claim-btn:hover,
+  .claim-btn.is-active {
+    background: rgba(46, 229, 157, 0.11);
+    border-color: rgba(46, 229, 157, 0.45);
+    color: var(--color-obsidian-ink);
+  }
+  .claim-ref {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 0.12rem 0.36rem;
+    border-radius: 4px;
+    background: rgba(46, 229, 157, 0.16);
+    color: var(--color-signal);
+  }
+  .wiki-bridge {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .bridge-beam {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(46, 229, 157, 0.5), transparent);
+  }
+  .bridge-tag {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--color-signal);
+    white-space: nowrap;
+  }
+  .vault-code {
+    margin-top: 0.45rem;
+    padding: 0.65rem;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.38);
+    border: 1px solid var(--color-obsidian-rule);
+    display: grid;
+    gap: 0.22rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.55;
+  }
+  html[lang^='zh'] .vault-code {
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+  }
+  .vault-line {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 0.4rem;
+    padding: 0.18rem 0.4rem;
+    border-radius: 4px;
+    color: rgba(243, 245, 242, 0.46);
+    transition: all 0.22s ease;
+  }
+  .vault-num {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    opacity: 0.55;
+  }
+  .vault-line.is-lit {
+    background: rgba(46, 229, 157, 0.16);
+    color: var(--color-obsidian-ink);
+    box-shadow: inset 2px 0 0 var(--color-signal);
+  }
+  .vault-line.is-lit .vault-num {
+    color: var(--color-signal);
+    opacity: 1;
+  }
+
+  /* ---- OpenTTD Telemetry Deck ---- */
+  .ttd-caption {
+    margin: 0 0 1rem;
+    font-size: 0.82rem;
+    color: var(--color-obsidian-muted);
+  }
+  .ttd-bars {
+    display: grid;
+    gap: 0.85rem;
+  }
+  .ttd-row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin-bottom: 0.35rem;
+  }
+  .ttd-label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--color-obsidian-ink);
+  }
+  .ttd-vals {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .ttd-deliv {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-obsidian-muted);
+  }
+  html[lang^='zh'] .ttd-deliv {
+    font-family: var(--font-sans);
+  }
+  .ttd-track {
+    height: 7px;
+    border-radius: 4px;
+    background: rgba(243, 245, 242, 0.08);
+    overflow: hidden;
+  }
+  .ttd-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-signal));
+  }
+  .ttd-b-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    line-height: 1.25;
+    color: var(--color-obsidian-ink);
+  }
+  .ttd-b-body {
+    margin: 0.6rem 0 0;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: var(--color-obsidian-muted);
+  }
+  .ttd-b-grid {
+    margin: 1.15rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+  .ttd-b-cell {
+    padding: 0.7rem;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.32);
+    border: 1px solid var(--color-obsidian-rule);
+  }
+  .ttd-b-cell dd {
+    margin: 0;
+  }
+  .ttd-b-cell dt {
+    margin-top: 0.3rem;
+    font-size: 0.72rem;
+    color: var(--color-obsidian-muted);
+  }
+
+  /* ---- Expandable Verifiable Source Receipt ---- */
+  .receipt-bar {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-rule);
+  }
+  .receipt-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+  html[lang^='zh'] .receipt-btn {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+  .receipt-btn:hover {
+    color: var(--color-primary);
+  }
+  .receipt-plus {
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1px solid var(--color-rule-strong);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1;
+  }
+  .receipt-drawer {
+    margin-top: 0.9rem;
+    padding: 1rem;
+    border-radius: 10px;
+    background: var(--color-paper);
+    border: 1px dashed var(--color-rule-strong);
+  }
+  .receipt-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem 1.5rem;
+  }
+  .receipt-cmd-row {
+    margin-top: 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-rule);
+  }
+  .receipt-cmd {
+    flex: 1 1 220px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--color-ink);
+    background: var(--color-surface);
+    border: 1px solid var(--color-rule);
+    padding: 0.45rem 0.65rem;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+  }
+  .copy-mini {
+    flex: none;
+    padding: 0.42rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid var(--color-rule-strong);
+    background: var(--color-surface);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .copy-mini:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+  .copy-mini.is-copied {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+  }
+
+  /* Responsive */
+  @media (max-width: 1080px) {
+    .exhibit-split,
+    .lab-head {
+      grid-template-columns: 1fr;
+    }
+    .exhibit-seven,
+    .exhibit-five {
+      grid-column: span 12;
+    }
+  }
+  @media (max-width: 680px) {
+    .router-engine {
+      grid-template-columns: 1fr;
+    }
+    .ttd-b-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .exhibit-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .receipt-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
