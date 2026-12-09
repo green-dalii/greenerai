@@ -1,5 +1,14 @@
 export type Locale = 'en' | 'zh';
 
+export interface ParadeeComparator {
+  id: string;
+  label: string;
+  sizeMb: number;
+  sizeText: string;
+  note: string;
+  highlight?: boolean;
+}
+
 export interface ParadeePhrase {
   id: string;
   key: string;
@@ -7,6 +16,7 @@ export interface ParadeePhrase {
   subline: string;
   segments: { text: string; lang: 'zh' | 'en'; ms: number }[];
   computeMs: number;
+  cloudMs: number;
   audioSec: number;
   metric: string;
 }
@@ -21,20 +31,32 @@ export interface RouterTask {
   verdict: string;
 }
 
-export interface WikiNote {
+export interface WikiRawNote {
   id: string;
   file: string;
-  line: string;
-  snippet: string;
-  claim: string;
-  topic: string;
+  title: string;
+  date: string;
+  excerpt: string;
+  initial?: boolean;
+  concepts: string[];
 }
 
-export interface TtdRun {
+export interface WikiConcept {
+  id: string;
+  label: string;
+  summary: string;
+  citations: { noteId: string; file: string; line: string; quote: string }[];
+  related: string[];
+}
+
+export interface TtdSeed {
+  id: string;
   label: string;
   profitPerDay: string;
+  profitNum: number;
   detail: string;
-  pct: number;
+  seedCode: number;
+  difficulty: 'plains' | 'river' | 'endurance' | 'ridge';
 }
 
 export interface Dict {
@@ -85,15 +107,22 @@ export interface Dict {
       headline: string;
       accent: string;
       story: string;
-      scaleFrom: { num: string; unit: string; caption: string };
-      scaleTo: { num: string; unit: string; caption: string };
-      scaleShed: string;
-      scaleFootnote: string;
+      weightTitle: string;
+      weightHint: string;
+      sliderLabel: string;
+      sliderStages: [string, string, string];
+      comparators: ParadeeComparator[];
       deckLabel: string;
-      playBtn: string;
-      playingBtn: string;
-      computeLabel: string;
-      speechLabel: string;
+      offlineToggle: string;
+      offlineOn: string;
+      raceBtn: string;
+      racingBtn: string;
+      localLane: string;
+      cloudLane: string;
+      cloudOfflineMsg: string;
+      cloudWaitingMsg: string;
+      localDoneMsg: string;
+      simNote: string;
       phrases: ParadeePhrase[];
       honesty: string;
       links: { demo: string; github: string; hf: string };
@@ -107,11 +136,20 @@ export interface Dict {
       story: string;
       stats: string;
       triggerLabel: string;
-      randomBtn: string;
+      chaosToggle: string;
+      chaosActive: string;
+      inputPlaceholder: string;
+      inputBtn: string;
       laneFast: string;
       laneStrong: string;
       laneFailover: string;
       prismLabel: string;
+      customFastVerdict: string;
+      customStrongVerdict: string;
+      customFailoverVerdict: string;
+      metricFast: string;
+      metricStrong: string;
+      metricSaved: string;
       tasks: RouterTask[];
       siteCta: string;
       npmCta: string;
@@ -124,11 +162,17 @@ export interface Dict {
       accent: string;
       story: string;
       stats: string;
-      promptHint: string;
-      synthHeader: string;
-      vaultHeader: string;
+      inboxLabel: string;
+      dropAllBtn: string;
+      resetBtn: string;
+      graphHint: string;
+      nodesLabel: string;
+      edgesLabel: string;
+      inspectorHeader: string;
+      citationsHeader: string;
       vaultTag: string;
-      notes: WikiNote[];
+      rawNotes: WikiRawNote[];
+      concepts: WikiConcept[];
       siteCta: string;
       githubCta: string;
     };
@@ -139,8 +183,14 @@ export interface Dict {
       headline: string;
       accent: string;
       story: string;
-      runsLabel: string;
-      runs: TtdRun[];
+      mapLabel: string;
+      exploreBtn: string;
+      phaseScan: string;
+      phaseBuild: string;
+      phaseRun: string;
+      cargoLabel: string;
+      profitLabel: string;
+      seeds: TtdSeed[];
       simKicker: string;
       simTitle: string;
       simSub: string;

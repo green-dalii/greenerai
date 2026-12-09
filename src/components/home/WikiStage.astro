@@ -3,6 +3,7 @@ import { getDict } from '../../i18n';
 
 const dict = getDict(Astro.currentLocale);
 const w = dict.site.wiki;
+const firstConcept = w.concepts[0];
 ---
 
 <section class="wiki-stage stage-alabaster pb-28 pt-10 md:pb-40 md:pt-16">
@@ -51,231 +52,777 @@ const w = dict.site.wiki;
         </div>
       </div>
 
-      <!-- Open Editorial Manuscript Reading Table (Zero rounded card wrapper) -->
-      <div class="wiki-table mt-16 md:mt-20" data-wiki-table data-reveal>
-        <svg class="wiki-beam-svg hidden lg:block" data-wiki-svg aria-hidden="true">
-          <path class="beam-halo" data-beam-halo d=""></path>
-          <path class="beam-line" data-beam-line d=""></path>
-          <circle class="beam-dot" data-beam-a r="3.5" cx="-10" cy="-10"></circle>
-          <circle class="beam-dot" data-beam-b r="3.5" cx="-10" cy="-10"></circle>
-        </svg>
-
-        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-          <!-- Left: Flowing Editorial Prose where sentences are live optical anchors -->
-          <div class="lg:col-span-6">
-            <div class="flex items-center justify-between border-b border-[var(--color-ink)] pb-3">
-              <span class="mono-label text-[var(--color-ink)]">{w.synthHeader}</span>
-              <span class="text-xs text-[var(--color-muted)]">{w.promptHint}</span>
-            </div>
-
-            <div class="mt-8 flex flex-col divide-y divide-[var(--color-rule)]">
-              {
-                w.notes.map((n, idx) => (
-                  <button
-                    type="button"
-                    class:list={['prose-clause', idx === 0 && 'is-active']}
-                    data-wiki-claim={n.id}
-                  >
-                    <span class="clause-topic">{n.topic}</span>
-                    <span class="clause-body">{n.claim}</span>
-                    <span class="clause-ref num-tab">
-                      {n.file}:{n.line}
-                    </span>
-                  </button>
-                ))
-              }
-            </div>
+      <!-- Interactive Self-Growing Knowledge Graph Workspace -->
+      <div class="wiki-lab mt-14 md:mt-20" data-wiki-lab data-reveal>
+        <!-- Inbox Controls: Drop Raw Notes to Grow the Network -->
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-ink)] pb-4">
+          <span class="text-sm font-medium text-[var(--color-ink)]">{w.inboxLabel}</span>
+          <div class="flex items-center gap-2.5">
+            <button type="button" class="lab-action is-primary" data-wiki-drop-all>
+              {w.dropAllBtn}
+            </button>
+            <button type="button" class="lab-action" data-wiki-reset>
+              {w.resetBtn}
+            </button>
           </div>
+        </div>
 
-          <!-- Right: Raw Obsidian Vault Manuscript Slips -->
-          <div class="lg:col-span-6">
-            <div class="flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
-              <span class="mono-label text-[var(--color-muted)]">{w.vaultHeader}</span>
-              <span class="font-mono text-[0.7rem] text-[var(--color-primary)]">
+        <!-- 4 Raw Markdown Note Chips -->
+        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            w.rawNotes.map((note) => (
+              <button
+                type="button"
+                class:list={['raw-note-chip', note.initial && 'is-ingested']}
+                data-raw-note={note.id}
+              >
+                <div class="flex items-center justify-between gap-2 w-full">
+                  <span class="font-mono text-[0.68rem] text-[var(--color-muted)] truncate">
+                    {note.file}
+                  </span>
+                  <span class="chip-badge" data-chip-badge>
+                    {note.initial ? '✓' : '+'}
+                  </span>
+                </div>
+                <span class="mt-1.5 text-sm font-medium text-[var(--color-ink)] text-left">
+                  {note.title}
+                </span>
+                <span class="mt-1 text-xs leading-relaxed text-[var(--color-muted)] text-left line-clamp-2">
+                  {note.excerpt}
+                </span>
+              </button>
+            ))
+          }
+        </div>
+
+        <!-- Main Split: Interactive Force-Directed Knowledge Graph + Provenance Inspector -->
+        <div class="mt-6 grid grid-cols-1 gap-0 border border-[var(--color-ink)] lg:grid-cols-12">
+          <!-- Left (7 cols): Live Obsidian Force-Directed Constellation -->
+          <div class="graph-stage lg:col-span-7">
+            <canvas class="graph-canvas" data-wiki-canvas></canvas>
+
+            <div class="graph-hud-top">
+              <span class="font-mono text-[0.68rem] text-[var(--color-signal)] num-tab" data-wiki-count>
+                5 {w.nodesLabel} · 6 {w.edgesLabel}
+              </span>
+              <span class="font-mono text-[0.68rem] text-[var(--color-obsidian-muted)]">
                 {w.vaultTag}
               </span>
             </div>
 
-            <div class="mt-8 flex flex-col gap-4">
+            <div class="graph-hud-bottom">
+              <span class="text-[0.72rem] text-[var(--color-obsidian-muted)]">{w.graphHint}</span>
+            </div>
+          </div>
+
+          <!-- Right (5 cols): Compiled Wiki Entry & Traceable Source Lines -->
+          <div class="inspector-pane lg:col-span-5">
+            <div class="flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
+              <span class="mono-label text-[var(--color-primary)]">{w.inspectorHeader}</span>
+              <span class="font-mono text-[0.68rem] text-[var(--color-muted)]">wiki/*.md</span>
+            </div>
+
+            <!-- Concept Quick Selector Pills -->
+            <div class="mt-4 flex flex-wrap gap-1.5" data-concept-tabs>
               {
-                w.notes.map((n, idx) => (
-                  <div
-                    class:list={['vault-slip', idx === 0 && 'is-active']}
-                    data-wiki-slip={n.id}
+                w.concepts.map((c, idx) => (
+                  <button
+                    type="button"
+                    class:list={['concept-pill', idx === 0 && 'is-active']}
+                    data-concept-tab={c.id}
                   >
-                    <div class="flex items-center justify-between gap-3 border-b border-current/10 pb-2.5 font-mono text-[0.7rem]">
-                      <span class="slip-file">{n.file}</span>
-                      <span class="slip-line num-tab">{n.line}</span>
-                    </div>
-                    <p class="mt-3 font-mono text-xs leading-relaxed sm:text-[0.82rem]">
-                      {n.snippet}
-                    </p>
-                  </div>
+                    {c.label}
+                  </button>
                 ))
               }
             </div>
+
+            <!-- Selected Synthesized Entry -->
+            <div class="mt-6">
+              <h3 class="font-display text-[1.65rem] leading-snug text-[var(--color-ink)]" data-insp-title>
+                {firstConcept.label}
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-[var(--color-ink-2)]" data-insp-summary>
+                {firstConcept.summary}
+              </p>
+            </div>
+
+            <!-- Traceable Original Vault Citations -->
+            <div class="mt-7 border-t border-[var(--color-rule)] pt-5">
+              <span class="mono-label text-[var(--color-muted)]">{w.citationsHeader}</span>
+              <div class="mt-3.5 flex flex-col gap-3" data-insp-citations>
+                {
+                  firstConcept.citations.map((cit) => (
+                    <div class="cite-slip">
+                      <div class="flex items-center justify-between font-mono text-[0.68rem]">
+                        <span class="text-[var(--color-obsidian-muted)]">{cit.file}</span>
+                        <span class="text-[var(--color-signal)] num-tab">{cit.line}</span>
+                      </div>
+                      <p class="mt-2 font-mono text-xs leading-relaxed text-[var(--color-obsidian-ink)]">
+                        {cit.quote}
+                      </p>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
           </div>
         </div>
+
+        <script
+          is:inline
+          type="application/json"
+          data-wiki-json
+          set:html={JSON.stringify({
+            rawNotes: w.rawNotes,
+            concepts: w.concepts,
+            nodesLabel: w.nodesLabel,
+            edgesLabel: w.edgesLabel,
+          })}
+        />
       </div>
     </div>
   </div>
 </section>
 
 <script>
-  const table = document.querySelector<HTMLElement>('[data-wiki-table]');
-  if (table) {
-    const claims = Array.from(table.querySelectorAll<HTMLElement>('[data-wiki-claim]'));
-    const slips = Array.from(table.querySelectorAll<HTMLElement>('[data-wiki-slip]'));
-    const halo = table.querySelector<SVGPathElement>('[data-beam-halo]');
-    const line = table.querySelector<SVGPathElement>('[data-beam-line]');
-    const dotA = table.querySelector<SVGCircleElement>('[data-beam-a]');
-    const dotB = table.querySelector<SVGCircleElement>('[data-beam-b]');
+  const lab = document.querySelector<HTMLElement>('[data-wiki-lab]');
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-wiki-canvas]');
+  const jsonEl = document.querySelector<HTMLScriptElement>('[data-wiki-json]');
 
-    let activeId = 'n1';
+  interface RawNote {
+    id: string;
+    file: string;
+    title: string;
+    date: string;
+    excerpt: string;
+    initial?: boolean;
+    concepts: string[];
+  }
+  interface Citation {
+    noteId: string;
+    file: string;
+    line: string;
+    quote: string;
+  }
+  interface Concept {
+    id: string;
+    label: string;
+    summary: string;
+    citations: Citation[];
+    related: string[];
+  }
+  interface WikiData {
+    rawNotes: RawNote[];
+    concepts: Concept[];
+    nodesLabel: string;
+    edgesLabel: string;
+  }
 
-    const syncBeam = () => {
-      const c = claims.find((el) => el.dataset.wikiClaim === activeId);
-      const s = slips.find((el) => el.dataset.wikiSlip === activeId);
-      if (!c || !s || !halo || !line || !dotA || !dotB) return;
+  const wData: WikiData | null = jsonEl ? JSON.parse(jsonEl.textContent || 'null') : null;
 
-      const root = table.getBoundingClientRect();
-      if (root.width < 900) return;
+  if (lab && canvas && wData) {
+    const ctx = canvas.getContext('2d');
+    const noteBtns = Array.from(lab.querySelectorAll<HTMLButtonElement>('[data-raw-note]'));
+    const dropAllBtn = lab.querySelector<HTMLButtonElement>('[data-wiki-drop-all]');
+    const resetBtn = lab.querySelector<HTMLButtonElement>('[data-wiki-reset]');
+    const countEl = lab.querySelector<HTMLElement>('[data-wiki-count]');
+    const conceptTabBtns = Array.from(lab.querySelectorAll<HTMLButtonElement>('[data-concept-tab]'));
+    const inspTitle = lab.querySelector<HTMLElement>('[data-insp-title]');
+    const inspSummary = lab.querySelector<HTMLElement>('[data-insp-summary]');
+    const inspCitations = lab.querySelector<HTMLElement>('[data-insp-citations]');
 
-      const cr = c.getBoundingClientRect();
-      const sr = s.getBoundingClientRect();
+    let cw = 700;
+    let ch = 460;
+    let dpr = 1;
 
-      const x1 = cr.right - root.left + 2;
-      const y1 = cr.top + cr.height * 0.5 - root.top;
-      const x2 = sr.left - root.left - 2;
-      const y2 = sr.top + sr.height * 0.5 - root.top;
-      const mid = (x1 + x2) * 0.5;
+    const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = Math.max(300, r.width);
+      ch = Math.max(380, r.height);
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+    };
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
 
-      const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${mid.toFixed(1)} ${y1.toFixed(1)}, ${mid.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
-      halo.setAttribute('d', d);
-      line.setAttribute('d', d);
-      dotA.setAttribute('cx', x1.toFixed(1));
-      dotA.setAttribute('cy', y1.toFixed(1));
-      dotB.setAttribute('cx', x2.toFixed(1));
-      dotB.setAttribute('cy', y2.toFixed(1));
+    interface GNode {
+      id: string;
+      kind: 'note' | 'concept';
+      label: string;
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      pulse: number;
+      r: number;
+    }
+    interface GEdge {
+      a: string;
+      b: string;
+      kind: 'source' | 'concept';
+      progress: number;
+    }
+
+    const ingested = new Set<string>();
+    const nodes: GNode[] = [];
+    const edges: GEdge[] = [];
+    let selectedConceptId = wData.concepts[0]?.id ?? '';
+    let hoveredId: string | null = null;
+    let draggedNode: GNode | null = null;
+    let pointerDownPos = { x: 0, y: 0 };
+
+    const findNode = (id: string) => nodes.find((n) => n.id === id);
+
+    const ensureEdge = (a: string, b: string, kind: 'source' | 'concept') => {
+      const exists = edges.some((e) => (e.a === a && e.b === b) || (e.a === b && e.b === a));
+      if (!exists) edges.push({ a, b, kind, progress: 0 });
     };
 
-    const activate = (id: string) => {
-      activeId = id;
-      claims.forEach((c) => c.classList.toggle('is-active', c.dataset.wikiClaim === id));
-      slips.forEach((s) => s.classList.toggle('is-active', s.dataset.wikiSlip === id));
-      requestAnimationFrame(syncBeam);
+    const updateInspector = (conceptId: string) => {
+      const c = wData.concepts.find((x) => x.id === conceptId) ?? wData.concepts[0];
+      if (!c) return;
+      selectedConceptId = c.id;
+
+      conceptTabBtns.forEach((btn) => {
+        const cid = btn.dataset.conceptTab || '';
+        const active = cid === c.id;
+        const unlocked = Boolean(findNode(cid));
+        btn.classList.toggle('is-active', active);
+        btn.classList.toggle('is-locked', !unlocked);
+      });
+
+      if (inspTitle) inspTitle.textContent = c.label;
+      if (inspSummary) inspSummary.textContent = c.summary;
+      if (inspCitations) {
+        inspCitations.innerHTML = '';
+        const activeCits = c.citations.filter((cit) => ingested.has(cit.noteId));
+        const list = activeCits.length ? activeCits : c.citations.slice(0, 1);
+        list.forEach((cit) => {
+          const isPresent = ingested.has(cit.noteId);
+          const div = document.createElement('div');
+          div.className = `cite-slip ${isPresent ? '' : 'is-pending'}`;
+          div.innerHTML = `
+            <div class="flex items-center justify-between font-mono text-[0.68rem]">
+              <span class="text-[var(--color-obsidian-muted)]">${cit.file}</span>
+              <span class="text-[var(--color-signal)] num-tab">${cit.line}</span>
+            </div>
+            <p class="mt-2 font-mono text-xs leading-relaxed text-[var(--color-obsidian-ink)]">${cit.quote}</p>
+          `;
+          inspCitations.appendChild(div);
+        });
+      }
     };
 
-    claims.forEach((c) => {
-      const id = c.dataset.wikiClaim;
-      if (!id) return;
-      c.addEventListener('mouseenter', () => activate(id));
-      c.addEventListener('click', () => activate(id));
-    });
-    slips.forEach((s) => {
-      const id = s.dataset.wikiSlip;
-      if (!id) return;
-      s.addEventListener('mouseenter', () => activate(id));
-      s.addEventListener('click', () => activate(id));
+    const syncCountsAndChips = () => {
+      if (countEl) {
+        countEl.textContent = `${nodes.length} ${wData.nodesLabel} · ${edges.length} ${wData.edgesLabel}`;
+      }
+      noteBtns.forEach((btn) => {
+        const id = btn.dataset.rawNote || '';
+        const on = ingested.has(id);
+        btn.classList.toggle('is-ingested', on);
+        const badge = btn.querySelector<HTMLElement>('[data-chip-badge]');
+        if (badge) badge.textContent = on ? '✓' : '+';
+      });
+      updateInspector(selectedConceptId);
+    };
+
+    const ingestNote = (noteId: string, focusNew = true) => {
+      if (ingested.has(noteId)) return;
+      const noteIdx = wData.rawNotes.findIndex((n) => n.id === noteId);
+      const note = wData.rawNotes[noteIdx];
+      if (!note) return;
+      ingested.add(noteId);
+
+      /* Deterministic clean outer orbital ring for source notes so clusters never tangle */
+      const noteAngle = -Math.PI * 0.78 + noteIdx * ((Math.PI * 2) / Math.max(4, wData.rawNotes.length));
+      const outerRx = cw * 0.36;
+      const outerRy = ch * 0.34;
+      const nx = cw * 0.5 + Math.cos(noteAngle) * outerRx;
+      const ny = ch * 0.5 + Math.sin(noteAngle) * outerRy;
+
+      nodes.push({
+        id: note.id,
+        kind: 'note',
+        label: note.title,
+        x: nx,
+        y: ny,
+        vx: 0,
+        vy: 0,
+        pulse: 1,
+        r: 7,
+      });
+
+      let newlySpawnedConcept: string | null = null;
+      note.concepts.forEach((cid) => {
+        const cIdx = wData.concepts.findIndex((x) => x.id === cid);
+        const cObj = wData.concepts[cIdx];
+        if (!cObj) return;
+        let cNode = findNode(cid);
+        if (!cNode) {
+          /* Inner diamond ring for Wiki Concept hubs */
+          const cAngle = -Math.PI * 0.5 + cIdx * ((Math.PI * 2) / Math.max(4, wData.concepts.length));
+          const innerRx = cw * 0.21;
+          const innerRy = ch * 0.2;
+          cNode = {
+            id: cid,
+            kind: 'concept',
+            label: cObj.label,
+            x: cw * 0.5 + Math.cos(cAngle) * innerRx,
+            y: ch * 0.5 + Math.sin(cAngle) * innerRy,
+            vx: 0,
+            vy: 0,
+            pulse: 1,
+            r: 12,
+          };
+          nodes.push(cNode);
+          newlySpawnedConcept = cid;
+        } else {
+          cNode.pulse = 1;
+          cNode.r = Math.min(17, cNode.r + 2.5);
+        }
+        ensureEdge(note.id, cid, 'source');
+
+        /* Auto-discover semantic bridges to other already-present concepts */
+        cObj.related.forEach((relId) => {
+          if (findNode(relId)) ensureEdge(cid, relId, 'concept');
+        });
+      });
+
+      if (focusNew && newlySpawnedConcept) {
+        selectedConceptId = newlySpawnedConcept;
+      } else if (focusNew && note.concepts[0]) {
+        selectedConceptId = note.concepts[0];
+      }
+
+      syncCountsAndChips();
+    };
+
+    const resetGraph = () => {
+      ingested.clear();
+      nodes.length = 0;
+      edges.length = 0;
+      wData.rawNotes.filter((n) => n.initial).forEach((n) => ingestNote(n.id, false));
+      selectedConceptId = wData.concepts[0]?.id ?? '';
+      syncCountsAndChips();
+    };
+
+    noteBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.rawNote;
+        if (!id) return;
+        if (!ingested.has(id)) {
+          ingestNote(id, true);
+        } else {
+          const note = wData.rawNotes.find((n) => n.id === id);
+          if (note?.concepts[0]) updateInspector(note.concepts[0]);
+          const gn = findNode(id);
+          if (gn) gn.pulse = 1;
+        }
+      });
     });
 
-    window.addEventListener('resize', syncBeam, { passive: true });
-    requestAnimationFrame(() => setTimeout(syncBeam, 150));
+    conceptTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cid = btn.dataset.conceptTab;
+        if (!cid) return;
+        /* If user clicks a locked concept tab, auto-ingest the note that unlocks it! */
+        if (!findNode(cid)) {
+          const provider = wData.rawNotes.find((n) => n.concepts.includes(cid));
+          if (provider) ingestNote(provider.id, false);
+        }
+        updateInspector(cid);
+        const gn = findNode(cid);
+        if (gn) gn.pulse = 1;
+      });
+    });
+
+    dropAllBtn?.addEventListener('click', () => {
+      const pending = wData.rawNotes.filter((n) => !ingested.has(n.id));
+      pending.forEach((n, idx) => {
+        window.setTimeout(() => ingestNote(n.id, true), idx * 320);
+      });
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      ingested.clear();
+      nodes.length = 0;
+      edges.length = 0;
+      syncCountsAndChips();
+      wData.rawNotes.forEach((n, idx) => {
+        window.setTimeout(() => ingestNote(n.id, true), 260 + idx * 520);
+      });
+    });
+
+    /* Interactive pointer drag & click on canvas nodes */
+    const getCanvasPos = (e: PointerEvent) => {
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    };
+
+    const hitTest = (x: number, y: number): GNode | null => {
+      for (let i = nodes.length - 1; i >= 0; i--) {
+        const n = nodes[i];
+        const dx = x - n.x;
+        const dy = y - n.y;
+        if (dx * dx + dy * dy <= (n.r + 14) * (n.r + 14)) return n;
+      }
+      return null;
+    };
+
+    canvas.addEventListener('pointerdown', (e) => {
+      const pos = getCanvasPos(e);
+      pointerDownPos = pos;
+      const hit = hitTest(pos.x, pos.y);
+      if (hit) {
+        draggedNode = hit;
+        canvas.setPointerCapture(e.pointerId);
+      }
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      const pos = getCanvasPos(e);
+      if (draggedNode) {
+        draggedNode.x = Math.max(36, Math.min(cw - 36, pos.x));
+        draggedNode.y = Math.max(48, Math.min(ch - 48, pos.y));
+        draggedNode.vx = 0;
+        draggedNode.vy = 0;
+        canvas.style.cursor = 'grabbing';
+        return;
+      }
+      const hit = hitTest(pos.x, pos.y);
+      hoveredId = hit?.id ?? null;
+      canvas.style.cursor = hit ? 'grab' : 'default';
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      const pos = getCanvasPos(e);
+      if (draggedNode) {
+        const moved = Math.hypot(pos.x - pointerDownPos.x, pos.y - pointerDownPos.y);
+        if (moved < 6) {
+          if (draggedNode.kind === 'concept') {
+            updateInspector(draggedNode.id);
+          } else {
+            const note = wData.rawNotes.find((n) => n.id === draggedNode?.id);
+            if (note?.concepts[0]) updateInspector(note.concepts[0]);
+          }
+          draggedNode.pulse = 1;
+        }
+        draggedNode = null;
+        canvas.style.cursor = 'grab';
+      }
+    });
+
+    resetGraph();
+
+    /* Force-directed physics + obsidian constellation renderer */
+    const tick = () => {
+      requestAnimationFrame(tick);
+      if (!ctx) return;
+
+      /* 1. Strong node-node electrostatic repulsion so labels always breathe cleanly */
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const d2 = dx * dx + dy * dy + 64;
+          const dist = Math.sqrt(d2);
+          const rep = 12800 / d2;
+          const fx = (dx / dist) * rep;
+          const fy = (dy / dist) * rep;
+          if (a !== draggedNode) {
+            a.vx -= fx;
+            a.vy -= fy;
+          }
+          if (b !== draggedNode) {
+            b.vx += fx;
+            b.vy += fy;
+          }
+        }
+      }
+
+      /* 2. Spring attraction along edges */
+      for (const e of edges) {
+        e.progress = Math.min(1, e.progress + 0.055);
+        const a = findNode(e.a);
+        const b = findNode(e.b);
+        if (!a || !b) continue;
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const dist = Math.max(1, Math.hypot(dx, dy));
+        const targetLen = e.kind === 'concept' ? 190 : 145;
+        const k = 0.014;
+        const f = (dist - targetLen) * k;
+        const fx = (dx / dist) * f;
+        const fy = (dy / dist) * f;
+        if (a !== draggedNode) {
+          a.vx += fx;
+          a.vy += fy;
+        }
+        if (b !== draggedNode) {
+          b.vx -= fx;
+          b.vy -= fy;
+        }
+      }
+
+      /* 3. Gentle center pull & wide margin containment */
+      for (const n of nodes) {
+        n.pulse *= 0.94;
+        if (n === draggedNode) continue;
+        n.vx += (cw * 0.5 - n.x) * 0.0014;
+        n.vy += (ch * 0.5 - n.y) * 0.0018;
+        n.vx *= 0.84;
+        n.vy *= 0.84;
+        n.x = Math.max(76, Math.min(cw - 76, n.x + n.vx));
+        n.y = Math.max(66, Math.min(ch - 64, n.y + n.vy));
+      }
+
+      /* 4. Render Obsidian Graph Canvas */
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cw, ch);
+
+      ctx.fillStyle = '#070a08';
+      ctx.fillRect(0, 0, cw, ch);
+
+      /* Subtle architectural dot matrix */
+      ctx.fillStyle = 'rgba(244, 246, 243, 0.055)';
+      for (let gx = 28; gx < cw; gx += 36) {
+        for (let gy = 28; gy < ch; gy += 36) {
+          ctx.fillRect(gx, gy, 1, 1);
+        }
+      }
+
+      const focusId = hoveredId || selectedConceptId;
+
+      /* Edges */
+      for (const e of edges) {
+        const a = findNode(e.a);
+        const b = findNode(e.b);
+        if (!a || !b) continue;
+        const x2 = a.x + (b.x - a.x) * e.progress;
+        const y2 = a.y + (b.y - a.y) * e.progress;
+        const isLit = a.id === focusId || b.id === focusId;
+
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(x2, y2);
+        if (e.kind === 'concept') {
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = isLit ? 'rgba(52, 211, 153, 0.78)' : 'rgba(52, 211, 153, 0.24)';
+          ctx.lineWidth = isLit ? 1.6 : 1;
+        } else {
+          ctx.setLineDash([]);
+          ctx.strokeStyle = isLit ? 'rgba(244, 246, 243, 0.65)' : 'rgba(244, 246, 243, 0.16)';
+          ctx.lineWidth = isLit ? 1.5 : 1;
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      /* Nodes */
+      for (const n of nodes) {
+        const isSelected = n.id === selectedConceptId;
+        const isHovered = n.id === hoveredId;
+
+        /* Spawn / click radial pulse ring */
+        if (n.pulse > 0.04) {
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r + (1 - n.pulse) * 28, 0, Math.PI * 2);
+          ctx.strokeStyle =
+            n.kind === 'concept'
+              ? `rgba(52, 211, 153, ${(n.pulse * 0.65).toFixed(2)})`
+              : `rgba(244, 246, 243, ${(n.pulse * 0.5).toFixed(2)})`;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+
+        if (n.kind === 'concept') {
+          /* Glowing emerald Wiki Concept circle */
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r + (isSelected || isHovered ? 8 : 5), 0, Math.PI * 2);
+          ctx.fillStyle = isSelected
+            ? 'rgba(52, 211, 153, 0.22)'
+            : 'rgba(52, 211, 153, 0.08)';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = isSelected ? '#34d399' : '#0c241b';
+          ctx.fill();
+          ctx.strokeStyle = isSelected || isHovered ? '#6ee7b7' : '#34d399';
+          ctx.lineWidth = isSelected ? 2 : 1.4;
+          ctx.stroke();
+
+          ctx.font = '500 12px "Inter", "PingFang SC", sans-serif';
+          const tw = ctx.measureText(n.label).width;
+          ctx.fillStyle = 'rgba(7, 10, 8, 0.82)';
+          ctx.fillRect(n.x - tw * 0.5 - 6, n.y + n.r + 5, tw + 12, 18);
+          ctx.fillStyle = isSelected || isHovered ? '#ffffff' : 'rgba(244, 246, 243, 0.92)';
+          ctx.textAlign = 'center';
+          ctx.fillText(n.label, n.x, n.y + n.r + 18);
+        } else {
+          /* Crisp ivory square for raw local Markdown Source Note */
+          const sz = n.r;
+          ctx.fillStyle = isHovered ? '#ffffff' : '#d8dfd9';
+          ctx.fillRect(n.x - sz, n.y - sz, sz * 2, sz * 2);
+          ctx.strokeStyle = '#070a08';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(n.x - sz, n.y - sz, sz * 2, sz * 2);
+
+          ctx.font = '400 11px "JetBrains Mono", "PingFang SC", monospace';
+          const tw = ctx.measureText(n.label).width;
+          ctx.fillStyle = 'rgba(7, 10, 8, 0.78)';
+          ctx.fillRect(n.x - tw * 0.5 - 5, n.y + sz + 4, tw + 10, 16);
+          ctx.fillStyle = isHovered ? '#f4f6f3' : 'rgba(165, 179, 171, 0.92)';
+          ctx.textAlign = 'center';
+          ctx.fillText(n.label, n.x, n.y + sz + 16);
+        }
+      }
+    };
+    tick();
   }
 </script>
 
 <style>
-  .wiki-table {
-    position: relative;
+  .lab-action {
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--color-rule);
+    background: transparent;
+    color: var(--color-ink);
+    font-size: 0.76rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s var(--ease-cinema);
+  }
+  .lab-action:hover {
+    border-color: var(--color-ink);
+  }
+  .lab-action.is-primary {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper-pure);
+  }
+  .lab-action.is-primary:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
   }
 
-  .wiki-beam-svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 4;
-    overflow: visible;
-  }
-  .beam-halo {
-    fill: none;
-    stroke: rgba(4, 120, 87, 0.22);
-    stroke-width: 8;
-    stroke-linecap: round;
-  }
-  .beam-line {
-    fill: none;
-    stroke: var(--color-primary);
-    stroke-width: 1.5;
-    stroke-linecap: round;
-  }
-  .beam-dot {
-    fill: var(--color-primary);
-  }
-
-  .prose-clause {
+  .raw-note-chip {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.45rem;
-    width: 100%;
-    padding: 1.35rem 1rem 1.35rem 0;
-    text-align: left;
-    background: transparent;
-    border-left: 2px solid transparent;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--color-rule);
+    background: rgba(255, 255, 255, 0.7);
     cursor: pointer;
-    transition: all 0.25s var(--ease-cinema);
-    opacity: 0.52;
+    transition: all 0.22s var(--ease-cinema);
   }
-  .prose-clause:hover {
-    opacity: 0.85;
+  .raw-note-chip:hover {
+    border-color: var(--color-primary);
+    background: #ffffff;
+    transform: translateY(-1px);
   }
-  .prose-clause.is-active {
-    opacity: 1;
-    padding-left: 1.1rem;
-    border-left-color: var(--color-primary);
+  .raw-note-chip.is-ingested {
+    background: rgba(4, 120, 87, 0.05);
+    border-color: rgba(4, 120, 87, 0.35);
   }
-  .clause-topic {
+  .chip-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
     font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-primary);
-  }
-  .clause-body {
-    font-family: var(--font-display);
-    font-size: clamp(1.25rem, 2.1vw, 1.58rem);
-    line-height: 1.34;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid var(--color-ink);
     color: var(--color-ink);
+    flex-shrink: 0;
   }
-  .clause-ref {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--color-muted);
+  .raw-note-chip.is-ingested .chip-badge {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
   }
 
-  .vault-slip {
-    padding: 1.25rem 1.4rem;
+  .graph-stage {
+    position: relative;
+    min-height: 440px;
+    background: #070a08;
+    overflow: hidden;
+  }
+  .graph-canvas {
+    width: 100%;
+    height: 100%;
+    min-height: 440px;
+    display: block;
+    touch-action: none;
+  }
+  .graph-hud-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0.9rem 1.15rem;
+    pointer-events: none;
+  }
+  .graph-hud-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0.75rem 1.15rem;
+    background: linear-gradient(0deg, rgba(7, 10, 8, 0.9), transparent);
+    pointer-events: none;
+  }
+
+  .inspector-pane {
+    padding: 1.5rem 1.6rem;
+    background: var(--color-paper-pure);
+    border-top: 1px solid var(--color-ink);
+  }
+  @media (min-width: 1024px) {
+    .inspector-pane {
+      border-top: 0;
+      border-left: 1px solid var(--color-ink);
+    }
+  }
+
+  .concept-pill {
+    padding: 0.3rem 0.65rem;
     border: 1px solid var(--color-rule);
-    background: rgba(255, 255, 255, 0.55);
+    background: transparent;
+    font-size: 0.74rem;
     color: var(--color-muted);
     cursor: pointer;
-    transition: all 0.28s var(--ease-cinema);
+    transition: all 0.2s ease;
   }
-  .vault-slip:hover {
-    border-color: rgba(11, 17, 14, 0.32);
+  .concept-pill:hover {
+    border-color: var(--color-ink);
+    color: var(--color-ink);
   }
-  .vault-slip.is-active {
+  .concept-pill.is-active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+  }
+  .concept-pill.is-locked {
+    border-style: dashed;
+    opacity: 0.68;
+  }
+
+  :global(.cite-slip) {
+    padding: 0.95rem 1.05rem;
     background: #070a08;
-    color: var(--color-obsidian-ink);
-    border-color: #070a08;
-    transform: translateX(-6px);
+    border-left: 2px solid var(--color-signal);
   }
-  .vault-slip.is-active .slip-file {
-    color: var(--color-obsidian-muted);
-  }
-  .vault-slip.is-active .slip-line {
-    color: var(--color-signal);
+  :global(.cite-slip.is-pending) {
+    opacity: 0.55;
+    border-left-style: dashed;
   }
 </style>

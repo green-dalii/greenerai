@@ -45,9 +45,9 @@ Two detours that looked brilliant on the whiteboard blew up completely on disk. 
 
 Most “bilingual” speech pipelines quietly cheat. They split the sentence by script, ship the Mandarin half to engine A and the English half to engine B, then glue the two waveforms back together. Human ears catch the scar instantly: the room tone jumps, the cadence hiccups, or the English word emerges wrapped in stiff synthetic static.
 
-People who actually think in both languages never pause at the border. In a design review, someone says *"这版 typography 的呼吸感对了，shader 再退半格"* in one breath, one unbroken prosodic curve.
+People who actually think in both languages never pause at the border. Saying *"下周二下午三点，Figma 里的 dark mode 再过一遍"* happens in one continuous breath, one unbroken prosodic curve.
 
-Paradee-zh runs both languages through a single unified **178-slot vocabulary** and one acoustic pass. On our code-switch evaluation channel, the 8M student lands at **3.79% CER** (beating the teacher’s 5.75%) and **0.8067 English word recall** (teacher 0.7667). Pure English reaches **3.31% WER** (teacher 3.45%) and pure Mandarin reaches **8.49% CER** (teacher 8.84%).
+Paradee-zh runs both languages through a single unified vocabulary and one acoustic pass — no sentence splitting and no handoff between engines. On our code-switch evaluation channel, the 8M student lands at **3.79% CER** (beating the teacher’s 5.75%) and **0.8067 English word recall** (teacher 0.7667). Pure English reaches **3.31% WER** (teacher 3.45%) and pure Mandarin reaches **8.49% CER** (teacher 8.84%).
 
 ## The 0.38 MOS scar we printed on page one
 

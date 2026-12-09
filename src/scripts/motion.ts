@@ -14,14 +14,18 @@ if (!reduced && reveals.length) {
   const animateIn = (el: HTMLElement) => {
     if (el.dataset.revealed === '1' || el.dataset.revealing === '1') return;
     el.dataset.revealing = '1';
-    const delay = Number(el.dataset.revealDelay || '0');
+    const rawDelay = Number(el.dataset.revealDelay || '0');
+    /* Normalize legacy millisecond delays (e.g. 70, 120, 180) to seconds and cap for crisp pacing */
+    const delay = Number.isFinite(rawDelay)
+      ? Math.min(0.28, rawDelay > 2 ? rawDelay / 1000 : Math.max(0, rawDelay))
+      : 0;
     gsap.fromTo(
       el,
       { opacity: 0, y: 22 },
       {
         opacity: 1,
         y: 0,
-        duration: 0.78,
+        duration: 0.72,
         delay,
         ease: 'power3.out',
         onComplete: () => {

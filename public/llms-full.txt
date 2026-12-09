@@ -1,6 +1,7 @@
 # Greener-Dalii · 格润达理 — Full Reference
 
-> From model weights to the final pixel. / 从模型权重，到最终像素。
+> Smart is everywhere. Grace isn’t. / 聪明的机器很多，迷人的太少。
+> Everyone is building a bigger brain. Almost no one teaches it to live in the real world.
 
 Greener-Dalii (格润达理) is an AI-native engineering and design studio team operating two tightly coupled practices under one roof:
 1. **AI Systems Engineering (`greenerai.top`)**: Rebuilding workflows and products around what AI can actually do today — model distillation, probabilistic routing, local knowledge tools, agent harnesses, and honest evaluation.

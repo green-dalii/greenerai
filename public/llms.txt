@@ -1,14 +1,14 @@
 # Greener-Dalii · 格润达理
 
 > Smart is everywhere. Grace isn’t. / 聪明的机器很多，迷人的太少。
-> AI & Design House. We don’t build louder models — we trim, tune, and shape intelligence until you forget it’s AI at all.
+> AI & Design House. Software that speaks, reacts, remembers, and explores — without making a scene.
 
 > Detailed reference: [llms-full.txt](https://greenerai.top/llms-full.txt)
 
 ## Overview
 
 - [Greener-Dalii · 格润达理](https://greenerai.top/): AI systems engineering and studio-grade design craft sitting at the same desk.
-- [Work](https://greenerai.top/#work): Four open-source instruments exploring weightlessness, restraint, provenance, and intellectual spine.
+- [Work](https://greenerai.top/#work): Four open-source works rebuilt from the ground up — how software speaks, reacts, remembers, and explores.
 - [Studio](https://greenerai.top/#studio): AI Engineering (greenerai.top) paired with Greener-Dalii Design Studio (greenerdalii.top).
 - [Contact](https://greenerai.top/#contact): hi@greenerai.top — answered directly by the builders.
 

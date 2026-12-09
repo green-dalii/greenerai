@@ -8,7 +8,7 @@ const first = r.tasks[0];
 
 <section class="router-stage stage-alabaster py-24 md:py-36" data-router-stage>
   <div class="container-cinema">
-    <!-- Centered Monumental Keynote Pause (breaks the 7/5 rhythm of Chapter 01) -->
+    <!-- Centered Keynote Header -->
     <div class="mx-auto max-w-[50rem] text-center" data-reveal>
       <div class="inline-flex items-center gap-3.5">
         <span class="font-mono text-xs text-[var(--color-muted)]">{r.index}</span>
@@ -26,18 +26,27 @@ const first = r.tasks[0];
       </p>
     </div>
 
-    <!-- Full-Width Optical Beam Switchyard (NO rounded card, sharp architectural framing) -->
+    <!-- Full-Width Interactive Live Switchyard -->
     <div class="switchyard mt-14 md:mt-20" data-switchyard data-reveal>
-      <!-- Trigger Strip -->
+      <!-- Top Control Strip: Instruction + Tactile HTTP 429 Outage Switch -->
       <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-rule)] pb-5">
-        <span class="mono-label text-[var(--color-muted)]">{r.triggerLabel}</span>
-        <button type="button" class="burst-btn" data-sw-random>
-          <span class="burst-dot" aria-hidden="true"></span>
-          {r.randomBtn}
+        <span class="text-sm font-medium text-[var(--color-ink)]">{r.triggerLabel}</span>
+
+        <button
+          type="button"
+          role="switch"
+          aria-checked="false"
+          class="chaos-switch"
+          data-sw-chaos
+          data-label-off={r.chaosToggle}
+          data-label-on={r.chaosActive}
+        >
+          <span class="chaos-dot" aria-hidden="true"></span>
+          <span data-sw-chaos-label>{r.chaosToggle}</span>
         </button>
       </div>
 
-      <!-- 4 Witty Real Coding Turn Triggers -->
+      <!-- 4 Real Coding Turn Presets -->
       <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {
           r.tasks.map((task, idx) => (
@@ -58,11 +67,24 @@ const first = r.tasks[0];
         }
       </div>
 
+      <!-- Live Custom Prompt Classifier Bar -->
+      <form class="prompt-form mt-4" data-sw-form>
+        <span class="prompt-glyph" aria-hidden="true">&gt;</span>
+        <input
+          type="text"
+          class="prompt-input"
+          placeholder={r.inputPlaceholder}
+          autocomplete="off"
+          data-sw-input
+        />
+        <button type="submit" class="prompt-submit">{r.inputBtn}</button>
+      </form>
+
       <!-- Live Canvas Optical Prism & 3-Rail Switchyard -->
-      <div class="yard-bed mt-6">
+      <div class="yard-bed mt-5">
         <canvas class="yard-canvas" data-sw-canvas aria-hidden="true"></canvas>
 
-        <!-- Crisp architectural labels anchored over the 3 output rails -->
+        <!-- Output Rail Labels -->
         <div class="rail-labels" aria-hidden="true">
           <div class="rail-tag" data-sw-lane="strong">
             <span class="lane-led led-strong"></span>
@@ -79,21 +101,38 @@ const first = r.tasks[0];
         </div>
       </div>
 
-      <!-- Live Telemetry Caption Line -->
-      <div class="mt-5 flex flex-col justify-between gap-3 border-t border-[var(--color-rule)] pt-4 md:flex-row md:items-center">
-        <p class="font-mono text-xs text-[var(--color-ink-2)]" data-sw-prompt>
-          &gt; {first.prompt}
-        </p>
-        <div class="flex flex-wrap items-center gap-3 md:text-right">
-          <span class="font-mono text-xs font-medium text-[var(--color-primary)]" data-sw-latency>
-            {first.latency}
-          </span>
+      <!-- Live Telemetry + Running Session Counters -->
+      <div class="mt-5 grid grid-cols-1 gap-4 border-t border-[var(--color-rule)] pt-4 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-8">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="font-mono text-xs font-medium text-[var(--color-primary)]" data-sw-latency>
+              {first.latency}
+            </span>
+            <span class="text-xs text-[var(--color-muted)]" data-sw-prompt>
+              · {first.prompt}
+            </span>
+          </div>
+          <p class="mt-1.5 text-sm text-[var(--color-ink-2)]" data-sw-verdict>{first.verdict}</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5 lg:col-span-4 lg:justify-end">
+          <div class="stat-mini">
+            <span class="stat-num num-tab text-[var(--color-primary)]" data-cnt-fast>1</span>
+            <span class="stat-cap">{r.metricFast}</span>
+          </div>
+          <div class="stat-mini">
+            <span class="stat-num num-tab text-[var(--color-ink)]" data-cnt-strong>0</span>
+            <span class="stat-cap">{r.metricStrong}</span>
+          </div>
+          <div class="stat-mini">
+            <span class="stat-num num-tab text-[#d97706]" data-cnt-saved>0</span>
+            <span class="stat-cap">{r.metricSaved}</span>
+          </div>
         </div>
       </div>
-      <p class="mt-2 text-sm text-[var(--color-muted)]" data-sw-verdict>{first.verdict}</p>
 
       <!-- Engraved Instrument Colophon & Direct Links -->
-      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-rule)] pt-5">
+      <div class="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-rule)] pt-5">
         <span class="font-mono text-[0.72rem] text-[var(--color-muted)]">{r.stats}</span>
         <div class="flex items-center gap-6">
           <a
@@ -122,6 +161,9 @@ const first = r.tasks[0];
         set:html={JSON.stringify({
           tasks: r.tasks,
           prismLabel: r.prismLabel,
+          customFastVerdict: r.customFastVerdict,
+          customStrongVerdict: r.customStrongVerdict,
+          customFailoverVerdict: r.customFailoverVerdict,
         })}
       />
     </div>
@@ -145,6 +187,9 @@ const first = r.tasks[0];
   interface SwData {
     tasks: TaskItem[];
     prismLabel: string;
+    customFastVerdict: string;
+    customStrongVerdict: string;
+    customFailoverVerdict: string;
   }
 
   const swData: SwData | null = jsonEl ? JSON.parse(jsonEl.textContent || 'null') : null;
@@ -152,21 +197,27 @@ const first = r.tasks[0];
   if (yard && canvas && swData) {
     const ctx = canvas.getContext('2d');
     const btns = Array.from(yard.querySelectorAll<HTMLButtonElement>('[data-sw-task]'));
-    const randBtn = yard.querySelector<HTMLButtonElement>('[data-sw-random]');
+    const chaosBtn = yard.querySelector<HTMLButtonElement>('[data-sw-chaos]');
+    const chaosLabel = yard.querySelector<HTMLElement>('[data-sw-chaos-label]');
+    const form = yard.querySelector<HTMLFormElement>('[data-sw-form]');
+    const input = yard.querySelector<HTMLInputElement>('[data-sw-input]');
     const promptEl = yard.querySelector<HTMLElement>('[data-sw-prompt]');
     const latencyEl = yard.querySelector<HTMLElement>('[data-sw-latency]');
     const verdictEl = yard.querySelector<HTMLElement>('[data-sw-verdict]');
     const laneEls = Array.from(yard.querySelectorAll<HTMLElement>('[data-sw-lane]'));
+    const cntFast = yard.querySelector<HTMLElement>('[data-cnt-fast]');
+    const cntStrong = yard.querySelector<HTMLElement>('[data-cnt-strong]');
+    const cntSaved = yard.querySelector<HTMLElement>('[data-cnt-saved]');
 
     let w = 1000;
-    let h = 250;
+    let h = 256;
     let dpr = 1;
 
     const resize = () => {
       const r = canvas.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = Math.max(320, r.width);
-      h = Math.max(210, r.height);
+      h = Math.max(220, r.height);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
     };
@@ -174,20 +225,25 @@ const first = r.tasks[0];
     window.addEventListener('resize', resize, { passive: true });
 
     interface Packet {
-      t: number; /* 0..1 */
+      t: number;
       route: 'fast' | 'strong' | 'failover';
+      deflectFromStrong: boolean;
       speed: number;
       hitPrism: boolean;
+      hitBarrier: boolean;
     }
 
     const packets: Packet[] = [];
     let activeRoute: 'fast' | 'strong' | 'failover' = 'fast';
+    let chaos429 = false;
     let prismFlash = 0;
+    let barrierFlash = 0;
     let gateAngle = 0;
     let targetGateAngle = 0;
     let userInteracted = false;
+    const stats = { fast: 0, strong: 0, saved: 0 };
 
-    /* Subtle mechanical relay click sound when user fires a packet */
+    /* Subtle mechanical relay click when user fires */
     let clickCtx: AudioContext | null = null;
     const playRelayClick = (route: 'fast' | 'strong' | 'failover') => {
       if (!userInteracted) return;
@@ -204,43 +260,95 @@ const first = r.tasks[0];
         osc.type = 'sine';
         const f = route === 'fast' ? 680 : route === 'strong' ? 920 : 420;
         osc.frequency.setValueAtTime(f, now);
-        osc.frequency.exponentialRampToValueAtTime(f * 0.45, now + 0.055);
-        gain.gain.setValueAtTime(0.04, now);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+        osc.frequency.exponentialRampToValueAtTime(f * 0.48, now + 0.05);
+        gain.gain.setValueAtTime(0.035, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
         osc.connect(gain);
         gain.connect(clickCtx.destination);
         osc.start(now);
-        osc.stop(now + 0.07);
+        osc.stop(now + 0.065);
       } catch {
         /* ignore */
       }
     };
 
-    const fireTask = (task: TaskItem) => {
-      activeRoute = task.route;
-      targetGateAngle = task.route === 'failover' ? 0.58 : task.route === 'strong' ? -0.45 : 0;
+    const bumpStats = (route: 'fast' | 'strong' | 'failover') => {
+      if (route === 'fast') stats.fast++;
+      else if (route === 'strong') stats.strong++;
+      else stats.saved++;
+      if (cntFast) cntFast.textContent = String(stats.fast);
+      if (cntStrong) cntStrong.textContent = String(stats.strong);
+      if (cntSaved) cntSaved.textContent = String(stats.saved);
+    };
 
-      btns.forEach((b) => b.classList.toggle('is-active', b.dataset.swTask === task.id));
-      laneEls.forEach((l) => l.classList.toggle('is-lit', l.dataset.swLane === task.route));
+    const fireRoute = (
+      effectiveRoute: 'fast' | 'strong' | 'failover',
+      promptText: string,
+      latencyText: string,
+      verdictText: string,
+      activeTaskId: string | null,
+      deflectFromStrong = false,
+    ) => {
+      activeRoute = effectiveRoute;
+      targetGateAngle =
+        effectiveRoute === 'failover' ? 0.56 : effectiveRoute === 'strong' ? -0.45 : 0;
 
-      if (promptEl) promptEl.textContent = `> ${task.prompt}`;
+      btns.forEach((b) => b.classList.toggle('is-active', activeTaskId !== null && b.dataset.swTask === activeTaskId));
+      laneEls.forEach((l) => l.classList.toggle('is-lit', l.dataset.swLane === effectiveRoute));
+
+      if (promptEl) promptEl.textContent = `· ${promptText}`;
       if (latencyEl) {
-        latencyEl.textContent = task.latency;
+        latencyEl.textContent = latencyText;
         latencyEl.style.color =
-          task.route === 'failover'
+          effectiveRoute === 'failover'
             ? '#d97706'
-            : task.route === 'strong'
+            : effectiveRoute === 'strong'
               ? '#0b110e'
               : '#047857';
       }
-      if (verdictEl) verdictEl.textContent = task.verdict;
+      if (verdictEl) verdictEl.textContent = verdictText;
 
+      bumpStats(effectiveRoute);
       packets.push({
         t: 0,
-        route: task.route,
-        speed: task.route === 'fast' ? 0.022 : 0.017,
+        route: effectiveRoute,
+        deflectFromStrong,
+        speed: effectiveRoute === 'fast' ? 0.022 : 0.016,
         hitPrism: false,
+        hitBarrier: false,
       });
+    };
+
+    const fireTask = (task: TaskItem) => {
+      /* If user flipped the 429 Chaos switch ON, any strong task automatically deflects mid-flight! */
+      if (chaos429 && task.route === 'strong') {
+        fireRoute(
+          'failover',
+          task.prompt,
+          'HTTP 429 → Backup Rail (0ms lost)',
+          swData.customFailoverVerdict,
+          task.id,
+          true,
+        );
+      } else {
+        fireRoute(
+          task.route,
+          task.prompt,
+          task.latency,
+          task.verdict,
+          task.id,
+          task.route === 'failover',
+        );
+      }
+    };
+
+    /* Heuristic live prompt classifier for user-typed prompts */
+    const classifyPrompt = (text: string): 'fast' | 'strong' => {
+      const lower = text.toLowerCase();
+      const heavyPattern =
+        /refactor|architect|race|deadlock|memory|leak|security|auth|schema|migrat|webgl|shader|concurren|debug|crash|distributed|sql|perf|optimiz|重构|竞态|死锁|架构|鉴权|中间件|崩溃|排查|追查|迁移|并发|显存|泄漏|算法|性能/;
+      if (heavyPattern.test(lower) || text.trim().length > 48) return 'strong';
+      return 'fast';
     };
 
     btns.forEach((b) => {
@@ -251,16 +359,46 @@ const first = r.tasks[0];
       });
     });
 
-    let randCursor = 1;
-    randBtn?.addEventListener('click', () => {
+    chaosBtn?.addEventListener('click', () => {
       userInteracted = true;
-      const task = swData.tasks[randCursor % swData.tasks.length];
-      randCursor++;
-      fireTask(task);
+      chaos429 = !chaos429;
+      chaosBtn.classList.toggle('is-active', chaos429);
+      chaosBtn.setAttribute('aria-checked', chaos429 ? 'true' : 'false');
+      if (chaosLabel) {
+        chaosLabel.textContent = chaos429
+          ? chaosBtn.dataset.labelOn || '429 Active'
+          : chaosBtn.dataset.labelOff || 'Inject 429';
+      }
+      if (chaos429) {
+        const heavy = swData.tasks.find((t) => t.route === 'strong') ?? swData.tasks[1];
+        if (heavy) fireTask(heavy);
+      }
     });
 
-    /* Gentle ambient demo pulses until user interacts */
-    let autoCursor = 0;
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = input?.value.trim();
+      if (!val) return;
+      userInteracted = true;
+      const baseRoute = classifyPrompt(val);
+      if (chaos429 && baseRoute === 'strong') {
+        fireRoute(
+          'failover',
+          val,
+          '15ms → HTTP 429 → Backup Rail',
+          swData.customFailoverVerdict,
+          null,
+          true,
+        );
+      } else if (baseRoute === 'strong') {
+        fireRoute('strong', val, '16ms triage → Frontier', swData.customStrongVerdict, null, false);
+      } else {
+        fireRoute('fast', val, '13ms triage → Fast Lane', swData.customFastVerdict, null, false);
+      }
+    });
+
+    /* Ambient demo loop until user interacts */
+    let autoCursor = 1;
     const autoTimer = window.setInterval(() => {
       if (userInteracted) {
         window.clearInterval(autoTimer);
@@ -271,31 +409,45 @@ const first = r.tasks[0];
         fireTask(swData.tasks[autoCursor % swData.tasks.length]);
         autoCursor++;
       }
-    }, 3200);
+    }, 3400);
 
-    /* Initial packet right away so canvas feels alive */
     fireTask(swData.tasks[0]);
 
     const getRouteColor = (route: 'fast' | 'strong' | 'failover') =>
       route === 'failover' ? '#f59e0b' : route === 'strong' ? '#f4f6f3' : '#34d399';
 
-    /* Compute (x, y) along the 3-rail optical beam track for normalized t [0..1] */
-    const samplePath = (t: number, route: 'fast' | 'strong' | 'failover') => {
-      const prismX = w * 0.36;
+    /* Sample optical beam coordinate along intake -> prism -> output (or mid-flight 429 deflection!) */
+    const samplePath = (
+      t: number,
+      route: 'fast' | 'strong' | 'failover',
+      deflectFromStrong: boolean,
+    ) => {
+      const prismX = w * 0.34;
       const midY = h * 0.5;
       const outTopY = h * 0.2;
       const outBotY = h * 0.8;
 
-      if (t <= 0.38) {
-        const u = t / 0.38;
+      if (t <= 0.36) {
+        const u = t / 0.36;
         return { x: u * prismX, y: midY };
       }
-      const u = (t - 0.38) / 0.62;
+      const u = (t - 0.36) / 0.64;
       const x = prismX + u * (w - prismX);
-      if (route === 'fast') {
-        return { x, y: midY };
+
+      if (route === 'fast') return { x, y: midY };
+
+      if (route === 'failover' && deflectFromStrong) {
+        /* Beam starts heading up toward Frontier, hits 429 barrier at u=0.38, and snaps cleanly down to Backup Rail! */
+        if (u < 0.38) {
+          const b = Math.min(1, (u / 0.38) * 1.15);
+          const ease = b * b * (3 - 2 * b);
+          return { x, y: midY + (outTopY - midY) * ease };
+        }
+        const d = Math.min(1, (u - 0.38) / 0.28);
+        const ease = d * d * (3 - 2 * d);
+        return { x, y: outTopY + (outBotY - outTopY) * ease };
       }
-      /* Smooth cubic S-bend refraction from prism into upper or lower rail */
+
       const targetY = route === 'strong' ? outTopY : outBotY;
       const bend = Math.min(1, u * 2.15);
       const ease = bend * bend * (3 - 2 * bend);
@@ -306,16 +458,17 @@ const first = r.tasks[0];
       requestAnimationFrame(draw);
       if (!ctx) return;
 
-      gateAngle += (targetGateAngle - gateAngle) * 0.14;
+      gateAngle += (targetGateAngle - gateAngle) * 0.15;
       prismFlash *= 0.9;
+      barrierFlash *= 0.9;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      /* Subtle obsidian architectural grid backdrop inside the switchyard */
       ctx.fillStyle = '#070a08';
       ctx.fillRect(0, 0, w, h);
 
+      /* Subtle architectural grid */
       ctx.strokeStyle = 'rgba(244, 246, 243, 0.045)';
       ctx.lineWidth = 1;
       for (let gx = 48; gx < w; gx += 48) {
@@ -325,46 +478,68 @@ const first = r.tasks[0];
         ctx.stroke();
       }
 
-      const prismX = w * 0.36;
+      const prismX = w * 0.34;
       const midY = h * 0.5;
+      const outTopY = h * 0.2;
 
-      /* Draw the 3 optical guide rails */
+      /* Draw 3 output rails */
       (['strong', 'fast', 'failover'] as const).forEach((r) => {
         ctx.beginPath();
         for (let i = 0; i <= 50; i++) {
-          const pt = samplePath(0.38 + (i / 50) * 0.62, r);
+          const pt = samplePath(0.36 + (i / 50) * 0.64, r, false);
           if (i === 0) ctx.moveTo(pt.x, pt.y);
           else ctx.lineTo(pt.x, pt.y);
         }
         const isLit = r === activeRoute;
-        ctx.strokeStyle = isLit
-          ? r === 'failover'
-            ? 'rgba(245, 158, 11, 0.45)'
-            : r === 'strong'
-              ? 'rgba(244, 246, 243, 0.38)'
-              : 'rgba(52, 211, 153, 0.45)'
-          : 'rgba(244, 246, 243, 0.1)';
+        ctx.strokeStyle =
+          r === 'strong' && chaos429
+            ? 'rgba(248, 113, 113, 0.35)'
+            : isLit
+              ? r === 'failover'
+                ? 'rgba(245, 158, 11, 0.45)'
+                : r === 'strong'
+                  ? 'rgba(244, 246, 243, 0.38)'
+                  : 'rgba(52, 211, 153, 0.48)'
+              : 'rgba(244, 246, 243, 0.1)';
         ctx.lineWidth = isLit ? 1.8 : 1;
         ctx.stroke();
       });
+
+      /* Draw visible 429 Barrier on Frontier rail when chaos toggle is active or barrier flashes */
+      if (chaos429 || barrierFlash > 0.05) {
+        const bx = prismX + 0.38 * (w - prismX);
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(bx, outTopY - 16);
+        ctx.lineTo(bx, outTopY + 16);
+        ctx.strokeStyle = `rgba(248, 113, 113, ${(0.75 + barrierFlash * 0.25).toFixed(2)})`;
+        ctx.lineWidth = 2.5 + barrierFlash * 2;
+        ctx.stroke();
+
+        ctx.font = '600 9px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#fca5a5';
+        ctx.textAlign = 'center';
+        ctx.fillText('HTTP 429', bx, outTopY - 22);
+        ctx.restore();
+      }
 
       /* Intake horizontal rail */
       ctx.beginPath();
       ctx.moveTo(0, midY);
       ctx.lineTo(prismX, midY);
-      ctx.strokeStyle = 'rgba(244, 246, 243, 0.25)';
+      ctx.strokeStyle = 'rgba(244, 246, 243, 0.26)';
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      /* Mechanical pivoting optical gate right behind prism */
+      /* Pivoting mechanical relay arm */
       ctx.save();
       ctx.translate(prismX + 18, midY);
       ctx.rotate(gateAngle);
       ctx.beginPath();
       ctx.moveTo(0, 0);
-      ctx.lineTo(34, 0);
+      ctx.lineTo(32, 0);
       ctx.strokeStyle = getRouteColor(activeRoute);
-      ctx.lineWidth = 2.4;
+      ctx.lineWidth = 2.2;
       ctx.lineCap = 'round';
       ctx.stroke();
       ctx.restore();
@@ -385,8 +560,6 @@ const first = r.tasks[0];
         prismFlash > 0.08 ? getRouteColor(activeRoute) : 'rgba(244, 246, 243, 0.32)';
       ctx.lineWidth = 1.5 + prismFlash * 1.4;
       ctx.stroke();
-
-      /* Prism inner vertical refraction line */
       ctx.beginPath();
       ctx.moveTo(0, -pr * 0.55);
       ctx.lineTo(0, pr * 0.55);
@@ -395,45 +568,47 @@ const first = r.tasks[0];
       ctx.stroke();
       ctx.restore();
 
-      /* Prism micro-caption */
       ctx.font = '500 10px "JetBrains Mono", monospace';
       ctx.fillStyle = 'rgba(143, 158, 149, 0.72)';
       ctx.textAlign = 'center';
       ctx.fillText(swData.prismLabel, prismX, midY + 42);
 
-      /* Animate flying luminous photon task packets */
+      /* Animate flying photon task packets */
       for (let i = packets.length - 1; i >= 0; i--) {
         const pk = packets[i];
         pk.t += pk.speed;
-        if (!pk.hitPrism && pk.t >= 0.38) {
+        if (!pk.hitPrism && pk.t >= 0.36) {
           pk.hitPrism = true;
           prismFlash = 1.0;
           playRelayClick(pk.route);
         }
-        if (pk.t > 1.05) {
+        if (pk.deflectFromStrong && !pk.hitBarrier && pk.t >= 0.36 + 0.38 * 0.64) {
+          pk.hitBarrier = true;
+          barrierFlash = 1.0;
+        }
+        if (pk.t > 1.06) {
           packets.splice(i, 1);
           continue;
         }
 
-        const color = getRouteColor(pk.route);
-        /* Luminous comet tail */
+        const color =
+          pk.deflectFromStrong && !pk.hitBarrier ? '#f4f6f3' : getRouteColor(pk.route);
+
         ctx.beginPath();
-        const tailSteps = 12;
-        for (let s = 0; s <= tailSteps; s++) {
+        for (let s = 0; s <= 12; s++) {
           const st = Math.max(0, pk.t - s * 0.012);
-          const pt = samplePath(st, pk.route);
+          const pt = samplePath(st, pk.route, pk.deflectFromStrong);
           if (s === 0) ctx.moveTo(pt.x, pt.y);
           else ctx.lineTo(pt.x, pt.y);
         }
         ctx.strokeStyle = color;
         ctx.lineWidth = 3;
         ctx.lineCap = 'round';
-        ctx.globalAlpha = 0.75;
+        ctx.globalAlpha = 0.78;
         ctx.stroke();
         ctx.globalAlpha = 1;
 
-        /* Bright photon core */
-        const head = samplePath(Math.min(1, pk.t), pk.route);
+        const head = samplePath(Math.min(1, pk.t), pk.route, pk.deflectFromStrong);
         ctx.beginPath();
         ctx.arc(head.x, head.y, 4.5, 0, Math.PI * 2);
         ctx.fillStyle = '#ffffff';
@@ -451,34 +626,42 @@ const first = r.tasks[0];
 </script>
 
 <style>
-  .burst-btn {
+  .chaos-switch {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.42rem 0.9rem;
+    gap: 0.55rem;
+    padding: 0.45rem 0.95rem;
     border: 1px solid var(--color-ink);
     background: transparent;
     color: var(--color-ink);
     font-size: 0.78rem;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s var(--ease-cinema);
+    transition: all 0.22s var(--ease-cinema);
   }
-  .burst-btn:hover {
-    background: var(--color-ink);
-    color: var(--color-paper-pure);
+  .chaos-switch:hover {
+    background: rgba(11, 17, 14, 0.05);
   }
-  .burst-dot {
-    width: 6px;
-    height: 6px;
+  .chaos-switch.is-active {
+    background: #991b1b;
+    border-color: #991b1b;
+    color: #fef2f2;
+  }
+  .chaos-dot {
+    width: 7px;
+    height: 7px;
     border-radius: 999px;
-    background: var(--color-primary);
+    background: #d97706;
+  }
+  .chaos-switch.is-active .chaos-dot {
+    background: #fca5a5;
+    box-shadow: 0 0 8px #fca5a5;
   }
 
   .turn-key {
     padding: 0.95rem 1.05rem;
     border: 1px solid var(--color-rule);
-    background: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.62);
     cursor: pointer;
     transition: all 0.22s var(--ease-cinema);
   }
@@ -508,9 +691,52 @@ const first = r.tasks[0];
     color: #d97706;
   }
 
+  .prompt-form {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 0.5rem 0.45rem 1rem;
+    border: 1px solid var(--color-ink);
+    background: #ffffff;
+  }
+  .prompt-glyph {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+  .prompt-input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--color-ink);
+    outline: none;
+  }
+  .prompt-input::placeholder {
+    color: var(--color-muted);
+    opacity: 0.78;
+  }
+  .prompt-submit {
+    padding: 0.5rem 1rem;
+    background: var(--color-ink);
+    color: var(--color-paper-pure);
+    font-size: 0.78rem;
+    font-weight: 500;
+    border: 0;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+  }
+  .prompt-submit:hover {
+    background: var(--color-primary);
+  }
+
   .yard-bed {
     position: relative;
-    height: 250px;
+    height: 256px;
     border: 1px solid var(--color-ink);
     overflow: hidden;
   }
@@ -528,7 +754,7 @@ const first = r.tasks[0];
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 1.85rem 0;
+    padding: 1.8rem 0;
     pointer-events: none;
   }
 
@@ -537,11 +763,11 @@ const first = r.tasks[0];
     align-items: center;
     gap: 0.5rem;
     padding: 0.28rem 0.68rem;
-    background: rgba(7, 10, 8, 0.85);
+    background: rgba(7, 10, 8, 0.86);
     border: 1px solid rgba(244, 246, 243, 0.14);
     font-family: var(--font-mono);
     font-size: 0.68rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.07em;
     color: rgba(244, 246, 243, 0.45);
     transition: all 0.24s ease;
   }
@@ -569,5 +795,21 @@ const first = r.tasks[0];
   .led-failover {
     background: #f59e0b;
     box-shadow: 0 0 10px #f59e0b;
+  }
+
+  .stat-mini {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.1rem;
+  }
+  .stat-num {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .stat-cap {
+    font-size: 0.68rem;
+    color: var(--color-muted);
   }
 </style>

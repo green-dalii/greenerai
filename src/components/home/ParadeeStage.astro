@@ -4,10 +4,11 @@ import { getDict } from '../../i18n';
 const dict = getDict(Astro.currentLocale);
 const p = dict.site.paradee;
 const first = p.phrases[0];
+const cells = Array.from({ length: 130 }, (_, i) => i);
 ---
 
 <section id="work" class="stage-alabaster pt-24 md:pt-36">
-  <!-- Part A: Full-Width Architectural Scale Contrast (NO SaaS cards) -->
+  <!-- Part A: Editorial Intro + Tactile Physical Footprint Matrix (How small is 8.46 MB?) -->
   <div class="container-cinema">
     <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
       <div class="lg:col-span-7" data-reveal>
@@ -56,75 +57,128 @@ const first = p.phrases[0];
       </div>
     </div>
 
-    <!-- True Proportional Footprint Monolith (82.0M Cloud Teacher vs 8.46 MB Student) -->
-    <div class="scale-monolith mt-16 md:mt-24" data-scale-monolith data-reveal>
-      <!-- Outer 100% Architectural Blueprint Grid = 82M Teacher -->
-      <div class="scale-teacher">
-        <div class="flex flex-wrap items-baseline justify-between gap-4">
-          <div class="flex items-baseline gap-3">
-            <span class="font-display text-[clamp(2rem,4vw,3.3rem)] leading-none text-[var(--color-ink)]/35 num-tab">
-              {p.scaleFrom.num}
-            </span>
-            <span class="mono-label text-[var(--color-muted)]">{p.scaleFrom.unit}</span>
-          </div>
-          <span class="text-xs text-[var(--color-muted)]">{p.scaleFrom.caption}</span>
-        </div>
+    <!-- Interactive 130-MB Spatial Scale Bench -->
+    <div class="weight-bench mt-16 md:mt-24" data-weight-bench data-reveal>
+      <div class="flex flex-wrap items-baseline justify-between gap-4 border-t border-[var(--color-ink)] pt-6">
+        <span class="text-sm font-medium text-[var(--color-ink)]">{p.weightTitle}</span>
+        <span class="font-mono text-xs text-[var(--color-muted)]">{p.weightHint}</span>
+      </div>
 
-        <!-- Proportional Caliper Track -->
-        <div class="caliper-bed mt-8">
-          <!-- Dense 10.3% Obsidian Core = 8.46 MB Student -->
-          <div class="scale-student" data-scale-student>
-            <div class="student-shimmer" aria-hidden="true"></div>
-            <div class="relative z-10 flex h-full flex-col justify-between p-5 sm:p-6">
-              <span class="mono-label text-[var(--color-signal)]">{p.scaleTo.unit}</span>
-              <div>
-                <div class="font-display text-[clamp(2.2rem,4.4vw,3.6rem)] leading-none text-[var(--color-obsidian-ink)] num-tab">
-                  {p.scaleTo.num}
-                </div>
-                <p class="mt-2 text-xs text-[var(--color-obsidian-muted)]">{p.scaleTo.caption}</p>
-              </div>
+      <div class="mt-7 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
+        <!-- Left: 130-Cell 1MB Physical Footprint Grid -->
+        <div class="lg:col-span-7 flex flex-col justify-between">
+          <div class="mb-grid" data-mb-grid aria-label="130 MB spatial footprint comparison">
+            {
+              cells.map((idx) => (
+                <span
+                  class:list={[
+                    'mb-cell',
+                    idx < 9 && 'is-paradee',
+                    idx < 24 && 'is-compare',
+                  ]}
+                  data-mb-cell={String(idx)}
+                />
+              ))
+            }
+          </div>
+
+          <!-- Precision Distillation & Quantization Scrubber -->
+          <div class="mt-6 border-t border-[var(--color-rule)] pt-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="mono-label text-[var(--color-muted)]">{p.sliderLabel}</span>
+              <span class="font-mono text-xs font-medium text-[var(--color-primary)] num-tab" data-scrub-readout>
+                7.885M · 8.46 MB (INT8)
+              </span>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="100"
+              class="cinema-slider mt-3.5"
+              data-distill-slider
+              aria-label={p.sliderLabel}
+            />
+            <div class="mt-2.5 flex justify-between font-mono text-[0.68rem] text-[var(--color-muted)]">
+              <span>{p.sliderStages[0]}</span>
+              <span class="hidden sm:inline">{p.sliderStages[1]}</span>
+              <span class="text-[var(--color-primary)] font-medium">{p.sliderStages[2]}</span>
             </div>
           </div>
-
-          <!-- Ghost remaining 89.7% eliminated weights -->
-          <div class="scale-shed hidden md:flex">
-            <span class="font-mono text-[0.72rem] tracking-[0.1em] text-[var(--color-muted)]/70">
-              {p.scaleShed}
-            </span>
-          </div>
         </div>
-      </div>
 
-      <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--color-muted)]">
-        <span class="font-mono">{p.scaleFootnote}</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Part B: Full-Bleed Teenage-Engineering / Braun Matte Obsidian Acoustic Deck -->
-  <div class="acoustic-band mt-20 md:mt-28" data-nav-theme="dark" data-paradee-deck>
-    <div class="container-cinema py-16 md:py-24">
-      <div class="flex flex-wrap items-center justify-between gap-5 border-b border-white/10 pb-6">
-        <span class="kicker text-[var(--color-signal)]">{p.deckLabel}</span>
-        <div class="flex flex-wrap gap-2" role="tablist">
+        <!-- Right: 4 Clickable Everyday File Comparators -->
+        <div class="lg:col-span-5 flex flex-col divide-y divide-[var(--color-rule)] border-y border-[var(--color-rule)]">
           {
-            p.phrases.map((ph, idx) => (
+            p.comparators.map((item) => (
               <button
                 type="button"
-                role="tab"
-                aria-selected={idx === 0 ? 'true' : 'false'}
-                class:list={['hw-key', idx === 0 && 'is-active']}
-                data-p-key={ph.id}
+                class:list={[
+                  'comp-row',
+                  item.id === 'raw' && 'is-active',
+                  item.highlight && 'is-paradee-row',
+                ]}
+                data-comp-id={item.id}
+                data-comp-mb={String(item.sizeMb)}
               >
-                <span class="hw-num num-tab">{ph.key}</span>
-                <span>{ph.label}</span>
+                <div class="flex items-baseline justify-between gap-3 w-full">
+                  <span class="text-sm font-medium text-[var(--color-ink)]">{item.label}</span>
+                  <span class="font-display text-2xl leading-none text-[var(--color-ink)] num-tab comp-size">
+                    {item.sizeText}
+                  </span>
+                </div>
+                <span class="mt-1.5 text-xs text-[var(--color-muted)] text-left">{item.note}</span>
               </button>
             ))
           }
         </div>
       </div>
+    </div>
+  </div>
 
-      <!-- Interactive Playable Bilingual Phrase Keys -->
+  <!-- Part B: Full-Bleed Obsidian Real-Time On-Device vs Cloud Synthesis Race -->
+  <div class="acoustic-band mt-20 md:mt-28" data-nav-theme="dark" data-paradee-deck>
+    <div class="container-cinema py-16 md:py-24">
+      <!-- Top Control Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
+        <span class="kicker text-[var(--color-signal)]">{p.deckLabel}</span>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Phrase Mode Tabs -->
+          <div class="flex flex-wrap gap-1.5" role="tablist">
+            {
+              p.phrases.map((ph, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                  class:list={['hw-key', idx === 0 && 'is-active']}
+                  data-p-key={ph.id}
+                >
+                  <span class="hw-num num-tab">{ph.key}</span>
+                  <span>{ph.label}</span>
+                </button>
+              ))
+            }
+          </div>
+
+          <!-- Subway Tunnel / Offline Switch -->
+          <button
+            type="button"
+            role="switch"
+            aria-checked="false"
+            class="tunnel-switch"
+            data-offline-toggle
+            data-label-off={p.offlineToggle}
+            data-label-on={p.offlineOn}
+          >
+            <span class="tunnel-led" aria-hidden="true"></span>
+            <span data-offline-label>{p.offlineToggle}</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Clickable Bilingual Sentence + Primary Race Button -->
       <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
         <div class="lg:col-span-8">
           <div class="phrase-stage" data-p-phrase>
@@ -140,7 +194,7 @@ const first = p.phrases[0];
               ))
             }
           </div>
-          <p class="mt-5 text-sm text-[var(--color-obsidian-muted)]" data-p-sub>
+          <p class="mt-4 text-sm text-[var(--color-obsidian-muted)]" data-p-sub>
             {first.subline}
           </p>
         </div>
@@ -148,7 +202,7 @@ const first = p.phrases[0];
         <div class="flex flex-col items-start gap-3 lg:col-span-4 lg:items-end">
           <button type="button" class="hw-play" data-p-play>
             <span class="hw-led" aria-hidden="true"></span>
-            <span data-p-play-label>{p.playBtn}</span>
+            <span data-p-play-label>{p.raceBtn}</span>
           </button>
           <span class="font-mono text-xs text-[var(--color-signal)]" data-p-metric>
             {first.metric}
@@ -156,42 +210,54 @@ const first = p.phrases[0];
         </div>
       </div>
 
-      <!-- Full-Width Physical Pluckable 28-String Resonator Harp Canvas -->
-      <div class="harp-bed mt-10">
-        <canvas class="harp-canvas" data-p-harp aria-hidden="true"></canvas>
-      </div>
-
-      <!-- Razor-Fine 138ms CPU vs 5.0s Speech Timeline -->
-      <div class="mt-8 grid grid-cols-1 gap-6 border-t border-white/10 pt-7 md:grid-cols-12 md:items-center">
-        <div class="md:col-span-4">
-          <div class="flex items-center justify-between">
-            <span class="mono-label text-[var(--color-obsidian-muted)]">{p.computeLabel}</span>
-            <span class="font-mono text-sm font-medium text-[var(--color-signal)]" data-p-ms>
+      <!-- Dual-Track Live Millisecond Race Bars -->
+      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <!-- Lane 1: Paradee-zh Local CPU -->
+        <div class="race-lane lane-local">
+          <div class="flex items-baseline justify-between gap-3">
+            <span class="mono-label text-[var(--color-signal)]">{p.localLane}</span>
+            <span class="font-mono text-xl font-medium text-[var(--color-obsidian-ink)] num-tab" data-local-ms>
               {first.computeMs} ms
             </span>
           </div>
-          <div class="hair-track mt-2.5">
-            <div class="hair-fill hair-cpu" data-p-cpu style="width: 2.8%"></div>
+          <div class="race-track mt-3">
+            <div class="race-bar bar-local" data-local-bar style="width: 100%"></div>
           </div>
+          <span class="mt-2.5 block font-mono text-[0.72rem] text-[var(--color-signal)]" data-local-status>
+            {p.localDoneMsg}
+          </span>
         </div>
 
-        <div class="md:col-span-4">
-          <div class="flex items-center justify-between">
-            <span class="mono-label text-[var(--color-obsidian-muted)]">{p.speechLabel}</span>
-            <span class="font-mono text-sm font-medium text-[var(--color-obsidian-ink)]" data-p-sec>
-              {first.audioSec.toFixed(1)} s
+        <!-- Lane 2: Typical Cloud API -->
+        <div class="race-lane lane-cloud" data-cloud-lane>
+          <div class="flex items-baseline justify-between gap-3">
+            <span class="mono-label text-[var(--color-obsidian-muted)]">{p.cloudLane}</span>
+            <span class="font-mono text-xl font-medium text-[var(--color-obsidian-muted)] num-tab" data-cloud-ms>
+              {first.cloudMs} ms
             </span>
           </div>
-          <div class="hair-track mt-2.5">
-            <div class="hair-fill hair-audio" data-p-audio style="width: 100%"></div>
+          <div class="race-track mt-3">
+            <div class="race-bar bar-cloud" data-cloud-bar style="width: 100%"></div>
           </div>
+          <span class="mt-2.5 block font-mono text-[0.72rem] text-[var(--color-obsidian-muted)]" data-cloud-status>
+            ~{first.cloudMs} ms TTFB (network required)
+          </span>
         </div>
+      </div>
 
-        <div class="md:col-span-4 md:text-right">
-          <p class="text-xs leading-relaxed text-[var(--color-obsidian-muted)]">
-            {p.honesty}
-          </p>
-        </div>
+      <!-- Continuous Bilingual Formant Spectrogram Canvas -->
+      <div class="spec-bed mt-8">
+        <canvas class="spec-canvas" data-p-spec aria-hidden="true"></canvas>
+      </div>
+
+      <!-- Candid Footer: Simulation Disclosure + 0.38 MOS Honesty -->
+      <div class="mt-7 grid grid-cols-1 gap-4 border-t border-white/10 pt-6 md:grid-cols-12 md:items-center">
+        <p class="md:col-span-6 font-mono text-[0.72rem] leading-relaxed text-[var(--color-obsidian-muted)]/85">
+          {p.simNote}
+        </p>
+        <p class="md:col-span-6 text-xs leading-relaxed text-[var(--color-obsidian-muted)] md:text-right">
+          {p.honesty}
+        </p>
       </div>
 
       <script
@@ -200,8 +266,11 @@ const first = p.phrases[0];
         data-p-json
         set:html={JSON.stringify({
           phrases: p.phrases,
-          playBtn: p.playBtn,
-          playingBtn: p.playingBtn,
+          raceBtn: p.raceBtn,
+          racingBtn: p.racingBtn,
+          cloudOfflineMsg: p.cloudOfflineMsg,
+          cloudWaitingMsg: p.cloudWaitingMsg,
+          localDoneMsg: p.localDoneMsg,
         })}
       />
     </div>
@@ -209,8 +278,63 @@ const first = p.phrases[0];
 </section>
 
 <script>
+  /* ---------------- Part A: 130-MB Physical Footprint & Distillation Scrubber ---------------- */
+  const bench = document.querySelector<HTMLElement>('[data-weight-bench]');
+  if (bench) {
+    const cells = Array.from(bench.querySelectorAll<HTMLElement>('[data-mb-cell]'));
+    const compBtns = Array.from(bench.querySelectorAll<HTMLButtonElement>('[data-comp-id]'));
+    const slider = bench.querySelector<HTMLInputElement>('[data-distill-slider]');
+    const readout = bench.querySelector<HTMLElement>('[data-scrub-readout]');
+
+    const paintGrid = (compareMb: number, paradeeMb = 8.46) => {
+      const pCount = Math.max(1, Math.round(paradeeMb));
+      const cCount = Math.min(130, Math.max(pCount, Math.round(compareMb)));
+      cells.forEach((cell, i) => {
+        cell.classList.toggle('is-paradee', i < pCount);
+        cell.classList.toggle('is-compare', i >= pCount && i < cCount);
+      });
+    };
+
+    compBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mb = Number(btn.dataset.compMb || '24');
+        compBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        paintGrid(mb, 8.46);
+        if (slider && btn.dataset.compId === 'paradee') {
+          slider.value = '100';
+          if (readout) readout.textContent = '7.885M · 8.46 MB (INT8)';
+        }
+      });
+    });
+
+    slider?.addEventListener('input', () => {
+      const v = Number(slider.value) / 100; /* 0 = 82M (328MB fp32), 0.5 = 34.78MB fp32, 1 = 8.46MB int8 */
+      let mb: number;
+      let params: number;
+      let tag: string;
+      if (v <= 0.5) {
+        const t = v / 0.5;
+        mb = 130 * (1 - t) + 34.78 * t;
+        params = 82.0 * (1 - t) + 7.885 * t;
+        tag = v < 0.08 ? 'FP32 Teacher (328 MB full)' : 'Distilling → FP32';
+      } else {
+        const t = (v - 0.5) / 0.5;
+        mb = 34.78 * (1 - t) + 8.46 * t;
+        params = 7.885;
+        tag = v > 0.94 ? 'INT8' : 'Quantizing → INT8';
+      }
+      compBtns.forEach((b) => b.classList.remove('is-active'));
+      paintGrid(mb, Math.min(mb, 8.46));
+      if (readout) {
+        const displayMb = v < 0.05 ? 328 : mb;
+        readout.textContent = `${params.toFixed(v > 0.48 ? 3 : 1)}M · ${displayMb.toFixed(displayMb > 50 ? 0 : 2)} MB (${tag})`;
+      }
+    });
+  }
+
+  /* ---------------- Part B: Dual-Track Real-Time Race + Formant Spectrogram ---------------- */
   const deck = document.querySelector<HTMLElement>('[data-paradee-deck]');
-  const harpCanvas = document.querySelector<HTMLCanvasElement>('[data-p-harp]');
+  const specCanvas = document.querySelector<HTMLCanvasElement>('[data-p-spec]');
   const jsonEl = document.querySelector<HTMLScriptElement>('[data-p-json]');
 
   interface Seg {
@@ -225,137 +349,113 @@ const first = p.phrases[0];
     subline: string;
     segments: Seg[];
     computeMs: number;
+    cloudMs: number;
     audioSec: number;
     metric: string;
   }
   interface DeckData {
     phrases: Phrase[];
-    playBtn: string;
-    playingBtn: string;
+    raceBtn: string;
+    racingBtn: string;
+    cloudOfflineMsg: string;
+    cloudWaitingMsg: string;
+    localDoneMsg: string;
   }
 
   const data: DeckData | null = jsonEl ? JSON.parse(jsonEl.textContent || 'null') : null;
 
-  if (deck && harpCanvas && data) {
-    const ctx = harpCanvas.getContext('2d');
+  if (deck && specCanvas && data) {
+    const ctx = specCanvas.getContext('2d');
     const phraseWrap = deck.querySelector<HTMLElement>('[data-p-phrase]');
     const subEl = deck.querySelector<HTMLElement>('[data-p-sub]');
     const metricEl = deck.querySelector<HTMLElement>('[data-p-metric]');
-    const msEl = deck.querySelector<HTMLElement>('[data-p-ms]');
-    const secEl = deck.querySelector<HTMLElement>('[data-p-sec]');
-    const cpuFill = deck.querySelector<HTMLElement>('[data-p-cpu]');
-    const audioFill = deck.querySelector<HTMLElement>('[data-p-audio]');
     const playBtn = deck.querySelector<HTMLButtonElement>('[data-p-play]');
     const playLabel = deck.querySelector<HTMLElement>('[data-p-play-label]');
     const keyBtns = Array.from(deck.querySelectorAll<HTMLButtonElement>('[data-p-key]'));
+    const offlineBtn = deck.querySelector<HTMLButtonElement>('[data-offline-toggle]');
+    const offlineLabel = deck.querySelector<HTMLElement>('[data-offline-label]');
+    const localMsEl = deck.querySelector<HTMLElement>('[data-local-ms]');
+    const localBar = deck.querySelector<HTMLElement>('[data-local-bar]');
+    const localStatus = deck.querySelector<HTMLElement>('[data-local-status]');
+    const cloudLane = deck.querySelector<HTMLElement>('[data-cloud-lane]');
+    const cloudMsEl = deck.querySelector<HTMLElement>('[data-cloud-ms]');
+    const cloudBar = deck.querySelector<HTMLElement>('[data-cloud-bar]');
+    const cloudStatus = deck.querySelector<HTMLElement>('[data-cloud-status]');
 
     let current = data.phrases[0];
+    let offline = false;
     let timers: number[] = [];
+    let raceRaf = 0;
+    let playProgress = 1; /* 0..1 playhead across spectrogram */
+    let activeEnergy = 0.25;
+    let activeIsEn = false;
 
-    /* Physical Spring-Damper 32-String Acoustic Resonator */
-    const STRING_COUNT = 32;
-    const strings = Array.from({ length: STRING_COUNT }, (_, i) => ({
-      y: 0,
-      v: 0,
-      energy: 0,
-      isEmerald: i % 4 === 0 || i % 7 === 0,
-    }));
+    let sw = 960;
+    let sh = 128;
+    let dpr = 1;
 
-    let hw = 900;
-    let hh = 112;
-    let hdpr = 1;
-
-    const resizeHarp = () => {
-      const r = harpCanvas.getBoundingClientRect();
-      hdpr = Math.min(window.devicePixelRatio || 1, 2);
-      hw = Math.max(300, r.width);
-      hh = Math.max(90, r.height);
-      harpCanvas.width = Math.round(hw * hdpr);
-      harpCanvas.height = Math.round(hh * hdpr);
+    const resizeSpec = () => {
+      const r = specCanvas.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      sw = Math.max(300, r.width);
+      sh = Math.max(100, r.height);
+      specCanvas.width = Math.round(sw * dpr);
+      specCanvas.height = Math.round(sh * dpr);
     };
-    resizeHarp();
-    window.addEventListener('resize', resizeHarp, { passive: true });
+    resizeSpec();
+    window.addEventListener('resize', resizeSpec, { passive: true });
 
-    const exciteBand = (normPos: number, force = 1.0, emerald = false) => {
-      const center = Math.floor(normPos * (STRING_COUNT - 1));
-      for (let i = 0; i < STRING_COUNT; i++) {
-        const d = Math.abs(i - center);
-        if (d <= 5) {
-          const falloff = Math.exp(-d * d * 0.24);
-          strings[i].v += (Math.random() > 0.5 ? 1 : -1) * force * 24 * falloff;
-          strings[i].energy = Math.min(1, strings[i].energy + falloff * (emerald ? 1.0 : 0.72));
-        }
-      }
-    };
-
-    /* Warm Rhodes/Marimba-inspired Web Audio Pluck (pentatonic C-major/A-minor studio tones) */
-    const SCALE = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25];
-    let sharedAudio: AudioContext | null = null;
-    const pluckTone = (idx: number, isEn: boolean) => {
+    /* Subtle tactile acoustic click for syllable cadence (NOT pretending to be vocal TTS) */
+    const SCALE = [293.66, 329.63, 392.0, 440.0, 523.25, 587.33];
+    let audioCtx: AudioContext | null = null;
+    const pulseTick = (idx: number, isEn: boolean) => {
       try {
         const AC =
           window.AudioContext ||
           (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
         if (!AC) return;
-        if (!sharedAudio) sharedAudio = new AC();
-        if (sharedAudio.state === 'suspended') sharedAudio.resume();
-        const now = sharedAudio.currentTime;
-        const base = SCALE[(idx + (isEn ? 3 : 0)) % SCALE.length];
-
-        const osc = sharedAudio.createOscillator();
-        const overtone = sharedAudio.createOscillator();
-        const filter = sharedAudio.createBiquadFilter();
-        const gain = sharedAudio.createGain();
-
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(base, now);
-        overtone.type = 'sine';
-        overtone.frequency.setValueAtTime(base * 2, now);
-
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(isEn ? 1800 : 1200, now);
-        filter.frequency.exponentialRampToValueAtTime(320, now + 0.42);
-
+        osc.frequency.setValueAtTime(SCALE[(idx + (isEn ? 2 : 0)) % SCALE.length], now);
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.06, now + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
-
-        osc.connect(filter);
-        overtone.connect(filter);
-        filter.connect(gain);
-        gain.connect(sharedAudio.destination);
-
+        gain.gain.exponentialRampToValueAtTime(0.038, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
         osc.start(now);
-        overtone.start(now);
-        osc.stop(now + 0.5);
-        overtone.stop(now + 0.5);
+        osc.stop(now + 0.24);
       } catch {
-        /* ignore if audio disallowed */
+        /* ignore */
       }
     };
 
-    /* Hovering across the acoustic harp plucks the strings gently! */
-    let lastHoverIdx = -1;
-    harpCanvas.addEventListener(
-      'pointermove',
-      (e) => {
-        const r = harpCanvas.getBoundingClientRect();
-        const nx = (e.clientX - r.left) / Math.max(1, r.width);
-        const idx = Math.floor(nx * STRING_COUNT);
-        if (idx !== lastHoverIdx) {
-          lastHoverIdx = idx;
-          exciteBand(nx, 0.45, true);
-        }
-      },
-      { passive: true },
-    );
-
-    const clearPlayback = () => {
+    const clearRace = () => {
       timers.forEach((id) => window.clearTimeout(id));
       timers = [];
+      if (raceRaf) cancelAnimationFrame(raceRaf);
       phraseWrap?.querySelectorAll('.word-key').forEach((el) => el.classList.remove('is-speaking'));
       playBtn?.classList.remove('is-playing');
-      if (playLabel) playLabel.textContent = data.playBtn;
+      if (playLabel) playLabel.textContent = data.raceBtn;
+    };
+
+    const syncIdleLanes = () => {
+      if (localMsEl) localMsEl.textContent = `${current.computeMs} ms`;
+      if (localBar) localBar.style.width = '100%';
+      if (localStatus) localStatus.textContent = data.localDoneMsg;
+      if (cloudLane) cloudLane.classList.toggle('is-offline', offline);
+      if (offline) {
+        if (cloudMsEl) cloudMsEl.textContent = 'ERR';
+        if (cloudBar) cloudBar.style.width = '12%';
+        if (cloudStatus) cloudStatus.textContent = data.cloudOfflineMsg;
+      } else {
+        if (cloudMsEl) cloudMsEl.textContent = `${current.cloudMs} ms`;
+        if (cloudBar) cloudBar.style.width = '100%';
+        if (cloudStatus) cloudStatus.textContent = `~${current.cloudMs} ms (${(current.cloudMs / current.computeMs).toFixed(1)}× slower)`;
+      }
     };
 
     const bindWordClicks = () => {
@@ -366,15 +466,17 @@ const first = p.phrases[0];
           if (!seg) return;
           words.forEach((w) => w.classList.remove('is-speaking'));
           btn.classList.add('is-speaking');
-          pluckTone(idx, seg.lang === 'en');
-          exciteBand((idx + 0.5) / current.segments.length, 1.0, seg.lang === 'en');
-          window.setTimeout(() => btn.classList.remove('is-speaking'), 460);
+          activeIsEn = seg.lang === 'en';
+          activeEnergy = 1.0;
+          playProgress = (idx + 0.5) / current.segments.length;
+          pulseTick(idx, seg.lang === 'en');
+          window.setTimeout(() => btn.classList.remove('is-speaking'), 420);
         });
       });
     };
 
     const renderPhrase = (ph: Phrase) => {
-      clearPlayback();
+      clearRace();
       current = ph;
       keyBtns.forEach((b) => {
         const on = b.dataset.pKey === ph.id;
@@ -395,51 +497,68 @@ const first = p.phrases[0];
       }
       if (subEl) subEl.textContent = ph.subline;
       if (metricEl) metricEl.textContent = ph.metric;
-      if (msEl) msEl.textContent = `${ph.computeMs} ms`;
-      if (secEl) secEl.textContent = `${ph.audioSec.toFixed(1)} s`;
-      if (cpuFill) {
-        cpuFill.style.width = `${Math.max(2.6, (ph.computeMs / (ph.audioSec * 1000)) * 100).toFixed(2)}%`;
-      }
+      syncIdleLanes();
     };
 
-    keyBtns.forEach((b) => {
-      b.addEventListener('click', () => {
-        const found = data.phrases.find((x) => x.id === b.dataset.pKey);
-        if (found) {
-          renderPhrase(found);
-          exciteBand(0.5, 0.7, true);
-        }
-      });
-    });
-
-    playBtn?.addEventListener('click', () => {
-      clearPlayback();
-      playBtn.classList.add('is-playing');
-      if (playLabel) playLabel.textContent = data.playingBtn;
+    const startRace = () => {
+      clearRace();
+      playBtn?.classList.add('is-playing');
+      if (playLabel) playLabel.textContent = data.racingBtn;
+      if (cloudLane) cloudLane.classList.toggle('is-offline', offline);
 
       const words = Array.from(phraseWrap?.querySelectorAll<HTMLButtonElement>('.word-key') ?? []);
-      const totalMs = current.segments.reduce((acc, s) => acc + s.ms, 0);
+      const totalSpeechMs = current.segments.reduce((acc, s) => acc + s.ms, 0);
+      const t0 = performance.now();
+      playProgress = 0;
 
-      if (cpuFill && audioFill) {
-        cpuFill.style.transition = 'none';
-        audioFill.style.transition = 'none';
-        cpuFill.style.width = '0%';
-        audioFill.style.width = '0%';
-        void cpuFill.offsetWidth;
-        const pct = Math.max(2.6, (current.computeMs / (current.audioSec * 1000)) * 100);
-        cpuFill.style.transition = `width ${current.computeMs}ms cubic-bezier(0.16, 1, 0.3, 1)`;
-        audioFill.style.transition = `width ${totalMs}ms linear`;
-        cpuFill.style.width = `${pct.toFixed(2)}%`;
-        audioFill.style.width = '100%';
-      }
+      const stepRace = (now: number) => {
+        const elapsed = now - t0;
 
-      let offset = 0;
+        /* Local lane finishes in computeMs (138ms)! */
+        const lp = Math.min(1, elapsed / current.computeMs);
+        if (localMsEl) localMsEl.textContent = `${Math.round(lp * current.computeMs)} ms`;
+        if (localBar) localBar.style.width = `${(lp * 100).toFixed(1)}%`;
+        if (localStatus) {
+          localStatus.textContent = lp >= 1 ? data.localDoneMsg : 'Computing ONNX int8…';
+        }
+
+        /* Cloud lane either fails offline or drags slowly to cloudMs (~680ms) */
+        if (offline) {
+          if (cloudMsEl) cloudMsEl.textContent = 'ERR';
+          if (cloudBar) cloudBar.style.width = `${Math.min(14, elapsed * 0.08).toFixed(1)}%`;
+          if (cloudStatus) cloudStatus.textContent = data.cloudOfflineMsg;
+        } else {
+          const cp = Math.min(1, elapsed / current.cloudMs);
+          if (cloudMsEl) cloudMsEl.textContent = `${Math.round(cp * current.cloudMs)} ms`;
+          if (cloudBar) cloudBar.style.width = `${(cp * 100).toFixed(1)}%`;
+          if (cloudStatus) {
+            cloudStatus.textContent =
+              cp >= 1
+                ? `${current.cloudMs} ms (${(current.cloudMs / current.computeMs).toFixed(1)}× slower)`
+                : data.cloudWaitingMsg;
+          }
+        }
+
+        /* Playhead glides across the continuous waveform right after 138ms compute completes */
+        if (elapsed >= current.computeMs) {
+          playProgress = Math.min(1, (elapsed - current.computeMs) / totalSpeechMs);
+        }
+
+        if (elapsed < current.computeMs + totalSpeechMs + 120) {
+          raceRaf = requestAnimationFrame(stepRace);
+        }
+      };
+      raceRaf = requestAnimationFrame(stepRace);
+
+      /* Highlight bilingual syllables sequentially once local compute finishes */
+      let offset = current.computeMs;
       current.segments.forEach((seg, idx) => {
         const id = window.setTimeout(() => {
           words.forEach((w) => w.classList.remove('is-speaking'));
           words[idx]?.classList.add('is-speaking');
-          pluckTone(idx, seg.lang === 'en');
-          exciteBand((idx + 0.5) / current.segments.length, 1.05, seg.lang === 'en');
+          activeIsEn = seg.lang === 'en';
+          activeEnergy = 1.0;
+          pulseTick(idx, seg.lang === 'en');
         }, offset);
         timers.push(id);
         offset += seg.ms;
@@ -447,107 +566,160 @@ const first = p.phrases[0];
 
       timers.push(
         window.setTimeout(() => {
-          clearPlayback();
-        }, offset + 320),
+          clearRace();
+          syncIdleLanes();
+        }, offset + 280),
       );
+    };
+
+    keyBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        const found = data.phrases.find((x) => x.id === b.dataset.pKey);
+        if (found) renderPhrase(found);
+      });
     });
 
-    bindWordClicks();
+    offlineBtn?.addEventListener('click', () => {
+      offline = !offline;
+      offlineBtn.classList.toggle('is-offline', offline);
+      offlineBtn.setAttribute('aria-checked', offline ? 'true' : 'false');
+      if (offlineLabel) {
+        offlineLabel.textContent = offline
+          ? offlineBtn.dataset.labelOn || 'Offline'
+          : offlineBtn.dataset.labelOff || 'Offline mode';
+      }
+      startRace();
+    });
 
-    /* Physics animation loop for the 32 acoustic strings */
-    const renderHarp = () => {
-      requestAnimationFrame(renderHarp);
+    playBtn?.addEventListener('click', startRace);
+    bindWordClicks();
+    syncIdleLanes();
+
+    /* Continuous Bilingual Formant Spectrogram Renderer */
+    let phase = 0;
+    const renderSpec = () => {
+      requestAnimationFrame(renderSpec);
       if (!ctx) return;
 
-      ctx.setTransform(hdpr, 0, 0, hdpr, 0, 0);
-      ctx.clearRect(0, 0, hw, hh);
+      phase += 0.045;
+      activeEnergy = Math.max(0.22, activeEnergy * 0.96);
 
-      const mid = hh * 0.5;
-      const stepX = hw / (STRING_COUNT + 1);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, sw, sh);
 
-      for (let i = 0; i < STRING_COUNT; i++) {
-        const s = strings[i];
-        /* Spring-damper physics */
-        const force = -0.18 * s.y;
-        s.v = (s.v + force) * 0.88;
-        s.y += s.v;
-        s.energy *= 0.955;
+      const mid = sh * 0.52;
+      const bars = 96;
+      const step = sw / bars;
+      const totalMs = current.segments.reduce((acc, s) => acc + s.ms, 0);
 
-        const x = stepX * (i + 1);
-        const hHalf = Math.min(hh * 0.44, 14 + Math.abs(s.y) * 1.35 + s.energy * 26);
-
-        ctx.beginPath();
-        ctx.moveTo(x, mid - hHalf);
-        ctx.lineTo(x, mid + hHalf);
-
-        const alpha = 0.14 + s.energy * 0.82;
-        ctx.strokeStyle = s.isEmerald
-          ? `rgba(52, 211, 153, ${alpha.toFixed(3)})`
-          : `rgba(244, 246, 243, ${(alpha * 0.72).toFixed(3)})`;
-        ctx.lineWidth = s.energy > 0.25 ? 2.2 : 1.3;
-        ctx.lineCap = 'round';
-        ctx.stroke();
-
-        /* Top/bottom micro-node caps when resonant */
-        if (s.energy > 0.18) {
-          ctx.beginPath();
-          ctx.arc(x, mid - hHalf, 2, 0, Math.PI * 2);
-          ctx.arc(x, mid + hHalf, 2, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(110, 231, 183, ${(s.energy * 0.9).toFixed(3)})`;
-          ctx.fill();
+      /* Build language-colored continuous acoustic envelope across segments */
+      for (let i = 0; i < bars; i++) {
+        const u = i / bars;
+        /* Determine which segment this column belongs to */
+        let acc = 0;
+        let segLang: 'zh' | 'en' = 'zh';
+        for (const s of current.segments) {
+          acc += s.ms / totalMs;
+          if (u <= acc) {
+            segLang = s.lang;
+            break;
+          }
         }
+
+        const passed = u <= playProgress;
+        const nearHead = Math.exp(-Math.pow((u - playProgress) * 14, 2));
+        const formant =
+          Math.sin(u * 26 + phase * (passed ? 1.4 : 0.3)) * 0.35 +
+          Math.sin(u * 53 - phase * 0.9) * 0.25 +
+          Math.cos(u * 13 + 1.2) * 0.4;
+        const amp = Math.max(
+          5,
+          (sh * 0.36) * (0.35 + 0.65 * Math.abs(formant)) * (passed ? 0.58 + nearHead * 0.65 : 0.26),
+        );
+
+        const x = i * step + step * 0.5;
+        ctx.beginPath();
+        ctx.moveTo(x, mid - amp);
+        ctx.lineTo(x, mid + amp);
+        ctx.lineWidth = Math.max(1.5, step * 0.36);
+        ctx.lineCap = 'round';
+
+        if (passed) {
+          ctx.strokeStyle =
+            segLang === 'en'
+              ? `rgba(110, 231, 183, ${(0.55 + nearHead * 0.45).toFixed(2)})`
+              : `rgba(52, 211, 153, ${(0.42 + nearHead * 0.55).toFixed(2)})`;
+        } else {
+          ctx.strokeStyle = 'rgba(244, 246, 243, 0.14)';
+        }
+        ctx.stroke();
       }
+
+      /* Vertical playhead hairline */
+      const px = playProgress * sw;
+      ctx.beginPath();
+      ctx.moveTo(px, 6);
+      ctx.lineTo(px, sh - 6);
+      ctx.strokeStyle = activeIsEn ? 'rgba(110, 231, 183, 0.85)' : 'rgba(244, 246, 243, 0.65)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
     };
-    renderHarp();
+    renderSpec();
   }
 </script>
 
 <style>
-  /* Proportional Architectural Footprint Monolith (No white rounded card!) */
-  .scale-teacher {
-    border-top: 1px solid var(--color-ink);
-    border-bottom: 1px solid var(--color-rule);
-    padding: 2rem 0 2.5rem;
-    background-image: linear-gradient(90deg, rgba(11, 17, 14, 0.035) 1px, transparent 1px);
-    background-size: 40px 100%;
-  }
-
-  .caliper-bed {
+  .mb-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    min-height: 185px;
+    grid-template-columns: repeat(13, minmax(0, 1fr));
+    gap: 3px;
+    padding: 0.9rem;
     border: 1px solid var(--color-rule);
-    background: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.58);
   }
-  @media (min-width: 768px) {
-    .caliper-bed {
-      grid-template-columns: 320px 1fr;
+  @media (min-width: 640px) {
+    .mb-grid {
+      grid-template-columns: repeat(26, minmax(0, 1fr));
+      gap: 4px;
+      padding: 1.1rem;
     }
   }
-
-  .scale-student {
-    position: relative;
-    background: #070b09;
-    color: var(--color-obsidian-ink);
-    overflow: hidden;
+  .mb-cell {
+    aspect-ratio: 1;
+    background: rgba(11, 17, 14, 0.06);
+    transition: background-color 0.24s var(--ease-cinema), transform 0.24s var(--ease-cinema);
   }
-  .student-shimmer {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(95% 90% at 100% 0%, rgba(52, 211, 153, 0.22), transparent 65%);
+  .mb-cell.is-compare {
+    background: rgba(11, 17, 14, 0.22);
+  }
+  .mb-cell.is-paradee {
+    background: var(--color-primary);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
   }
 
-  .scale-shed {
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem;
-    background: repeating-linear-gradient(
-      -45deg,
-      transparent,
-      transparent 10px,
-      rgba(11, 17, 14, 0.028) 10px,
-      rgba(11, 17, 14, 0.028) 11px
-    );
+  .comp-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.05rem 0.9rem;
+    background: transparent;
+    border: 0;
+    border-left: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.22s var(--ease-cinema);
+  }
+  .comp-row:hover {
+    background: rgba(11, 17, 14, 0.03);
+  }
+  .comp-row.is-active {
+    background: rgba(255, 255, 255, 0.78);
+    border-left-color: var(--color-ink);
+  }
+  .comp-row.is-paradee-row .comp-size {
+    color: var(--color-primary);
+  }
+  .comp-row.is-paradee-row.is-active {
+    border-left-color: var(--color-primary);
   }
 
   /* Full-bleed Matte Obsidian Hardware Band */
@@ -561,8 +733,8 @@ const first = p.phrases[0];
   .hw-key {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.45rem 0.9rem;
+    gap: 0.45rem;
+    padding: 0.45rem 0.85rem;
     border: 1px solid rgba(244, 246, 243, 0.14);
     background: rgba(244, 246, 243, 0.03);
     color: var(--color-obsidian-muted);
@@ -586,17 +758,50 @@ const first = p.phrases[0];
     opacity: 0.65;
   }
 
+  .tunnel-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid rgba(244, 246, 243, 0.2);
+    background: rgba(244, 246, 243, 0.04);
+    color: var(--color-obsidian-ink);
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.22s var(--ease-cinema);
+  }
+  .tunnel-switch:hover {
+    border-color: rgba(248, 113, 113, 0.6);
+  }
+  .tunnel-switch.is-offline {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: rgba(248, 113, 113, 0.72);
+    color: #fca5a5;
+  }
+  .tunnel-led {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--color-signal);
+    box-shadow: 0 0 8px var(--color-signal);
+  }
+  .tunnel-switch.is-offline .tunnel-led {
+    background: #f87171;
+    box-shadow: 0 0 10px #ef4444;
+  }
+
   .phrase-stage {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.45rem;
+    gap: 0.4rem;
   }
   .phrase-stage :global(.word-key) {
     font-family: var(--font-display);
-    font-size: clamp(1.6rem, 3vw, 2.5rem);
-    line-height: 1.28;
-    padding: 0.12rem 0.48rem;
+    font-size: clamp(1.55rem, 2.9vw, 2.35rem);
+    line-height: 1.3;
+    padding: 0.12rem 0.44rem;
     border: 1px solid transparent;
     background: transparent;
     cursor: pointer;
@@ -647,31 +852,46 @@ const first = p.phrases[0];
     background: currentColor;
   }
 
-  .harp-bed {
-    height: 112px;
+  .race-lane {
+    padding: 1.15rem 1.25rem;
+    border: 1px solid rgba(244, 246, 243, 0.1);
+    background: rgba(244, 246, 243, 0.025);
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+  }
+  .lane-local {
+    border-color: rgba(52, 211, 153, 0.28);
+  }
+  .lane-cloud.is-offline {
+    border-color: rgba(248, 113, 113, 0.42);
+    background: rgba(239, 68, 68, 0.06);
+  }
+  .race-track {
+    height: 4px;
+    background: rgba(244, 246, 243, 0.1);
+    overflow: hidden;
+  }
+  .race-bar {
+    height: 100%;
+  }
+  .bar-local {
+    background: linear-gradient(90deg, #047857, #34d399);
+    box-shadow: 0 0 12px rgba(52, 211, 153, 0.6);
+  }
+  .bar-cloud {
+    background: rgba(244, 246, 243, 0.45);
+  }
+  .lane-cloud.is-offline .bar-cloud {
+    background: #f87171;
+  }
+
+  .spec-bed {
+    height: 122px;
     border-top: 1px solid rgba(244, 246, 243, 0.08);
     border-bottom: 1px solid rgba(244, 246, 243, 0.08);
-    cursor: crosshair;
   }
-  .harp-canvas {
+  .spec-canvas {
     width: 100%;
     height: 100%;
     display: block;
-  }
-
-  .hair-track {
-    height: 3px;
-    background: rgba(244, 246, 243, 0.12);
-    overflow: hidden;
-  }
-  .hair-fill {
-    height: 100%;
-  }
-  .hair-cpu {
-    background: var(--color-signal);
-    box-shadow: 0 0 12px var(--color-signal);
-  }
-  .hair-audio {
-    background: rgba(244, 246, 243, 0.55);
   }
 </style>
