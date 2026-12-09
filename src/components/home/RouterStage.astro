@@ -8,47 +8,22 @@ const first = r.tasks[0];
 
 <section class="router-stage stage-alabaster py-24 md:py-36" data-router-stage>
   <div class="container-cinema">
-    <!-- Asymmetric Editorial Header -->
-    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
-      <div class="lg:col-span-7" data-reveal>
-        <div class="flex items-center gap-3.5">
-          <span class="font-mono text-xs text-[var(--color-muted)]">{r.index}</span>
-          <span class="h-px w-8 bg-[var(--color-rule)]" aria-hidden="true"></span>
-          <span class="kicker text-[var(--color-primary)]">{r.kicker}</span>
-        </div>
-
-        <h2 class="cinema-h2 mt-6 text-[var(--color-ink)]">
-          {r.headline}{' '}
-          <em class="accent-em">{r.accent}</em>
-        </h2>
+    <!-- Centered Monumental Keynote Pause (breaks the 7/5 rhythm of Chapter 01) -->
+    <div class="mx-auto max-w-[50rem] text-center" data-reveal>
+      <div class="inline-flex items-center gap-3.5">
+        <span class="font-mono text-xs text-[var(--color-muted)]">{r.index}</span>
+        <span class="h-px w-8 bg-[var(--color-rule)]" aria-hidden="true"></span>
+        <span class="kicker text-[var(--color-primary)]">{r.kicker}</span>
       </div>
 
-      <div class="lg:col-span-5" data-reveal>
-        <p class="text-base leading-relaxed text-[var(--color-muted)] sm:text-[1.05rem]">
-          {r.story}
-        </p>
-        <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-rule)] pt-4">
-          <span class="font-mono text-[0.72rem] text-[var(--color-ink-2)]">{r.stats}</span>
-          <div class="flex items-center gap-5">
-            <a
-              href="https://shiftrouter.greenerai.top"
-              target="_blank"
-              rel="noreferrer"
-              class="link-editorial text-[var(--color-primary)]"
-            >
-              {r.siteCta} <span class="arrow">↗</span>
-            </a>
-            <a
-              href="https://www.npmjs.com/package/pi-shift-router"
-              target="_blank"
-              rel="noreferrer"
-              class="link-editorial text-[var(--color-muted)] hover:text-[var(--color-ink)]"
-            >
-              {r.npmCta} <span class="arrow">↗</span>
-            </a>
-          </div>
-        </div>
-      </div>
+      <h2 class="cinema-h2 mt-6 text-[var(--color-ink)]">
+        <span class="block">{r.headline}</span>
+        <em class="accent-em block">{r.accent}</em>
+      </h2>
+
+      <p class="mx-auto mt-7 max-w-[40rem] text-base leading-relaxed text-[var(--color-muted)] sm:text-[1.06rem]">
+        {r.story}
+      </p>
     </div>
 
     <!-- Full-Width Optical Beam Switchyard (NO rounded card, sharp architectural framing) -->
@@ -116,6 +91,29 @@ const first = r.tasks[0];
         </div>
       </div>
       <p class="mt-2 text-sm text-[var(--color-muted)]" data-sw-verdict>{first.verdict}</p>
+
+      <!-- Engraved Instrument Colophon & Direct Links -->
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-rule)] pt-5">
+        <span class="font-mono text-[0.72rem] text-[var(--color-muted)]">{r.stats}</span>
+        <div class="flex items-center gap-6">
+          <a
+            href="https://shiftrouter.greenerai.top"
+            target="_blank"
+            rel="noreferrer"
+            class="link-editorial text-[var(--color-primary)]"
+          >
+            {r.siteCta} <span class="arrow">↗</span>
+          </a>
+          <a
+            href="https://www.npmjs.com/package/pi-shift-router"
+            target="_blank"
+            rel="noreferrer"
+            class="link-editorial text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+          >
+            {r.npmCta} <span class="arrow">↗</span>
+          </a>
+        </div>
+      </div>
 
       <script
         is:inline

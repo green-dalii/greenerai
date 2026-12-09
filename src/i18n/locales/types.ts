@@ -75,6 +75,7 @@ export interface Dict {
         headline: string;
         accent: string;
         body: string;
+        pillars?: string[];
       }[];
     };
 
@@ -86,6 +87,7 @@ export interface Dict {
       story: string;
       scaleFrom: { num: string; unit: string; caption: string };
       scaleTo: { num: string; unit: string; caption: string };
+      scaleShed: string;
       scaleFootnote: string;
       deckLabel: string;
       playBtn: string;
@@ -125,6 +127,7 @@ export interface Dict {
       promptHint: string;
       synthHeader: string;
       vaultHeader: string;
+      vaultTag: string;
       notes: WikiNote[];
       siteCta: string;
       githubCta: string;
@@ -141,6 +144,7 @@ export interface Dict {
       simKicker: string;
       simTitle: string;
       simSub: string;
+      deltaLabel: string;
       rollBtn: string;
       historyLabel: string;
       pairPrefix: string;

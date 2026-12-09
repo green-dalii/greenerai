@@ -18,8 +18,8 @@ const w = dict.site.wiki;
           </div>
 
           <h2 class="cinema-h2 mt-6 text-[var(--color-ink)]">
-            {w.headline}{' '}
-            <em class="accent-em">{w.accent}</em>
+            <span class="block">{w.headline}</span>
+            <em class="accent-em block">{w.accent}</em>
           </h2>
         </div>
 
@@ -92,7 +92,7 @@ const w = dict.site.wiki;
             <div class="flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
               <span class="mono-label text-[var(--color-muted)]">{w.vaultHeader}</span>
               <span class="font-mono text-[0.7rem] text-[var(--color-primary)]">
-                100% local Markdown
+                {w.vaultTag}
               </span>
             </div>
 

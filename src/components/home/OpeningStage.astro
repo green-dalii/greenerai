@@ -63,6 +63,15 @@ const o = dict.site.opening;
             <p class="mt-7 max-w-[35rem] text-base leading-relaxed text-[var(--color-obsidian-ink)]/76 sm:text-lg">
               {beat.body}
             </p>
+            {beat.pillars && beat.pillars.length > 0 && (
+              <div class="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 border-t border-white/12 pt-6">
+                {beat.pillars.map((pillar) => (
+                  <span class="font-mono text-[0.72rem] tracking-[0.12em] text-[var(--color-obsidian-ink)]/75">
+                    {pillar}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       ))

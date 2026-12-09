@@ -168,8 +168,8 @@ html[lang^='zh'] .mono-label {
 
 html[lang^='zh'] .cinema-h1 {
   font-weight: 500;
-  font-size: clamp(2.85rem, 7.2vw, 6.2rem);
-  line-height: 1.14;
+  font-size: clamp(2.35rem, 6.9vw, 6.2rem);
+  line-height: 1.15;
   letter-spacing: -0.015em;
 }
 

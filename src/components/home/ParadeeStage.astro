@@ -18,8 +18,8 @@ const first = p.phrases[0];
         </div>
 
         <h2 class="cinema-h2 mt-6 text-[var(--color-ink)]">
-          {p.headline}{' '}
-          <em class="accent-em">{p.accent}</em>
+          <span class="block">{p.headline}</span>
+          <em class="accent-em block">{p.accent}</em>
         </h2>
       </div>
 
@@ -88,8 +88,8 @@ const first = p.phrases[0];
 
           <!-- Ghost remaining 89.7% eliminated weights -->
           <div class="scale-shed hidden md:flex">
-            <span class="font-mono text-[0.7rem] tracking-widest text-[var(--color-muted)]/60 uppercase">
-              −89.7% WEIGHT SHED · DISTILLED &amp; INT8 QUANTIZED
+            <span class="font-mono text-[0.72rem] tracking-[0.1em] text-[var(--color-muted)]/70">
+              {p.scaleShed}
             </span>
           </div>
         </div>

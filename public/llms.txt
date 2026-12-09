@@ -1,30 +1,29 @@
 # Greener-Dalii · 格润达理
 
-> From model weights to the final pixel. / 从模型权重，到最终像素。
-> AI Engineering × Design Studio. We design and build AI-native systems, models, and workflows that hold up in production.
+> Smart is everywhere. Grace isn’t. / 聪明的机器很多，迷人的太少。
+> AI & Design House. We don’t build louder models — we trim, tune, and shape intelligence until you forget it’s AI at all.
 
 > Detailed reference: [llms-full.txt](https://greenerai.top/llms-full.txt)
 
 ## Overview
 
-- [Greener-Dalii · 格润达理](https://greenerai.top/): AI-native engineering and design studio team under one roof.
-- [The Shift](https://greenerai.top/#shift): Rebuilding workflows around what AI can actually do today, rather than bolting chatbots onto legacy relays.
-- [Open Workbench](https://greenerai.top/#work): Four live, open-source artifacts with verifiable sources and honest technical boundaries.
-- [Two Wings, One Hand](https://greenerai.top/#craft): AI Systems Engineering (greenerai.top) paired with Greener-Dalii Design Studio (greenerdalii.top).
-- [Contact](https://greenerai.top/#contact): hi@greenerai.top — direct to the builders.
+- [Greener-Dalii · 格润达理](https://greenerai.top/): AI systems engineering and studio-grade design craft sitting at the same desk.
+- [Work](https://greenerai.top/#work): Four open-source instruments exploring weightlessness, restraint, provenance, and intellectual spine.
+- [Studio](https://greenerai.top/#studio): AI Engineering (greenerai.top) paired with Greener-Dalii Design Studio (greenerdalii.top).
+- [Contact](https://greenerai.top/#contact): hi@greenerai.top — answered directly by the builders.
 
 ## Open-Source Artifacts (Verified 2026-12-07)
 
-- [Paradee-zh](https://green-dalii.github.io/paradee-zh/): 8.46 MB int8 ONNX bilingual Mandarin/English TTS (7.885M params, distilled from 82M teacher), 35–37× real time on one CPU thread, runs in-browser. Apache-2.0. Honest trade-off: −0.38 MOS Mandarin naturalness vs teacher (UTMOS22, no human listening panel).
-- [Shift-Router](https://shiftrouter.greenerai.top/): 2,156 downloads/month on npm (pi 893 + dsh 1,263), 0 runtime dependencies, 710 KB unpacked. Turn-by-turn probabilistic model router with instant escalation and same-turn failover. MIT.
-- [Karpathy LLM Wiki](https://llmwiki.greenerai.top/): 76,894 Obsidian downloads, 837 stars, 100 forks. Local-first Markdown knowledge base where every synthesized answer cites its exact source line. Apache-2.0.
-- [OpenTTD Agent](https://github.com/green-dalii/openttd-agent): Live simulation harness running verified profitable freight lines (+20.66 / +36.90 / +36.91 operating profit per game day across promotion gate runs, zero scripted strategy) while publishing honest statistical boundaries (cross-run memory remains `not determinable` at n=2, paired CV 1.12). MIT.
+- [Paradee-zh](https://green-dalii.github.io/paradee-zh/): 8.46 MB int8 ONNX bilingual Mandarin/English TTS (7.885M params, distilled from 82M teacher), 35–37× real time on one CPU thread, runs offline in-browser. Apache-2.0. Honest trade-off: −0.38 MOS Mandarin naturalness vs teacher (UTMOS22, no human listening panel).
+- [Shift-Router](https://shiftrouter.greenerai.top/): 2,156 downloads/month on npm (pi 893 + dsh 1,263), 0 runtime dependencies, 710 KB unpacked. Turn-by-turn probabilistic model router with instant escalation and same-turn HTTP 429 failover. MIT.
+- [Karpathy LLM Wiki](https://llmwiki.greenerai.top/): 76,894 Obsidian downloads, 837 stars, 100 forks. Local-first Markdown knowledge base where every synthesized answer stays tethered to its exact source line. Apache-2.0.
+- [OpenTTD Agent](https://github.com/green-dalii/openttd-agent): Live simulation harness running verified profitable freight lines (+14.13/day over 151d; +20.66 / +36.90 / +36.91 operating profit per day across promotion gate runs, zero scripted strategy) while publishing honest statistical boundaries (cross-run memory remains `not determinable` at n=2, paired CV 1.12). MIT.
 
-## Field Notes
+## Essays
 
-- [Blog · EN](https://greenerai.top/blog/) / [笔记 · 中文](https://greenerai.top/zh/blog/)
-- [A voice that fits in 8 MB.](https://greenerai.top/blog/a-voice-in-8mb/)
-- [A company is a lever, not a headcount.](https://greenerai.top/blog/lever-not-headcount/)
+- [Essays · EN](https://greenerai.top/blog/) / [文章 · 中文](https://greenerai.top/zh/blog/)
+- [Why most AI software still feels like a server room](https://greenerai.top/blog/lever-not-headcount/)
+- [Shrinking a voice until it weighs less than two photographs](https://greenerai.top/blog/a-voice-in-8mb/)
 - [RSS · EN](https://greenerai.top/rss.xml) / [RSS · 中文](https://greenerai.top/zh/rss.xml)
 
 ## Organization

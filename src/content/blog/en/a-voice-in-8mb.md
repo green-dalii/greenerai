@@ -1,62 +1,62 @@
 ---
-title: 'Fitting a bilingual voice into 8.46 megabytes'
-dek: 'What happens when you stop renting speech from a cloud endpoint and distill an 82-million-parameter TTS model down to a single ONNX file that runs 35× faster than real time on one CPU thread.'
+title: 'Shrinking a voice until it weighs less than two photographs'
+dek: 'How we distilled an 82-million-parameter bilingual TTS model into a single 8.46 MB file that speaks in 138 milliseconds on one CPU thread — plus the two detours that failed and the 0.38 MOS trade-off we left on page one.'
 category: Engineering
 tags:
   - Speech
   - Distillation
   - On-device
 publishedAt: 2026-11-15
-pullquote: 'A voice behind an API belongs to a platform. A voice in 8.46 MB belongs to the product.'
+pullquote: 'A voice behind a billing meter belongs to a platform. A voice in 8.46 MB belongs to the craft.'
 featured: false
 ---
 
-> **Release note (2026-12-04).** Paradee-zh is open under Apache-2.0 — weights and code on [GitHub](https://github.com/green-dalii/paradee-zh) and [Hugging Face](https://huggingface.co/greenerdalii/paradee-zh-8m-bilingual), alongside a [seven-chapter technical walkthrough](https://green-dalii.github.io/paradee-zh/) and an in-browser live demo.
+> **Open release (2026-12-04).** Paradee-zh is published under Apache-2.0 — weights and code on [GitHub](https://github.com/green-dalii/paradee-zh) and [Hugging Face](https://huggingface.co/greenerdalii/paradee-zh-8m-bilingual), alongside a [seven-chapter visual walkthrough and live browser demo](https://green-dalii.github.io/paradee-zh/).
 
-Every product team hits the same quiet wall the first time it adds speech.
+The moment a train dives into a river tunnel is the most honest benchmark a voice product will ever face.
 
-You wire up a cloud TTS API in an afternoon, the demo sounds remarkably lifelike, and everyone nods. Then you take it into the real world. A user opens the app on a train with patchy signal and the voice freezes mid-sentence. Someone reads a private note aloud and you realize every word just crossed a third-party wire. Or you try to build a responsive voice interface and discover that 450 milliseconds of network round-trip is just long enough to make a conversation feel subtly dead.
+Most apps do not actually have a voice; they rent one. Wiring up a cloud TTS endpoint takes an afternoon, and it sounds dazzling on a conference-room speaker. Take it into the street, though, and the seams start showing. Drop to one bar of signal and the sentence freezes mid-syllable. Ask it to read a private journal entry aloud and every word leaves your machine for someone else’s wire. Worst of all is the half-second network pause — brief on a stopwatch, yet just long enough to turn an intimate exchange into a slightly awkward walkie-talkie call.
 
-We wanted to know what a voice feels like when it lives *inside* the glass — bundled right beside the CSS and the fonts, deterministic down to the byte, with zero network calls and no GPU required.
+We wanted to know what changes when a voice stops being a utility bill and starts weighing less than two photos on your phone — bundled quietly beside the stylesheets and fonts, speaking instantly with zero network calls and no GPU in sight.
 
-The result is **Paradee-zh**: a bilingual Mandarin and English neural TTS model compressed from an 82-million-parameter teacher down to **7.885 million parameters** and quantized into a single **8.46 MB** int8 ONNX file. On one ordinary CPU thread, it synthesizes audio at **35–37× real time** — meaning five full seconds of speech finish computing in roughly 140 milliseconds.
+That curiosity became **Paradee-zh**: an 82-million-parameter Mandarin-English neural speech teacher distilled down to **7.885 million parameters** and quantized into a single **8.46 MB** int8 ONNX artifact. On one ordinary CPU thread, it synthesizes at **35–37× real time** — meaning five full seconds of bilingual speech finish computing in roughly 138 milliseconds.
 
-## Why size changes the architecture, not just the bill
+Your finger hasn’t even left the key when the voice arrives.
 
-Shrinking a model by an order of magnitude is usually framed as a cost-saving trick. In practice, crossing the 10-megabyte threshold changes what kind of software you are allowed to build.
+## Crossing 10 MB changes the species of the object
 
-At 8.46 MB, a voice stops behaving like an external service and starts behaving like a typeface. You can ship it inside a browser cache, a desktop binary, an offline kiosk, or an edge device with no fan. You don't monitor an uptime page or juggle rate-limit retries; you hash a file and run the exact same deterministic inference on every build machine.
+Engineers usually talk about model compression as a way to shave cloud spend. For anyone who cares about how software actually *feels*, dropping below ten megabytes changes what category of thing a voice is.
 
-Making a small speech model is easy. Making one small enough to disappear into an app bundle *without* sounding like a 2004 GPS unit is where all the real work lives.
+At 8.46 MB, speech stops acting like an external service with an uptime page and starts acting like a typeface. You can cache it inside a browser tab, ship it inside an offline kiosk, or run it on a fanless laptop on a flight. You can hash the artifact in CI and get byte-identical PCM audio on every CPU runner.
 
-## How we compressed 82M down to 7.885M
+Making a speech model small is trivial if you don’t mind sounding like a 2004 dashboard GPS. The entire craft lies in keeping a human breath inside 8.46 megabytes.
 
-Rather than training from scratch on messy public datasets, we leaned on knowledge distillation. An 82-million-parameter teacher synthesized a clean, consistent 45-hour training corpus — 24,022 utterances spanning pure Mandarin, pure English, and natural mid-sentence bilingual switches.
+## From 82M to 7.885M: six iron gates and two dead ends
 
-Our 7.885M student learned directly from that distribution. Once the student converged at 34.78 MB in float32, int8 quantization folded it down to 8.46 MB.
+Instead of scraping noisy wild audio from scratch, we leaned on clean knowledge distillation. An 82-million-parameter teacher synthesized a consistent 45-hour corpus — 24,022 utterances spanning pure Mandarin, pure English, and natural mid-sentence bilingual switches.
 
-What surprised us wasn't the training loop; it was how much of the calendar went into refusing to fool ourselves. Before we kept any checkpoint, we locked six release gates covering footprint, single-thread speed, intelligibility, naturalness, speaker similarity, and code-switch recall. The final release passes all six. On a broader diagnostic suite it passes three of five — the two misses turned out to be threshold calibration flaws in the harness rather than regressions in the model, and we left both intact in the public record anyway.
+Our 7.885M student learned straight from that acoustic distribution, converging at 34.78 MB in float32 before int8 quantization folded it down to 8.46 MB.
 
-Two tempting detours blew up completely. First, we tried retraining the decoder to close an acoustic mismatch; every metric slid backward. Next, we ran a short GAN fine-tune hoping to polish crispness; the numbers got worse a second time. Both dead ends sit right there in the repository logs. The checkpoint we shipped wasn't the cleverest idea on our whiteboard — it was the one that survived the gates.
+What ate the calendar wasn’t the training loop; it was refusing to fool ourselves. Before keeping a single checkpoint, we welded six release gates into the pipeline: footprint, single-thread speed, intelligibility, naturalness, speaker similarity, and code-switch recall. The shipped model passes all six. On a broader five-check diagnostic suite it passes three of five — the two misses traced back to miscalibrated legacy harness thresholds rather than model regressions, and we left both untouched in the public log anyway.
 
-## The bilingual seam is where models usually break
+Two detours that looked brilliant on the whiteboard blew up completely on disk. First, we retrained the decoder hoping to close an acoustic mismatch; every score slid downhill. Next, we ran a short GAN fine-tune hoping to add sheen; the numbers fell a second time. Both failed branches remain in the repository. What ships is never the cleverest idea from Monday morning — it is the sole checkpoint that survives Friday’s gates.
 
-Most bilingual TTS pipelines cheat. They detect a language boundary, cut the sentence in half, send the English fragment to one model and the Mandarin fragment to another, and stitch the audio back together. You can always hear the scar: the room tone shifts, the pacing stumbles, or the English word comes out wrapped in a heavy synthetic accent.
+## The bilingual seam where voices usually break
 
-People who actually work across both languages don't pause between vocabularies. Someone looking at a design build says: *"这版 typography 的节奏对了，把 shader 再调轻两档。"* — one breath, one prosodic arc.
+Most “bilingual” speech pipelines quietly cheat. They split the sentence by script, ship the Mandarin half to engine A and the English half to engine B, then glue the two waveforms back together. Human ears catch the scar instantly: the room tone jumps, the cadence hiccups, or the English word emerges wrapped in stiff synthetic static.
 
-Paradee-zh handles both languages inside a single unified **178-slot vocabulary**, so mid-sentence switches flow through the exact same acoustic pass. On our code-switch evaluation channel, the 8M student achieves **3.79% CER** (against the teacher's 5.75%) and **0.8067 English word recall** (against the teacher's 0.7667). Pure English lands at **3.31% WER** (teacher 3.45%) and pure Mandarin at **8.49% CER** (teacher 8.84%).
+People who actually think in both languages never pause at the border. In a design review, someone says *"这版 typography 的呼吸感对了，shader 再退半格"* in one breath, one unbroken prosodic curve.
 
-## The honest trade-off we didn't hide
+Paradee-zh runs both languages through a single unified **178-slot vocabulary** and one acoustic pass. On our code-switch evaluation channel, the 8M student lands at **3.79% CER** (beating the teacher’s 5.75%) and **0.8067 English word recall** (teacher 0.7667). Pure English reaches **3.31% WER** (teacher 3.45%) and pure Mandarin reaches **8.49% CER** (teacher 8.84%).
 
-Those numbers look flattering if you stop reading there, which is exactly why you shouldn't.
+## The 0.38 MOS scar we printed on page one
 
-On **UTMOS22** — an automated acoustic naturalness instrument, not a human blind listening panel — the student's Mandarin naturalness still trails the 82M teacher by **0.38 MOS**. If you listen closely to long Mandarin prose side by side, you can hear where the smaller capacity smooths over subtle prosodic texture.
+If we stopped right here, this essay would read like a glossy launch brochure — which is precisely why we won’t.
 
-The other remaining rough edge is Chinese polyphones — characters whose pronunciation flips with context. An 8-million-parameter student simply has less capacity to memorize every rare lexical exception. The right fix isn't inflating the weights back up to 80 MB; it's pairing the acoustic model with a lightweight, surgical pronunciation layer upstream.
+Physics always collects its fee. On **UTMOS22** — an automated acoustic naturalness instrument, with no human blind listening panel run yet — the 8.46 MB student’s Mandarin naturalness still trails the 82M teacher by **0.38 MOS**. Put headphones on and listen to long Mandarin prose side by side, and you can hear where the tighter capacity irons out a layer of delicate prosodic texture.
 
-We put all of this — the weights, the code, the 0.38 MOS gap, and the two failed fine-tuning detours — straight onto the public model card. A model card that edits out its trade-offs isn't documentation; it's a brochure.
+The other honest rough edge is Chinese polyphones — characters whose reading shifts with context. Under eight million parameters, there is simply less room to memorize rare lexical exceptions by brute force. The answer isn’t bloating the weights back to 80 MB; it is pairing the acoustic model with a tiny, surgical pronunciation layer upstream.
 
-## Where this belongs
+The weights, the code, the two failed detours, and that 0.38 MOS gap all sit right on page one of the public model card. A model card that hides its trade-offs isn’t engineering documentation — it’s a flyer.
 
-If you are building something tactile that ought to speak — a local instrument, an interactive web experience, a reader, or a hardware device where latency and privacy actually matter — grab the weights and try them in a browser tab first. And if you want a custom voice or on-device model shaped around your product's exact constraints, write to us at [hi@greenerai.top](mailto:hi@greenerai.top).
+If you are building something tactile that deserves a voice of its own — a web instrument, a local reader, an offline device, or any product where privacy and half-second delays actually matter — try the live browser demo first. And if you need a custom on-device model shaped around your exact constraints, write directly to [hi@greenerai.top](mailto:hi@greenerai.top).
