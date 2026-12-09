@@ -48,7 +48,7 @@ export const zh: Dict = {
           kicker: '我们的做法',
           headline: '开口、反应、记忆、探索。',
           accent: '把这四件事，从底层重做一遍。',
-          body: '软件的质感没法靠最后一层皮肤救回来。我们从语音、路由、知识网络到自主探索，亲手做了四件开源作品——你可以直接在这里试。',
+          body: '只靠表面设计救不了一件笨重的软件。我们从语音、路由、知识网络到自主探索，亲手做了四件开源作品——你可以直接在这里试。',
           pillars: ['01 · 开口', '02 · 反应', '03 · 记忆', '04 · 探索'],
         },
       ],
@@ -75,10 +75,10 @@ export const zh: Dict = {
         },
         {
           id: 'teacher',
-          label: '蒸馏前 FP32 学生权重',
+          label: '量化前 FP32 权重',
           sizeMb: 34.78,
           sizeText: '34.78 MB',
-          note: '量化前仍是成品的 4.1 倍大',
+          note: '未量化前，体积仍是成品的 4.1 倍',
         },
         {
           id: 'raw',
@@ -247,7 +247,7 @@ export const zh: Dict = {
       nodesLabel: '节点',
       edgesLabel: '自动连线',
       inspectorHeader: '自动生成的维基词条',
-      citationsHeader: '原始笔记出处（可追溯）',
+      citationsHeader: '原始笔记出处（点击定位节点）',
       vaultTag: '100% 本地 Markdown',
       rawNotes: [
         {

@@ -25,20 +25,20 @@ const dict = getDict(Astro.currentLocale);
 
 <style>
   .brand-mark {
-    color: var(--color-ink);
-    transition: opacity 0.2s ease;
+    color: var(--nav-ink, var(--color-ink));
+    transition: opacity 0.2s ease, color 0.25s ease;
   }
   .brand-mark:hover {
-    opacity: 0.82;
+    opacity: 0.84;
   }
   .brand-wordmark {
     display: block;
-    transition: filter 0.28s var(--ease-signature);
+    transition: filter 0.25s ease;
   }
   .brand-mark.is-inverted {
-    color: var(--color-obsidian-ink);
+    color: #ffffff;
   }
   .brand-mark.is-inverted .brand-wordmark {
-    filter: invert(1) brightness(1.06);
+    filter: brightness(0) invert(1);
   }
 </style>

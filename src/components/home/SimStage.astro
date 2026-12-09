@@ -521,20 +521,28 @@ const firstSeed = s.seeds[0];
       ctx.lineTo(p.x - hw, p.y);
       ctx.closePath();
 
-      if (cell.type === 'water') ctx.fillStyle = '#092421';
-      else if (cell.type === 'hill') ctx.fillStyle = '#1b2721';
-      else if (cell.type === 'mine') ctx.fillStyle = '#2d2414';
-      else if (cell.type === 'power') ctx.fillStyle = '#142921';
-      else if (cell.type === 'forest') ctx.fillStyle = '#102018';
-      else ctx.fillStyle = cell.scanned ? '#121d17' : '#0c120f';
-      ctx.fill();
+      if (cell.type === 'water') {
+        const wave = 0.06 + 0.04 * Math.sin(tickAcc * 0.06 + cell.gx * 1.1 + cell.gy * 0.7);
+        ctx.fillStyle = '#092623';
+        ctx.fill();
+        ctx.strokeStyle = `rgba(52, 211, 153, ${wave.toFixed(3)})`;
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+      } else {
+        if (cell.type === 'hill') ctx.fillStyle = '#1b2721';
+        else if (cell.type === 'mine') ctx.fillStyle = '#2d2414';
+        else if (cell.type === 'power') ctx.fillStyle = '#142921';
+        else if (cell.type === 'forest') ctx.fillStyle = '#102018';
+        else ctx.fillStyle = cell.scanned ? '#121d17' : '#0c120f';
+        ctx.fill();
 
-      ctx.strokeStyle =
-        cell.scanned && phase === 'scan'
-          ? 'rgba(52, 211, 153, 0.32)'
-          : 'rgba(244, 246, 243, 0.065)';
-      ctx.lineWidth = 0.85;
-      ctx.stroke();
+        ctx.strokeStyle =
+          cell.scanned && phase === 'scan'
+            ? 'rgba(52, 211, 153, 0.32)'
+            : 'rgba(244, 246, 243, 0.065)';
+        ctx.lineWidth = 0.85;
+        ctx.stroke();
+      }
 
       /* Extruded left & right side walls for tactile 3D architectural slab depth */
       ctx.beginPath();
@@ -638,9 +646,32 @@ const firstSeed = s.seeds[0];
         }
       }
 
-      /* Draw constructed emerald rail line along discovered path */
+      /* Draw constructed emerald rail line with tactile cross-sleepers along discovered path */
       const builtLen = phase === 'run' ? railPath.length : Math.min(buildIdx, railPath.length);
       if (builtLen > 1) {
+        /* Architectural rail ties / sleepers */
+        ctx.strokeStyle = 'rgba(244, 246, 243, 0.22)';
+        ctx.lineWidth = 1.2;
+        for (let i = 0; i < builtLen - 1; i++) {
+          const a = railPath[i];
+          const b = railPath[i + 1];
+          const pa = toIso(a.x, a.y, grid[a.y][a.x].elev);
+          const pb = toIso(b.x, b.y, grid[b.y][b.x].elev);
+          const dx = pb.x - pa.x;
+          const dy = pb.y - pa.y;
+          const len = Math.max(1, Math.hypot(dx, dy));
+          const nx = (-dy / len) * 3.5;
+          const ny = (dx / len) * 3.5;
+          for (const s of [0.25, 0.5, 0.75]) {
+            const sx = pa.x + dx * s;
+            const sy = pa.y + dy * s;
+            ctx.beginPath();
+            ctx.moveTo(sx - nx, sy - ny);
+            ctx.lineTo(sx + nx, sy + ny);
+            ctx.stroke();
+          }
+        }
+
         ctx.beginPath();
         for (let i = 0; i < builtLen; i++) {
           const pt = railPath[i];

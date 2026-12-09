@@ -11,7 +11,7 @@ const { langHrefs, initialDark = false } = Astro.props;
 const dict = getDict(Astro.currentLocale);
 const isZh = Astro.currentLocale === 'zh';
 const pathname = Astro.url.pathname;
-const isHome = pathname === '/' || pathname === '/zh/';
+const isHome = pathname === '/' || pathname === '/zh/' || pathname === '/zh';
 const isBlog =
   pathname === '/blog' ||
   pathname.startsWith('/blog/') ||
@@ -29,11 +29,17 @@ const contactHref = isHome ? '#contact' : `${root}/#contact`;
 
 <header
   data-header
-  class:list={['site-header fixed inset-x-0 top-0 z-50', initialDark && 'on-dark', isHome && 'in-hero']}
+  data-initial-dark={initialDark ? '1' : '0'}
+  style={isHome ? '--hero-shrink: 0;' : undefined}
+  class:list={[
+    'site-header fixed inset-x-0 top-0 z-50',
+    initialDark && 'on-dark',
+    isHome && 'has-hero in-hero',
+  ]}
 >
   <div class="nav-surface">
     <div class="container-cinema nav-inner">
-      <Brand />
+      <Brand invert={initialDark || isHome} />
 
       <nav class="hidden items-center gap-9 lg:flex" aria-label="Primary">
         {
@@ -112,6 +118,32 @@ const contactHref = isHome ? '#contact' : `${root}/#contact`;
   </div>
 </header>
 
+<!-- Pre-paint synchronous initial navbar state: eliminates FOUC / color jump on refresh -->
+<script is:inline>
+  (() => {
+    const h = document.querySelector('[data-header]');
+    if (!h) return;
+    const isHeroPage = h.classList.contains('has-hero');
+    const initialDark = h.getAttribute('data-initial-dark') === '1';
+    const sy = window.scrollY || 0;
+    if (isHeroPage) {
+      const vh = window.innerHeight || 900;
+      const trackH = vh * 3;
+      const scrollable = Math.max(1, trackH - vh);
+      const p = Math.min(1, Math.max(0, sy / scrollable));
+      const inHero = sy < trackH - 72;
+      const st = Math.min(1, Math.max(0, p / 0.86));
+      const eased = st * st * (3 - 2 * st);
+      h.style.setProperty('--hero-shrink', (inHero ? eased : 1).toFixed(4));
+      document.documentElement.style.setProperty('--hero-shrink', (inHero ? eased : 1).toFixed(4));
+      h.classList.toggle('in-hero', inHero);
+      h.classList.toggle('on-dark', !(inHero && p > 0.91));
+    } else {
+      h.classList.toggle('on-dark', initialDark && sy <= 260);
+    }
+  })();
+</script>
+
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const menu = document.querySelector<HTMLElement>('[data-menu]');
@@ -139,13 +171,15 @@ const contactHref = isHome ? '#contact' : `${root}/#contact`;
     });
   }
 
-  /* Adaptive Obsidian <-> Alabaster navbar polarity + pure transparent over Hero */
+  /* Adaptive Obsidian <-> Alabaster navbar polarity + scroll-linked Hero width contraction */
   const header = document.querySelector<HTMLElement>('[data-header]');
   if (header) {
     const heroTrack = document.querySelector<HTMLElement>('[data-opening-track]');
+    const brandMark = header.querySelector<HTMLElement>('.brand-mark');
     const darkBands = Array.from(
       document.querySelectorAll<HTMLElement>('[data-nav-theme="dark"]'),
     );
+    const initialDark = header.dataset.initialDark === '1';
     const navHeight = () => header.querySelector<HTMLElement>('.nav-inner')?.offsetHeight ?? 64;
 
     let ticking = false;
@@ -154,23 +188,59 @@ const contactHref = isHome ? '#contact' : `${root}/#contact`;
       const heroRect = heroTrack?.getBoundingClientRect();
       const inHero = heroRect ? heroRect.bottom > nh + 8 : false;
       header.classList.toggle('in-hero', inHero);
-      header.classList.toggle('is-scrolled', !inHero && window.scrollY > 24);
+
+      if (heroTrack && heroRect) {
+        const scrollable = Math.max(1, heroTrack.offsetHeight - window.innerHeight);
+        const heroP = Math.min(1, Math.max(0, -heroRect.top / scrollable));
+        const st = Math.min(1, Math.max(0, heroP / 0.86));
+        const eased = inHero ? st * st * (3 - 2 * st) : 1;
+        const val = eased.toFixed(4);
+        header.style.setProperty('--hero-shrink', val);
+        document.documentElement.style.setProperty('--hero-shrink', val);
+      }
+
       if (darkBands.length) {
         const probeY = nh * 0.5;
-        let onDark = darkBands.some((band) => {
-          const r = band.getBoundingClientRect();
-          return r.top <= probeY && r.bottom >= probeY;
-        });
-        /* Only while inside Hero's final 9% Alabaster shutter dissolve, flip nav text to ink */
+        let onDark: boolean;
+
+        /* Lock dark polarity at top (or negative rubber-band bounce) on dark-top pages */
+        if (window.scrollY <= 2 && initialDark) {
+          onDark = true;
+        } else {
+          onDark = darkBands.some((band) => {
+            const r = band.getBoundingClientRect();
+            return r.top <= probeY && r.bottom >= probeY;
+          });
+        }
+
         if (onDark && inHero && heroTrack && heroRect) {
           const scrollable = Math.max(1, heroTrack.offsetHeight - window.innerHeight);
           const heroP = -heroRect.top / scrollable;
           if (heroP > 0.91) onDark = false;
         }
+
         header.classList.toggle('on-dark', onDark);
+        brandMark?.classList.toggle('is-inverted', onDark);
       }
       ticking = false;
     };
+
+    window.addEventListener('gd:hero-progress', ((e: CustomEvent<number>) => {
+      if (!heroTrack) return;
+      const heroRect = heroTrack.getBoundingClientRect();
+      const inHero = heroRect.bottom > navHeight() + 8;
+      if (!inHero) return;
+      const scrollable = Math.max(1, heroTrack.offsetHeight - window.innerHeight);
+      const rawP = Math.min(1, Math.max(0, -heroRect.top / scrollable));
+      /* Ignore stale shader emission if it lags behind an instant/jump scroll */
+      const p = Math.abs(e.detail - rawP) < 0.08 ? e.detail : rawP;
+      const st = Math.min(1, Math.max(0, p / 0.86));
+      const eased = st * st * (3 - 2 * st);
+      const val = eased.toFixed(4);
+      header.style.setProperty('--hero-shrink', val);
+      document.documentElement.style.setProperty('--hero-shrink', val);
+    }) as EventListener);
+
     const onScroll = () => {
       if (!ticking) {
         ticking = true;
@@ -180,6 +250,13 @@ const contactHref = isHome ? '#contact' : `${root}/#contact`;
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
     sync();
+
+    /* Enable smooth background/border transitions only AFTER initial paint settles */
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        header.classList.add('nav-transitions-ready');
+      });
+    });
   }
 </script>
 
@@ -189,42 +266,39 @@ const contactHref = isHome ? '#contact' : `${root}/#contact`;
     --nav-muted: var(--color-muted);
     --nav-accent: var(--color-primary);
     --nav-border: var(--color-rule);
+    --hero-shrink: 1;
   }
 
+  /* Consistent frosted semi-transparent alabaster surface (zero jump on scroll/refresh) */
   .nav-surface {
-    background: color-mix(in oklab, var(--color-paper) 74%, transparent);
-    border-bottom: 1px solid transparent;
+    background: color-mix(in oklab, var(--color-paper) 82%, transparent);
+    border-bottom: 1px solid var(--color-rule);
     backdrop-filter: blur(20px) saturate(1.25);
     -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  }
+
+  .site-header.nav-transitions-ready .nav-surface {
     transition:
       background-color 0.35s var(--ease-cinema),
       border-color 0.35s var(--ease-cinema);
   }
 
-  .site-header.is-scrolled .nav-surface {
-    background: color-mix(in oklab, var(--color-paper) 90%, transparent);
-    border-bottom-color: var(--color-rule);
+  .site-header.on-dark {
+    --nav-ink: #ffffff;
+    --nav-muted: rgba(244, 246, 243, 0.8);
+    --nav-accent: var(--color-signal);
+    --nav-border: rgba(244, 246, 243, 0.24);
   }
 
-  .site-header.on-dark {
-    --nav-ink: var(--color-obsidian-ink);
-    --nav-muted: var(--color-obsidian-muted);
-    --nav-accent: var(--color-signal);
-    --nav-border: var(--color-obsidian-rule);
-  }
-  .site-header.on-dark .nav-surface {
-    background: transparent;
-    border-bottom-color: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-  .site-header.on-dark.is-scrolled .nav-surface {
-    background: color-mix(in oklab, var(--color-obsidian) 78%, transparent);
+  /* Consistent frosted semi-transparent obsidian surface on non-hero dark sections */
+  .site-header.on-dark:not(.in-hero) .nav-surface {
+    background: color-mix(in oklab, var(--color-obsidian) 76%, transparent);
     border-bottom-color: var(--color-obsidian-rule);
     backdrop-filter: blur(20px) saturate(1.25);
     -webkit-backdrop-filter: blur(20px) saturate(1.25);
   }
-  /* Strictly zero fill, zero tint, zero blur while scrolling anywhere inside the Hero */
+
+  /* Strictly zero fill, zero tint, zero blur while anywhere inside the Hero */
   .site-header.in-hero .nav-surface {
     background: transparent;
     border-bottom-color: transparent;
@@ -233,10 +307,10 @@ const contactHref = isHome ? '#contact' : `${root}/#contact`;
   }
 
   .site-header.on-dark :global(.brand-mark) {
-    color: var(--color-obsidian-ink);
+    color: #ffffff;
   }
   .site-header.on-dark :global(.brand-wordmark) {
-    filter: invert(1) brightness(1.06);
+    filter: brightness(0) invert(1);
   }
 
   .nav-inner {
@@ -244,6 +318,20 @@ const contactHref = isHome ? '#contact' : `${root}/#contact`;
     align-items: center;
     justify-content: space-between;
     height: 64px;
+  }
+
+  /* Index Hero panoramic width (--hero-shrink: 0) -> contracts smoothly from pixel 0 to .container-cinema (1320px, --hero-shrink: 1) */
+  .site-header.has-hero .nav-inner {
+    --nav-wide: min(1760px, 100vw);
+    --nav-settled: min(1320px, 100vw);
+    max-width: calc(
+      var(--nav-wide) - (var(--nav-wide) - var(--nav-settled)) * var(--hero-shrink, 0)
+    );
+    padding-inline: calc(
+      clamp(1.25rem, 4.5vw, 4rem) -
+        (clamp(1.25rem, 4.5vw, 4rem) - clamp(1rem, 2vw, 1.75rem)) * (1 - var(--hero-shrink, 0))
+    );
+    height: calc(64px + 12px * (1 - var(--hero-shrink, 0)));
   }
 
   .nav-link {

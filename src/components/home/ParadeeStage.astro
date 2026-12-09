@@ -612,29 +612,32 @@ const cells = Array.from({ length: 130 }, (_, i) => i);
       const step = sw / bars;
       const totalMs = current.segments.reduce((acc, s) => acc + s.ms, 0);
 
-      /* Build language-colored continuous acoustic envelope across segments */
+      /* Build realistic spoken prosodic envelope across segments (natural syllabic rises & pauses) */
       for (let i = 0; i < bars; i++) {
         const u = i / bars;
-        /* Determine which segment this column belongs to */
         let acc = 0;
         let segLang: 'zh' | 'en' = 'zh';
+        let localU = 0;
         for (const s of current.segments) {
-          acc += s.ms / totalMs;
-          if (u <= acc) {
+          const span = s.ms / totalMs;
+          if (u <= acc + span) {
             segLang = s.lang;
+            localU = (u - acc) / Math.max(0.01, span);
             break;
           }
+          acc += span;
         }
 
+        const syllableBell = Math.pow(Math.sin(localU * Math.PI), 0.72);
         const passed = u <= playProgress;
         const nearHead = Math.exp(-Math.pow((u - playProgress) * 14, 2));
-        const formant =
-          Math.sin(u * 26 + phase * (passed ? 1.4 : 0.3)) * 0.35 +
-          Math.sin(u * 53 - phase * 0.9) * 0.25 +
-          Math.cos(u * 13 + 1.2) * 0.4;
+        const harmonic =
+          0.55 +
+          0.25 * Math.sin(u * 41 + phase * (passed ? 1.5 : 0.25)) +
+          0.2 * Math.cos(u * 83 - phase * 1.1);
         const amp = Math.max(
-          5,
-          (sh * 0.36) * (0.35 + 0.65 * Math.abs(formant)) * (passed ? 0.58 + nearHead * 0.65 : 0.26),
+          4,
+          sh * 0.42 * (0.2 + 0.8 * syllableBell * harmonic) * (passed ? 0.6 + nearHead * 0.65 : 0.28),
         );
 
         const x = i * step + step * 0.5;

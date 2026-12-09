@@ -35,7 +35,7 @@ export const en: Dict = {
       line1: 'Smart is everywhere.',
       line2Prefix: 'Grace',
       line2Accent: 'isn’t.',
-      sub: 'Software that speaks, reacts, and remembers — without making a scene.',
+      sub: 'Software that speaks, reacts, remembers, and explores — without making a scene.',
       cue: 'Scroll',
       beats: [
         {

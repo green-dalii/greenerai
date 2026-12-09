@@ -16,10 +16,12 @@ const o = dict.site.opening;
     <!-- Direction A: Full-Bleed GLSL Fluted-Glass Optical Refraction & Weight-to-Pixel Field -->
     <canvas class="opening-canvas" data-optical-field aria-hidden="true"></canvas>
 
-    <!-- Ultra-clean architectural hairline reticle -->
+    <!-- Architectural hairline reticle synced to Hero fluted-glass & navbar contraction -->
     <div class="optical-hairlines" aria-hidden="true">
-      <span class="hairline-v left-[clamp(1.25rem,4.5vw,4rem)]"></span>
-      <span class="hairline-v right-[clamp(1.25rem,4.5vw,4rem)]"></span>
+      <div class="reticle-frame">
+        <span class="hairline-v hairline-l"></span>
+        <span class="hairline-v hairline-r"></span>
+      </div>
     </div>
 
     <!-- Frame 0: Monumental Opening Title -->
@@ -236,12 +238,18 @@ const o = dict.site.opening;
             float lensPull = exp(-distM * distM * 5.5);
             vec2 refracted = p - dm * lensPull * 0.09;
 
-            /* Architectural vertical fluted glass ribs — soft, sculptural, photographic */
-            float ribCount = mix(22.0, 34.0, prog);
+            /* Architectural vertical fluted glass ribs — contract subtly as viewer scrolls */
+            float ribCount = mix(20.0, 36.0, prog);
             float ribPhase = fract(refracted.x * ribCount * 0.5) - 0.5;
             float ribSlope = sin(ribPhase * 6.2831853);
             float ribCurve = 0.5 + 0.5 * cos(ribPhase * 6.2831853);
             float ribEdge = pow(ribCurve, 2.6);
+
+            /* Contracting architectural glass aperture vignette synced with navbar contraction */
+            float apertureHalf = mix(0.98, 0.72, smoothstep(0.0, 0.88, prog)) * aspect * 0.52;
+            float edgeDist = abs(p.x) - apertureHalf;
+            float apertureShade = 1.0 - smoothstep(-0.08, 0.14, edgeDist) * 0.58 * smoothstep(0.02, 0.45, prog);
+            float apertureRim = exp(-pow(abs(edgeDist) * 28.0, 2.0)) * smoothstep(0.02, 0.35, prog);
 
             /* Offset sampling coordinates through fluted glass refraction */
             vec2 glassP = refracted + vec2(ribSlope * 0.028, ribSlope * 0.01);
@@ -297,9 +305,10 @@ const o = dict.site.opening;
             float textShield = mix(0.26, 1.0, smoothstep(0.14, 0.62, centerDist));
             col *= textShield;
 
-            /* Soft peripheral vignette */
+            /* Soft peripheral vignette & contracting glass aperture */
             float vig = smoothstep(1.45, 0.28, length(p * vec2(0.82, 1.02)));
-            col *= (0.48 + 0.52 * vig);
+            col *= (0.48 + 0.52 * vig) * apertureShade;
+            col += vec3(0.08, 0.38, 0.26) * apertureRim * 0.22;
 
             /* Analog 35mm fine photographic film grain (eliminates banding) */
             float grain = (hash21(gl_FragCoord.xy + fract(uTime) * 100.0) - 0.5) * 0.024;
@@ -335,13 +344,14 @@ const o = dict.site.opening;
         if (!inView && Math.abs(targetP - smoothP) < 0.001) return;
 
         const diff = targetP - smoothP;
-        if (reduced || Math.abs(diff) > 0.22) smoothP = targetP;
+        if (reduced || Math.abs(diff) > 0.14) smoothP = targetP;
         else smoothP += diff * (1 - Math.exp(-dt * 14));
 
         sMouseX += (mouseX - sMouseX) * (1 - Math.exp(-dt * 7));
         sMouseY += (mouseY - sMouseY) * (1 - Math.exp(-dt * 7));
 
         syncTypography(smoothP);
+        window.dispatchEvent(new CustomEvent('gd:hero-progress', { detail: smoothP }));
 
         uniforms.uTime.value = reduced ? 0 : (now - startMs) * 0.001;
         uniforms.uProgress.value = smoothP;
@@ -402,6 +412,19 @@ const o = dict.site.opening;
     inset: 0;
     z-index: 2;
     pointer-events: none;
+    display: flex;
+    justify-content: center;
+  }
+  .reticle-frame {
+    --ret-wide: min(1760px, 100vw);
+    --ret-settled: min(1320px, 100vw);
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: calc(
+      var(--ret-wide) - (var(--ret-wide) - var(--ret-settled)) * var(--hero-shrink, 0)
+    );
+    margin-inline: auto;
   }
   .hairline-v {
     position: absolute;
@@ -411,9 +434,21 @@ const o = dict.site.opening;
     background: linear-gradient(
       180deg,
       transparent 0%,
-      rgba(244, 246, 243, 0.06) 22%,
-      rgba(244, 246, 243, 0.06) 78%,
+      rgba(244, 246, 243, 0.08) 22%,
+      rgba(244, 246, 243, 0.08) 78%,
       transparent 100%
+    );
+  }
+  .hairline-l {
+    left: calc(
+      clamp(1.25rem, 4.5vw, 4rem) -
+        (clamp(1.25rem, 4.5vw, 4rem) - clamp(1rem, 2vw, 1.75rem)) * (1 - var(--hero-shrink, 0))
+    );
+  }
+  .hairline-r {
+    right: calc(
+      clamp(1.25rem, 4.5vw, 4rem) -
+        (clamp(1.25rem, 4.5vw, 4rem) - clamp(1rem, 2vw, 1.75rem)) * (1 - var(--hero-shrink, 0))
     );
   }
 
