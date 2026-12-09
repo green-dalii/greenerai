@@ -2,15 +2,17 @@
 import Base from '../layouts/Base.astro';
 import OpeningStage from '../components/home/OpeningStage.astro';
 import ParadeeStage from '../components/home/ParadeeStage.astro';
-import ToolsSpread from '../components/home/ToolsSpread.astro';
-import SimulationStage from '../components/home/SimulationStage.astro';
-import StudioAndFinale from '../components/home/StudioAndFinale.astro';
+import RouterStage from '../components/home/RouterStage.astro';
+import WikiStage from '../components/home/WikiStage.astro';
+import SimStage from '../components/home/SimStage.astro';
+import StudioFinale from '../components/home/StudioFinale.astro';
 ---
 
 <Base alternates={{ en: '/', zh: '/zh/' }} langHrefs={{ en: '/', zh: '/zh/' }} initialDarkNav>
   <OpeningStage />
   <ParadeeStage />
-  <ToolsSpread />
-  <SimulationStage />
-  <StudioAndFinale />
+  <RouterStage />
+  <WikiStage />
+  <SimStage />
+  <StudioFinale />
 </Base>

@@ -1,37 +1,33 @@
 export type Locale = 'en' | 'zh';
 
-export interface ParadeeSample {
+export interface ParadeePhrase {
   id: string;
+  key: string;
   label: string;
-  text: string;
   subline: string;
-  segments: { text: string; lang: 'zh' | 'en' }[];
+  segments: { text: string; lang: 'zh' | 'en'; ms: number }[];
   computeMs: number;
   audioSec: number;
   metric: string;
 }
 
-export interface RouterScenario {
+export interface RouterTask {
   id: string;
+  tag: string;
   label: string;
   prompt: string;
-  pFast: number;
-  forceFailover?: boolean;
-  fastNote: string;
-  strongNote: string;
-  failoverNote: string;
+  route: 'fast' | 'strong' | 'failover';
+  latency: string;
+  verdict: string;
 }
 
-export interface WikiClaim {
+export interface WikiNote {
   id: string;
-  text: string;
-  lineNum: string;
-}
-
-export interface WikiLine {
-  num: string;
-  text: string;
-  claimId?: string;
+  file: string;
+  line: string;
+  snippet: string;
+  claim: string;
+  topic: string;
 }
 
 export interface TtdRun {
@@ -59,24 +55,21 @@ export interface Dict {
   brand: { homeHref: string };
   langSwitch: { label: string };
   nav: {
-    voice: string;
-    tools: string;
-    sim: string;
+    work: string;
     studio: string;
-    blog: string;
+    essays: string;
     contact: string;
     menuLabel: string;
   };
 
-  film: {
-    /* Movement I: Scroll-scrubbed Obsidian Opening */
+  site: {
     opening: {
       eyebrow: string;
       line1: string;
       line2Prefix: string;
       line2Accent: string;
       sub: string;
-      scrollCue: string;
+      cue: string;
       beats: {
         kicker: string;
         headline: string;
@@ -85,127 +78,97 @@ export interface Dict {
       }[];
     };
 
-    /* Movement II: Paradee-zh — Scroll-scrubbed Compression + Acoustic Instrument */
     paradee: {
-      chapter: string;
-      eyebrow: string;
+      index: string;
+      kicker: string;
       headline: string;
-      headlineAccent: string;
+      accent: string;
       story: string;
-      compression: {
-        fromLabel: string;
-        fromValue: string;
-        fromMeta: string;
-        toLabel: string;
-        toValue: string;
-        toMeta: string;
-        ratioNote: string;
-      };
-      instrument: {
-        eyebrow: string;
-        runBtn: string;
-        runningBtn: string;
-        computeLabel: string;
-        audioLabel: string;
-        vocabLabel: string;
-        samples: ParadeeSample[];
-      };
+      scaleFrom: { num: string; unit: string; caption: string };
+      scaleTo: { num: string; unit: string; caption: string };
+      scaleFootnote: string;
+      deckLabel: string;
+      playBtn: string;
+      playingBtn: string;
+      computeLabel: string;
+      speechLabel: string;
+      phrases: ParadeePhrase[];
       honesty: string;
-      links: {
-        demo: string;
-        github: string;
-        hf: string;
-      };
+      links: { demo: string; github: string; hf: string };
     };
 
-    /* Movement III: Tools Spread — Shift-Router & Karpathy LLM Wiki */
-    tools: {
-      chapter: string;
-      introLead: string;
-      introSub: string;
-      router: {
-        eyebrow: string;
-        name: string;
-        headline: string;
-        story: string;
-        statLine: string;
-        scenarioLabel: string;
-        thresholdLabel: string;
-        probLabel: string;
-        routeFast: string;
-        routeStrong: string;
-        routeFailover: string;
-        scenarios: RouterScenario[];
-        siteCta: string;
-        npmCta: string;
-      };
-      wiki: {
-        eyebrow: string;
-        name: string;
-        headline: string;
-        story: string;
-        statLine: string;
-        hint: string;
-        synthTitle: string;
-        vaultTitle: string;
-        claims: WikiClaim[];
-        vaultLines: WikiLine[];
-        siteCta: string;
-        githubCta: string;
-      };
-    };
-
-    /* Movement IV: OpenTTD — Darkroom Simulation & Statistical Power Explorer */
-    sim: {
-      chapter: string;
-      eyebrow: string;
+    router: {
+      index: string;
+      kicker: string;
       headline: string;
-      headlineAccent: string;
+      accent: string;
       story: string;
-      runsTitle: string;
-      runsSub: string;
-      runs: TtdRun[];
-      power: {
-        eyebrow: string;
-        title: string;
-        body: string;
-        sliderLabel: string;
-        pairsUnit: string;
-        tokensLabel: string;
-        powerLabel: string;
-        verdictNoise: string;
-        verdictWeak: string;
-        verdictReal: string;
-        marker5v5: string;
-        markerOurs: string;
-        markerNeeded: string;
-      };
+      stats: string;
+      triggerLabel: string;
+      randomBtn: string;
+      laneFast: string;
+      laneStrong: string;
+      laneFailover: string;
+      prismLabel: string;
+      tasks: RouterTask[];
+      siteCta: string;
+      npmCta: string;
+    };
+
+    wiki: {
+      index: string;
+      kicker: string;
+      headline: string;
+      accent: string;
+      story: string;
+      stats: string;
+      promptHint: string;
+      synthHeader: string;
+      vaultHeader: string;
+      notes: WikiNote[];
+      siteCta: string;
       githubCta: string;
     };
 
-    /* Movement V: One House, Two Hands + Essays + Final Door */
-    studio: {
-      chapter: string;
-      eyebrow: string;
+    sim: {
+      index: string;
+      kicker: string;
       headline: string;
-      headlineAccent: string;
-      lead: string;
-      body: string;
-      engTitle: string;
-      engDomain: string;
-      engBody: string;
-      designTitle: string;
-      designDomain: string;
-      designHref: string;
-      designBody: string;
+      accent: string;
+      story: string;
+      runsLabel: string;
+      runs: TtdRun[];
+      simKicker: string;
+      simTitle: string;
+      simSub: string;
+      rollBtn: string;
+      historyLabel: string;
+      pairPrefix: string;
+      verdictWin: string;
+      verdictLose: string;
+      verdictFlat: string;
+      realityPunchline: string;
+      githubCta: string;
+    };
+
+    studio: {
+      kicker: string;
+      headline: string;
+      accent: string;
+      p1: string;
+      p2: string;
+      engLabel: string;
+      engDesc: string;
+      designLabel: string;
+      designDesc: string;
       designCta: string;
-      notesEyebrow: string;
-      notesHeading: string;
-      notesAll: string;
+      essaysKicker: string;
+      essaysHeading: string;
+      essaysAll: string;
     };
 
     finale: {
-      eyebrow: string;
+      kicker: string;
       line1: string;
       line2Accent: string;
       sub: string;
@@ -213,7 +176,7 @@ export interface Dict {
       copyBtn: string;
       copiedBtn: string;
       mailBtn: string;
-      quietNote: string;
+      footnote: string;
     };
   };
 

@@ -1,0 +1,422 @@
+---
+import { getDict } from '../../i18n';
+
+const dict = getDict(Astro.currentLocale);
+const isZh = Astro.currentLocale === 'zh';
+const s = dict.site.sim;
+---
+
+<section class="sim-stage stage-obsidian" data-nav-theme="dark" data-sim-stage>
+  <!-- Full-Bleed Nocturnal Carved-Slate Topographic Backdrop -->
+  <div class="sim-backdrop" aria-hidden="true">
+    <img
+      src="/images/openttd-topography.jpg"
+      alt=""
+      loading="lazy"
+      decoding="async"
+      class="sim-topo-img"
+      data-sim-parallax
+    />
+    <div class="sim-fade-top"></div>
+    <div class="sim-fade-bottom"></div>
+  </div>
+
+  <div class="container-cinema relative z-10 py-28 md:py-40">
+    <!-- Monumental Editorial Header -->
+    <div class="max-w-[56rem]" data-reveal>
+      <div class="flex items-center gap-3.5">
+        <span class="font-mono text-xs text-[var(--color-obsidian-muted)]">{s.index}</span>
+        <span class="h-px w-8 bg-white/15" aria-hidden="true"></span>
+        <span class="kicker text-[var(--color-signal)]">{s.kicker}</span>
+      </div>
+
+      <h2 class="cinema-h2 mt-6 text-[var(--color-obsidian-ink)]">
+        <span class="block">{s.headline}</span>
+        <em class="accent-em block">{s.accent}</em>
+      </h2>
+
+      <p class="mt-7 max-w-[40rem] text-base leading-relaxed text-[var(--color-obsidian-muted)] sm:text-[1.08rem]">
+        {s.story}
+      </p>
+
+      <div class="mt-8">
+        <a
+          href="https://github.com/green-dalii/openttd-agent"
+          target="_blank"
+          rel="noreferrer"
+          class="link-editorial text-[var(--color-signal)]"
+        >
+          {s.githubCta} <span class="arrow">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Open Architectural Split (NO boxed cards — glass-etched hairlines on darkroom canvas) -->
+    <div
+      class="mt-20 grid grid-cols-1 gap-14 border-t border-white/12 pt-14 lg:grid-cols-12 lg:gap-16"
+    >
+      <!-- Left: Verified Autonomous Freight Runs -->
+      <div class="lg:col-span-5" data-reveal>
+        <span class="mono-label text-[var(--color-signal)]">{s.runsLabel}</span>
+
+        <div class="mt-8 flex flex-col gap-7">
+          {
+            s.runs.map((run) => (
+              <div>
+                <div class="flex items-baseline justify-between gap-3">
+                  <span class="text-sm font-medium text-[var(--color-obsidian-ink)]">
+                    {run.label}
+                  </span>
+                  <span class="font-mono text-lg font-medium text-[var(--color-signal)] num-tab">
+                    {run.profitPerDay}
+                  </span>
+                </div>
+                <div class="freight-track mt-2.5">
+                  <div class="freight-fill" style={`width: ${run.pct}%`} />
+                </div>
+                <span class="mt-1.5 block font-mono text-[0.72rem] text-[var(--color-obsidian-muted)]">
+                  {run.detail}
+                </span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Right: THE 5v5 COIN-FLIP BENCHMARK SIMULATOR -->
+      <div
+        class="lg:col-span-7 lg:border-l lg:border-white/12 lg:pl-14"
+        data-sim-roller
+        data-reveal
+      >
+        <span class="mono-label text-[var(--color-amber)]">{s.simKicker}</span>
+        <h3 class="cinema-h3 mt-3 text-[var(--color-obsidian-ink)]">{s.simTitle}</h3>
+        <p class="mt-3 max-w-[38rem] text-sm leading-relaxed text-[var(--color-obsidian-muted)]">
+          {s.simSub}
+        </p>
+
+        <!-- Primary Roll Readout + Trigger -->
+        <div class="mt-8 flex flex-wrap items-end justify-between gap-6 border-y border-white/12 py-6">
+          <div>
+            <span class="mono-label text-[var(--color-obsidian-muted)]">5v5 MEAN DELTA</span>
+            <div
+              class="mt-1 font-display text-[clamp(3rem,6vw,4.6rem)] leading-none tracking-tight text-[var(--color-signal)] num-tab"
+              data-roll-mean
+            >
+              +29.4%
+            </div>
+            <p class="mt-2 text-sm font-medium text-[var(--color-obsidian-ink)]" data-roll-verdict>
+              {s.verdictWin}
+            </p>
+          </div>
+
+          <button type="button" class="roll-trigger" data-roll-btn>
+            <span class="roll-die" aria-hidden="true">↻</span>
+            <span>{s.rollBtn}</span>
+          </button>
+        </div>
+
+        <!-- 5 Individual Pair Match Cells -->
+        <div class="mt-6 grid grid-cols-5 gap-2.5" data-roll-pairs>
+          {
+            [1, 2, 3, 4, 5].map((n) => (
+              <div class="pair-cell" data-pair-cell={String(n - 1)}>
+                <span class="pair-idx">
+                  {isZh ? `${s.pairPrefix}${n}对` : `${s.pairPrefix} ${n}`}
+                </span>
+                <span class="pair-val num-tab" data-pair-val>
+                  —
+                </span>
+              </div>
+            ))
+          }
+        </div>
+
+        <!-- Roll History Strip showing wild swings -->
+        <div class="mt-6 flex flex-wrap items-center gap-2.5">
+          <span class="mono-label text-[var(--color-obsidian-muted)]/75">{s.historyLabel}:</span>
+          <div class="flex flex-wrap gap-2" data-roll-history></div>
+        </div>
+
+        <!-- Sober Punchline -->
+        <p class="mt-7 border-l-2 border-[var(--color-signal)]/60 pl-4 text-sm leading-relaxed text-[var(--color-obsidian-muted)]">
+          {s.realityPunchline}
+        </p>
+
+        <script
+          is:inline
+          type="application/json"
+          data-roll-copy
+          set:html={JSON.stringify({
+            win: s.verdictWin,
+            lose: s.verdictLose,
+            flat: s.verdictFlat,
+          })}
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* Subtle scroll parallax on the darkroom slate topography */
+  const simStage = document.querySelector<HTMLElement>('[data-sim-stage]');
+  const topo = document.querySelector<HTMLElement>('[data-sim-parallax]');
+  if (simStage && topo && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false;
+    const sync = () => {
+      const r = simStage.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (r.bottom > 0 && r.top < vh) {
+        const ratio = (vh - r.top) / (vh + r.height);
+        const shift = (ratio - 0.5) * 75;
+        topo.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.08)`;
+      }
+      ticking = false;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(sync);
+        }
+      },
+      { passive: true },
+    );
+    sync();
+  }
+
+  /* 5v5 Monte Carlo Benchmark Simulator (Box-Muller N(mu=+20%, sigma=112%)) */
+  const roller = document.querySelector<HTMLElement>('[data-sim-roller]');
+  if (roller) {
+    const meanEl = roller.querySelector<HTMLElement>('[data-roll-mean]');
+    const verdictEl = roller.querySelector<HTMLElement>('[data-roll-verdict]');
+    const rollBtn = roller.querySelector<HTMLButtonElement>('[data-roll-btn]');
+    const cells = Array.from(roller.querySelectorAll<HTMLElement>('[data-pair-cell]'));
+    const historyEl = roller.querySelector<HTMLElement>('[data-roll-history]');
+    const copyRaw = roller.querySelector<HTMLScriptElement>('[data-roll-copy]')?.textContent;
+    const copy = copyRaw ? JSON.parse(copyRaw) : { win: '', lose: '', flat: '' };
+
+    const randNormal = () => {
+      const u1 = Math.max(1e-7, Math.random());
+      const u2 = Math.random();
+      return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+    };
+
+    const sampleFive = () =>
+      Array.from({ length: 5 }, () => {
+        /* Authentic paired delta at true lift +20% and CV = 1.12 (112% std dev) */
+        const val = 20 + randNormal() * 112;
+        return Math.max(-160, Math.min(220, val));
+      });
+
+    const history: number[] = [];
+    let lastBucket: 'win' | 'lose' | 'flat' | null = null;
+    let rollCount = 0;
+
+    const bucketOf = (m: number): 'win' | 'lose' | 'flat' =>
+      m >= 12 ? 'win' : m <= -8 ? 'lose' : 'flat';
+
+    const formatPct = (v: number) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%`;
+
+    const runRoll = (animate = true) => {
+      rollCount++;
+      let pairs = sampleFive();
+      let mean = pairs.reduce((a, b) => a + b, 0) / 5;
+
+      /* On the first 3 clicks, resample naturally from the same CV=1.12 distribution
+         if it lands in the exact same bucket so the visitor experiences real swing contrast quickly */
+      if (rollCount <= 4 && lastBucket) {
+        for (let tries = 0; tries < 14 && bucketOf(mean) === lastBucket; tries++) {
+          pairs = sampleFive();
+          mean = pairs.reduce((a, b) => a + b, 0) / 5;
+        }
+      }
+
+      const bucket = bucketOf(mean);
+      lastBucket = bucket;
+
+      cells.forEach((cell, idx) => {
+        const valEl = cell.querySelector<HTMLElement>('[data-pair-val]');
+        const v = pairs[idx];
+        const apply = () => {
+          cell.classList.remove('is-pos', 'is-neg');
+          cell.classList.add(v >= 0 ? 'is-pos' : 'is-neg');
+          if (valEl) valEl.textContent = `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(0)}%`;
+        };
+        if (animate) window.setTimeout(apply, idx * 45);
+        else apply();
+      });
+
+      const showResult = () => {
+        if (meanEl) {
+          meanEl.textContent = formatPct(mean);
+          meanEl.style.color =
+            bucket === 'win' ? '#34d399' : bucket === 'lose' ? '#f87171' : '#d4dbd6';
+        }
+        if (verdictEl) {
+          verdictEl.textContent =
+            bucket === 'win' ? copy.win : bucket === 'lose' ? copy.lose : copy.flat;
+        }
+
+        history.unshift(mean);
+        if (history.length > 7) history.pop();
+        if (historyEl) {
+          historyEl.innerHTML = '';
+          history.forEach((hVal) => {
+            const b = bucketOf(hVal);
+            const span = document.createElement('span');
+            span.className = `hist-pill hist-${b} num-tab`;
+            span.textContent = formatPct(hVal);
+            historyEl.appendChild(span);
+          });
+        }
+      };
+
+      if (animate) window.setTimeout(showResult, 180);
+      else showResult();
+    };
+
+    rollBtn?.addEventListener('click', () => {
+      rollBtn.classList.add('is-spinning');
+      window.setTimeout(() => rollBtn.classList.remove('is-spinning'), 320);
+      runRoll(true);
+    });
+
+    /* Initial seeded display (no animation delay) */
+    runRoll(false);
+  }
+</script>
+
+<style>
+  .sim-stage {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sim-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .sim-topo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 44%;
+    opacity: 0.44;
+    transform: scale(1.06);
+    will-change: transform;
+  }
+
+  .sim-fade-top {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 36%;
+    background: linear-gradient(180deg, #060807 0%, rgba(6, 8, 7, 0.55) 55%, transparent 100%);
+  }
+
+  .sim-fade-bottom {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 44%;
+    background: linear-gradient(0deg, #060807 0%, rgba(6, 8, 7, 0.78) 55%, transparent 100%);
+  }
+
+  .freight-track {
+    height: 3px;
+    background: rgba(244, 246, 243, 0.12);
+    overflow: hidden;
+  }
+  .freight-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #047857, #34d399);
+    box-shadow: 0 0 12px rgba(52, 211, 153, 0.55);
+  }
+
+  .roll-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.55rem;
+    background: var(--color-obsidian-ink);
+    color: var(--color-obsidian);
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 0;
+    cursor: pointer;
+    transition: all 0.22s var(--ease-cinema);
+  }
+  .roll-trigger:hover {
+    background: var(--color-signal);
+    color: #04130c;
+    transform: translateY(-1px);
+  }
+  .roll-die {
+    display: inline-block;
+    font-size: 1rem;
+    transition: transform 0.3s var(--ease-cinema);
+  }
+  .roll-trigger.is-spinning .roll-die {
+    transform: rotate(360deg);
+  }
+
+  .pair-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.75rem 0.65rem;
+    background: rgba(6, 8, 7, 0.68);
+    border: 1px solid rgba(244, 246, 243, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: border-color 0.25s ease;
+  }
+  .pair-cell.is-pos {
+    border-color: rgba(52, 211, 153, 0.38);
+  }
+  .pair-cell.is-neg {
+    border-color: rgba(248, 113, 113, 0.38);
+  }
+  .pair-idx {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: var(--color-obsidian-muted);
+    letter-spacing: 0.06em;
+  }
+  .pair-val {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--color-obsidian-ink);
+  }
+  .pair-cell.is-pos .pair-val {
+    color: var(--color-signal);
+  }
+  .pair-cell.is-neg .pair-val {
+    color: #f87171;
+  }
+
+  :global(.hist-pill) {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid rgba(244, 246, 243, 0.14);
+    background: rgba(6, 8, 7, 0.6);
+  }
+  :global(.hist-win) {
+    color: #34d399;
+    border-color: rgba(52, 211, 153, 0.35);
+  }
+  :global(.hist-lose) {
+    color: #f87171;
+    border-color: rgba(248, 113, 113, 0.35);
+  }
+  :global(.hist-flat) {
+    color: #cbd5d0;
+  }
+</style>

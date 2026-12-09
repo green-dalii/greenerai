@@ -1,0 +1,281 @@
+---
+import { getDict } from '../../i18n';
+
+const dict = getDict(Astro.currentLocale);
+const w = dict.site.wiki;
+---
+
+<section class="wiki-stage stage-alabaster pb-28 pt-10 md:pb-40 md:pt-16">
+  <div class="container-cinema">
+    <div class="border-t border-[var(--color-rule)] pt-16 md:pt-24">
+      <!-- Editorial Header -->
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7" data-reveal>
+          <div class="flex items-center gap-3.5">
+            <span class="font-mono text-xs text-[var(--color-muted)]">{w.index}</span>
+            <span class="h-px w-8 bg-[var(--color-rule)]" aria-hidden="true"></span>
+            <span class="kicker text-[var(--color-primary)]">{w.kicker}</span>
+          </div>
+
+          <h2 class="cinema-h2 mt-6 text-[var(--color-ink)]">
+            {w.headline}{' '}
+            <em class="accent-em">{w.accent}</em>
+          </h2>
+        </div>
+
+        <div class="lg:col-span-5" data-reveal>
+          <p class="text-base leading-relaxed text-[var(--color-muted)] sm:text-[1.05rem]">
+            {w.story}
+          </p>
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-rule)] pt-4">
+            <span class="font-mono text-[0.72rem] text-[var(--color-ink-2)]">{w.stats}</span>
+            <div class="flex items-center gap-5">
+              <a
+                href="https://llmwiki.greenerai.top"
+                target="_blank"
+                rel="noreferrer"
+                class="link-editorial text-[var(--color-primary)]"
+              >
+                {w.siteCta} <span class="arrow">↗</span>
+              </a>
+              <a
+                href="https://github.com/GD4AI/obsidian-llm-wiki"
+                target="_blank"
+                rel="noreferrer"
+                class="link-editorial text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+              >
+                {w.githubCta} <span class="arrow">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Open Editorial Manuscript Reading Table (Zero rounded card wrapper) -->
+      <div class="wiki-table mt-16 md:mt-20" data-wiki-table data-reveal>
+        <svg class="wiki-beam-svg hidden lg:block" data-wiki-svg aria-hidden="true">
+          <path class="beam-halo" data-beam-halo d=""></path>
+          <path class="beam-line" data-beam-line d=""></path>
+          <circle class="beam-dot" data-beam-a r="3.5" cx="-10" cy="-10"></circle>
+          <circle class="beam-dot" data-beam-b r="3.5" cx="-10" cy="-10"></circle>
+        </svg>
+
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <!-- Left: Flowing Editorial Prose where sentences are live optical anchors -->
+          <div class="lg:col-span-6">
+            <div class="flex items-center justify-between border-b border-[var(--color-ink)] pb-3">
+              <span class="mono-label text-[var(--color-ink)]">{w.synthHeader}</span>
+              <span class="text-xs text-[var(--color-muted)]">{w.promptHint}</span>
+            </div>
+
+            <div class="mt-8 flex flex-col divide-y divide-[var(--color-rule)]">
+              {
+                w.notes.map((n, idx) => (
+                  <button
+                    type="button"
+                    class:list={['prose-clause', idx === 0 && 'is-active']}
+                    data-wiki-claim={n.id}
+                  >
+                    <span class="clause-topic">{n.topic}</span>
+                    <span class="clause-body">{n.claim}</span>
+                    <span class="clause-ref num-tab">
+                      {n.file}:{n.line}
+                    </span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- Right: Raw Obsidian Vault Manuscript Slips -->
+          <div class="lg:col-span-6">
+            <div class="flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
+              <span class="mono-label text-[var(--color-muted)]">{w.vaultHeader}</span>
+              <span class="font-mono text-[0.7rem] text-[var(--color-primary)]">
+                100% local Markdown
+              </span>
+            </div>
+
+            <div class="mt-8 flex flex-col gap-4">
+              {
+                w.notes.map((n, idx) => (
+                  <div
+                    class:list={['vault-slip', idx === 0 && 'is-active']}
+                    data-wiki-slip={n.id}
+                  >
+                    <div class="flex items-center justify-between gap-3 border-b border-current/10 pb-2.5 font-mono text-[0.7rem]">
+                      <span class="slip-file">{n.file}</span>
+                      <span class="slip-line num-tab">{n.line}</span>
+                    </div>
+                    <p class="mt-3 font-mono text-xs leading-relaxed sm:text-[0.82rem]">
+                      {n.snippet}
+                    </p>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const table = document.querySelector<HTMLElement>('[data-wiki-table]');
+  if (table) {
+    const claims = Array.from(table.querySelectorAll<HTMLElement>('[data-wiki-claim]'));
+    const slips = Array.from(table.querySelectorAll<HTMLElement>('[data-wiki-slip]'));
+    const halo = table.querySelector<SVGPathElement>('[data-beam-halo]');
+    const line = table.querySelector<SVGPathElement>('[data-beam-line]');
+    const dotA = table.querySelector<SVGCircleElement>('[data-beam-a]');
+    const dotB = table.querySelector<SVGCircleElement>('[data-beam-b]');
+
+    let activeId = 'n1';
+
+    const syncBeam = () => {
+      const c = claims.find((el) => el.dataset.wikiClaim === activeId);
+      const s = slips.find((el) => el.dataset.wikiSlip === activeId);
+      if (!c || !s || !halo || !line || !dotA || !dotB) return;
+
+      const root = table.getBoundingClientRect();
+      if (root.width < 900) return;
+
+      const cr = c.getBoundingClientRect();
+      const sr = s.getBoundingClientRect();
+
+      const x1 = cr.right - root.left + 2;
+      const y1 = cr.top + cr.height * 0.5 - root.top;
+      const x2 = sr.left - root.left - 2;
+      const y2 = sr.top + sr.height * 0.5 - root.top;
+      const mid = (x1 + x2) * 0.5;
+
+      const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${mid.toFixed(1)} ${y1.toFixed(1)}, ${mid.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      halo.setAttribute('d', d);
+      line.setAttribute('d', d);
+      dotA.setAttribute('cx', x1.toFixed(1));
+      dotA.setAttribute('cy', y1.toFixed(1));
+      dotB.setAttribute('cx', x2.toFixed(1));
+      dotB.setAttribute('cy', y2.toFixed(1));
+    };
+
+    const activate = (id: string) => {
+      activeId = id;
+      claims.forEach((c) => c.classList.toggle('is-active', c.dataset.wikiClaim === id));
+      slips.forEach((s) => s.classList.toggle('is-active', s.dataset.wikiSlip === id));
+      requestAnimationFrame(syncBeam);
+    };
+
+    claims.forEach((c) => {
+      const id = c.dataset.wikiClaim;
+      if (!id) return;
+      c.addEventListener('mouseenter', () => activate(id));
+      c.addEventListener('click', () => activate(id));
+    });
+    slips.forEach((s) => {
+      const id = s.dataset.wikiSlip;
+      if (!id) return;
+      s.addEventListener('mouseenter', () => activate(id));
+      s.addEventListener('click', () => activate(id));
+    });
+
+    window.addEventListener('resize', syncBeam, { passive: true });
+    requestAnimationFrame(() => setTimeout(syncBeam, 150));
+  }
+</script>
+
+<style>
+  .wiki-table {
+    position: relative;
+  }
+
+  .wiki-beam-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+    overflow: visible;
+  }
+  .beam-halo {
+    fill: none;
+    stroke: rgba(4, 120, 87, 0.22);
+    stroke-width: 8;
+    stroke-linecap: round;
+  }
+  .beam-line {
+    fill: none;
+    stroke: var(--color-primary);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+  .beam-dot {
+    fill: var(--color-primary);
+  }
+
+  .prose-clause {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    width: 100%;
+    padding: 1.35rem 1rem 1.35rem 0;
+    text-align: left;
+    background: transparent;
+    border-left: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.25s var(--ease-cinema);
+    opacity: 0.52;
+  }
+  .prose-clause:hover {
+    opacity: 0.85;
+  }
+  .prose-clause.is-active {
+    opacity: 1;
+    padding-left: 1.1rem;
+    border-left-color: var(--color-primary);
+  }
+  .clause-topic {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+  .clause-body {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.1vw, 1.58rem);
+    line-height: 1.34;
+    color: var(--color-ink);
+  }
+  .clause-ref {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--color-muted);
+  }
+
+  .vault-slip {
+    padding: 1.25rem 1.4rem;
+    border: 1px solid var(--color-rule);
+    background: rgba(255, 255, 255, 0.55);
+    color: var(--color-muted);
+    cursor: pointer;
+    transition: all 0.28s var(--ease-cinema);
+  }
+  .vault-slip:hover {
+    border-color: rgba(11, 17, 14, 0.32);
+  }
+  .vault-slip.is-active {
+    background: #070a08;
+    color: var(--color-obsidian-ink);
+    border-color: #070a08;
+    transform: translateX(-6px);
+  }
+  .vault-slip.is-active .slip-file {
+    color: var(--color-obsidian-muted);
+  }
+  .vault-slip.is-active .slip-line {
+    color: var(--color-signal);
+  }
+</style>

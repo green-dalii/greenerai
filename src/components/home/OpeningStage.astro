@@ -3,7 +3,7 @@ import { getDict } from '../../i18n';
 
 const dict = getDict(Astro.currentLocale);
 const isZh = Astro.currentLocale === 'zh';
-const o = dict.film.opening;
+const o = dict.site.opening;
 ---
 
 <section
@@ -13,29 +13,24 @@ const o = dict.film.opening;
   data-opening-track
 >
   <div class="opening-sticky">
-    <!-- Real-time Three.js / WebGL Optical Sculpture -->
-    <canvas class="opening-canvas" data-opening-canvas aria-hidden="true"></canvas>
+    <!-- Direction A: Full-Bleed GLSL Fluted-Glass Optical Refraction & Weight-to-Pixel Field -->
+    <canvas class="opening-canvas" data-optical-field aria-hidden="true"></canvas>
 
-    <!-- Atmospheric vignette for editorial legibility -->
-    <div class="opening-vignette" aria-hidden="true"></div>
-
-    <!-- Subtle chapter index rail on right margin -->
-    <aside class="opening-rail hidden md:flex" aria-hidden="true">
-      <div class="rail-track">
-        <div class="rail-fill" data-opening-rail></div>
-      </div>
-      <span class="rail-idx num-tab" data-opening-step>00 / 03</span>
-    </aside>
+    <!-- Ultra-clean architectural hairline reticle -->
+    <div class="optical-hairlines" aria-hidden="true">
+      <span class="hairline-v left-[clamp(1.25rem,4.5vw,4rem)]"></span>
+      <span class="hairline-v right-[clamp(1.25rem,4.5vw,4rem)]"></span>
+    </div>
 
     <!-- Frame 0: Monumental Opening Title -->
     <div class="opening-frame frame-hero" data-frame="0">
       <div class="container-cinema flex flex-col items-center text-center">
-        <p class="kicker justify-center text-center text-[var(--color-signal)] opacity-90 max-sm:text-[0.64rem] max-sm:tracking-[0.1em]">
+        <p class="kicker hero-kicker text-[var(--color-obsidian-muted)]">
           <span class="kicker-dot shrink-0" aria-hidden="true"></span>
           <span>{o.eyebrow}</span>
         </p>
 
-        <h1 class="cinema-h1 mt-7 max-w-[16ch] text-[var(--color-obsidian-ink)]">
+        <h1 class="cinema-h1 mt-8 max-w-[16ch] text-[var(--color-obsidian-ink)]">
           <span class="block">{o.line1}</span>
           <span class="block">
             {o.line2Prefix}{isZh ? '' : ' '}<em class="accent-em">{o.line2Accent}</em>
@@ -43,19 +38,19 @@ const o = dict.film.opening;
         </h1>
 
         <p
-          class="mt-8 max-w-[38rem] text-base leading-relaxed text-[var(--color-obsidian-muted)] sm:text-[1.125rem]"
+          class="mt-8 max-w-[34rem] text-base leading-relaxed text-[var(--color-obsidian-ink)]/78 sm:text-[1.1rem]"
         >
           {o.sub}
         </p>
 
-        <div class="scroll-cue mt-14 flex flex-col items-center gap-3" data-scroll-cue>
-          <span class="mono-label text-[var(--color-obsidian-muted)]/75">{o.scrollCue}</span>
+        <div class="scroll-cue mt-16 flex flex-col items-center gap-3">
+          <span class="mono-label text-[var(--color-obsidian-muted)]/65">{o.cue}</span>
           <span class="cue-stem" aria-hidden="true"></span>
         </div>
       </div>
     </div>
 
-    <!-- Scrubbed Thesis Beats 1–3 -->
+    <!-- Scrubbed Thesis Beats 1 & 2 (brisk, punchy cinema rhythm) -->
     {
       o.beats.map((beat, i) => (
         <div class="opening-frame frame-beat" data-frame={String(i + 1)} aria-hidden="true">
@@ -65,7 +60,7 @@ const o = dict.film.opening;
               <span class="block">{beat.headline}</span>
               <em class="accent-em block">{beat.accent}</em>
             </h2>
-            <p class="mt-7 max-w-[34rem] text-base leading-relaxed text-[var(--color-obsidian-muted)] sm:text-lg">
+            <p class="mt-7 max-w-[35rem] text-base leading-relaxed text-[var(--color-obsidian-ink)]/76 sm:text-lg">
               {beat.body}
             </p>
           </div>
@@ -73,8 +68,8 @@ const o = dict.film.opening;
       ))
     }
 
-    <!-- Luminous Alabaster Iris Transition Curtain (scrubbed at 0.87 -> 1.0) -->
-    <div class="iris-veil" data-iris-veil aria-hidden="true"></div>
+    <!-- Luminous Alabaster Shutter Transition (0.86 -> 1.0) -->
+    <div class="shutter-veil" data-shutter-veil aria-hidden="true"></div>
   </div>
 </section>
 
@@ -82,290 +77,281 @@ const o = dict.film.opening;
   import * as THREE from 'three';
 
   const track = document.querySelector<HTMLElement>('[data-opening-track]');
-  const canvas = document.querySelector<HTMLCanvasElement>('[data-opening-canvas]');
-  const railFill = document.querySelector<HTMLElement>('[data-opening-rail]');
-  const stepLabel = document.querySelector<HTMLElement>('[data-opening-step]');
-  const irisVeil = document.querySelector<HTMLElement>('[data-iris-veil]');
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-optical-field]');
+  const shutter = document.querySelector<HTMLElement>('[data-shutter-veil]');
   const frames = Array.from(document.querySelectorAll<HTMLElement>('[data-frame]'));
 
   if (track && canvas) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let targetP = 0;
+    let smoothP = 0;
+    let mouseX = 0.5;
+    let mouseY = 0.5;
+    let sMouseX = 0.5;
+    let sMouseY = 0.5;
+    let inView = true;
 
-    /* Smoothly tracked scroll progress [0..1] across the pinned opening track */
-    let targetProgress = 0;
-    let smoothProgress = 0;
-    let pointerX = 0;
-    let pointerY = 0;
-    let smoothPX = 0;
-    let smoothPY = 0;
-    let inViewport = true;
-
-    const computeScrollProgress = () => {
-      const rect = track.getBoundingClientRect();
+    const computeScroll = () => {
+      const r = track.getBoundingClientRect();
       const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
-      const raw = -rect.top / scrollable;
-      targetProgress = Math.min(1, Math.max(0, raw));
-      inViewport = rect.bottom > -120 && rect.top < window.innerHeight + 120;
+      targetP = Math.min(1, Math.max(0, -r.top / scrollable));
+      inView = r.bottom > -120 && r.top < window.innerHeight + 120;
     };
 
-    window.addEventListener('scroll', computeScrollProgress, { passive: true });
-    window.addEventListener('resize', computeScrollProgress, { passive: true });
+    window.addEventListener('scroll', computeScroll, { passive: true });
+    window.addEventListener('resize', computeScroll, { passive: true });
     window.addEventListener(
       'pointermove',
       (e) => {
-        pointerX = (e.clientX / window.innerWidth) * 2 - 1;
-        pointerY = (e.clientY / window.innerHeight) * 2 - 1;
+        mouseX = e.clientX / Math.max(1, window.innerWidth);
+        mouseY = 1.0 - e.clientY / Math.max(1, window.innerHeight);
       },
       { passive: true },
     );
-    computeScrollProgress();
+    computeScroll();
 
-    /* Piecewise smooth opacity + depth transform for each choreographed keynote frame */
-    const bandCurve = (p: number, start: number, peakIn: number, peakOut: number, end: number) => {
-      if (p <= start || p >= end) return 0;
-      if (p < peakIn) return (p - start) / Math.max(0.001, peakIn - start);
-      if (p > peakOut) return (end - p) / Math.max(0.001, end - peakOut);
+    const band = (p: number, s: number, inP: number, outP: number, e: number) => {
+      if (p <= s || p >= e) return 0;
+      if (p < inP) return (p - s) / Math.max(0.001, inP - s);
+      if (p > outP) return (e - p) / Math.max(0.001, e - outP);
       return 1;
     };
 
-    const updateTypography = (p: number) => {
-      /* Frame 0 (Hero): fully visible at 0..0.14, fades out 0.14..0.27 */
-      const f0 = p < 0.14 ? 1 : p < 0.27 ? 1 - (p - 0.14) / 0.13 : 0;
-      /* Beat 1: 0.23..0.49 */
-      const f1 = bandCurve(p, 0.23, 0.31, 0.42, 0.5);
-      /* Beat 2: 0.47..0.72 */
-      const f2 = bandCurve(p, 0.47, 0.55, 0.65, 0.73);
-      /* Beat 3: 0.70..0.92 */
-      const f3 = bandCurve(p, 0.7, 0.77, 0.85, 0.92);
+    const syncTypography = (p: number) => {
+      /* Brisk 3-state cadence: Hero (0..0.24) -> Beat 1 (0.22..0.58) -> Beat 2 (0.55..0.90) */
+      const a0 = p < 0.14 ? 1 : p < 0.28 ? 1 - (p - 0.14) / 0.14 : 0;
+      const a1 = band(p, 0.24, 0.34, 0.5, 0.6);
+      const a2 = band(p, 0.56, 0.66, 0.82, 0.91);
+      const alphas = [a0, a1, a2];
+      const centers = [0.06, 0.42, 0.74];
 
-      const curves = [f0, f1, f2, f3];
-      const centers = [0.06, 0.365, 0.6, 0.81];
-
-      frames.forEach((el, idx) => {
-        const alpha = curves[idx] ?? 0;
-        const delta = p - (centers[idx] ?? 0);
-        const y = idx === 0 ? -Math.max(0, p) * 140 : delta * -120;
-        const scale = 1 - Math.abs(1 - alpha) * 0.04;
-        el.style.opacity = alpha.toFixed(4);
+      frames.forEach((el, i) => {
+        const a = alphas[i] ?? 0;
+        const delta = p - (centers[i] ?? 0);
+        const y = i === 0 ? -Math.max(0, p) * 120 : delta * -100;
+        const scale = 1 - (1 - a) * 0.032;
+        el.style.opacity = a.toFixed(4);
         el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-        el.style.pointerEvents = alpha > 0.35 ? 'auto' : 'none';
-        el.setAttribute('aria-hidden', alpha < 0.1 ? 'true' : 'false');
+        el.style.pointerEvents = a > 0.3 ? 'auto' : 'none';
+        el.setAttribute('aria-hidden', a < 0.1 ? 'true' : 'false');
       });
 
-      if (railFill) {
-        railFill.style.transform = `scaleY(${Math.max(0.04, p)})`;
-      }
-      if (stepLabel) {
-        const idx = p < 0.24 ? '00' : p < 0.48 ? '01' : p < 0.71 ? '02' : '03';
-        stepLabel.textContent = `${idx} / 03`;
-      }
-
-      /* Luminous Alabaster aperture iris expanding cleanly from center at 0.87..1.0 */
-      if (irisVeil) {
-        const irisT = Math.min(1, Math.max(0, (p - 0.86) / 0.14));
-        const eased = irisT * irisT * (3 - 2 * irisT);
-        irisVeil.style.opacity = eased > 0.001 ? '1' : '0';
-        irisVeil.style.clipPath = `circle(${(eased * 115).toFixed(2)}% at 50% 50%)`;
+      if (shutter) {
+        const st = Math.min(1, Math.max(0, (p - 0.86) / 0.14));
+        const eased = st * st * (3 - 2 * st);
+        shutter.style.opacity = eased.toFixed(4);
       }
     };
 
-    /* Attempt Three.js WebGL optical sculpture; fall back gracefully if unavailable */
-    let initWebGL = false;
+    let glReady = false;
     try {
       const renderer = new THREE.WebGLRenderer({
         canvas,
         antialias: true,
-        alpha: true,
+        alpha: false,
         powerPreference: 'high-performance',
       });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.15;
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-      camera.position.set(0, 0, 7.6);
+      const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
-      /* Custom Fresnel Obsidian-Emerald Refractive Shader for Central Optical Manifold */
-      const manifoldGeo = new THREE.TorusKnotGeometry(1.55, 0.36, 220, 36, 2, 3);
-      const manifoldMat = new THREE.ShaderMaterial({
-        transparent: true,
-        uniforms: {
-          uTime: { value: 0 },
-          uProgress: { value: 0 },
-          uColorCore: { value: new THREE.Color('#09110d') },
-          uColorRim: { value: new THREE.Color('#34d399') },
-          uColorSpec: { value: new THREE.Color('#d1fae5') },
-        },
+      const uniforms = {
+        uTime: { value: 0 },
+        uProgress: { value: 0 },
+        uRes: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+        uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+      };
+
+      /* Procedural Fluted-Glass Optical Refraction + Weight-to-Pixel Field Shader
+         Inspired by Leica Noctilux optics & Apple architectural light sheets */
+      const mat = new THREE.ShaderMaterial({
+        uniforms,
         vertexShader: `
-          uniform float uTime;
-          uniform float uProgress;
-          varying vec3 vNormal;
-          varying vec3 vViewDir;
-          varying float vWave;
+          varying vec2 vUv;
           void main() {
-            vec3 pos = position;
-            float wave = sin(pos.x * 2.4 + uTime * 0.9) * cos(pos.y * 2.2 - uTime * 0.7);
-            pos += normal * wave * (0.045 + uProgress * 0.05);
-            vWave = wave;
-            vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
-            vNormal = normalize(normalMatrix * normal);
-            vViewDir = normalize(-mvPosition.xyz);
-            gl_Position = projectionMatrix * mvPosition;
+            vUv = uv;
+            gl_Position = vec4(position.xy, 0.0, 1.0);
           }
         `,
         fragmentShader: `
+          precision highp float;
           uniform float uTime;
           uniform float uProgress;
-          uniform vec3 uColorCore;
-          uniform vec3 uColorRim;
-          uniform vec3 uColorSpec;
-          varying vec3 vNormal;
-          varying vec3 vViewDir;
-          varying float vWave;
+          uniform vec2 uRes;
+          uniform vec2 uMouse;
+          varying vec2 vUv;
+
+          float hash21(vec2 p) {
+            p = fract(p * vec2(234.34, 435.345));
+            p += dot(p, p + 34.23);
+            return fract(p.x * p.y);
+          }
+
+          /* Smooth value noise for organic architectural light caustic drift */
+          float noise(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            vec2 u = f * f * (3.0 - 2.0 * f);
+            return mix(
+              mix(hash21(i + vec2(0.0, 0.0)), hash21(i + vec2(1.0, 0.0)), u.x),
+              mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), u.x),
+              u.y
+            );
+          }
+
+          float fbm(vec2 p) {
+            float v = 0.0;
+            float a = 0.5;
+            mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+            for (int i = 0; i < 4; i++) {
+              v += a * noise(p);
+              p = rot * p * 2.02;
+              a *= 0.5;
+            }
+            return v;
+          }
+
           void main() {
-            float ndotv = clamp(dot(normalize(vNormal), normalize(vViewDir)), 0.0, 1.0);
-            float fresnel = pow(1.0 - ndotv, 2.7);
-            vec3 lightDir1 = normalize(vec3(0.65, 0.85, 0.5));
-            vec3 lightDir2 = normalize(vec3(-0.7, -0.4, 0.6));
-            vec3 h1 = normalize(lightDir1 + vViewDir);
-            vec3 h2 = normalize(lightDir2 + vViewDir);
-            float spec1 = pow(max(dot(vNormal, h1), 0.0), 44.0);
-            float spec2 = pow(max(dot(vNormal, h2), 0.0), 24.0);
+            vec2 uv = vUv;
+            float aspect = uRes.x / max(1.0, uRes.y);
+            vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+            vec2 m = (uMouse - 0.5) * vec2(aspect, 1.0);
 
-            vec3 col = mix(uColorCore, uColorRim, fresnel * 1.05);
-            col += uColorSpec * spec1 * 0.92;
-            col += uColorRim * spec2 * 0.44;
-            col += uColorRim * smoothstep(0.3, 1.0, vWave) * 0.12;
+            float t = uTime * 0.16;
+            float prog = uProgress;
 
-            float alpha = 0.34 + fresnel * 0.72 + spec1 * 0.28;
-            gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.96));
+            /* Subtle optical lens distortion around pointer (Leica focus loupe) */
+            vec2 dm = p - m;
+            float distM = length(dm);
+            float lensPull = exp(-distM * distM * 5.5);
+            vec2 refracted = p - dm * lensPull * 0.09;
+
+            /* Architectural vertical fluted glass ribs — soft, sculptural, photographic */
+            float ribCount = mix(22.0, 34.0, prog);
+            float ribPhase = fract(refracted.x * ribCount * 0.5) - 0.5;
+            float ribSlope = sin(ribPhase * 6.2831853);
+            float ribCurve = 0.5 + 0.5 * cos(ribPhase * 6.2831853);
+            float ribEdge = pow(ribCurve, 2.6);
+
+            /* Offset sampling coordinates through fluted glass refraction */
+            vec2 glassP = refracted + vec2(ribSlope * 0.028, ribSlope * 0.01);
+
+            /* Flowing architectural light horizon (liquid silk light behind fluted obsidian glass) */
+            float wave1 = fbm(glassP * vec2(1.2, 1.6) + vec2(t * 0.8, -t * 0.35 + prog * 1.3));
+            float wave2 = fbm(glassP * vec2(2.1, 1.1) - vec2(t * 0.5, t * 0.45 - prog * 0.8) + wave1 * 0.75);
+
+            /* Primary architectural light beam arcing gracefully across the dark monolith */
+            float arcY = sin(glassP.x * 1.45 + t * 0.9 + prog * 2.0) * 0.24 + (wave1 - 0.5) * 0.28;
+            float horizonDist = abs(glassP.y - arcY);
+            float beamCore = exp(-horizonDist * horizonDist * 9.0);
+            float beamAura = exp(-horizonDist * horizonDist * 2.0);
+
+            /* Subtle optical chromatic dispersion across the fluted ribs */
+            float beamR = exp(-pow(abs((glassP.y + 0.018 * ribSlope) - arcY), 2.0) * 8.5);
+            float beamG = beamCore;
+            float beamB = exp(-pow(abs((glassP.y - 0.018 * ribSlope) - arcY), 2.0) * 8.5);
+
+            /* Base deep obsidian velvet (#050706) */
+            vec3 col = vec3(0.016, 0.022, 0.019);
+
+            /* Deep mineral glass underglow — restrained, luxurious, zero neon */
+            vec3 mineralDeep = vec3(0.015, 0.14, 0.10);
+            vec3 emeraldRefract = vec3(0.06, 0.34, 0.24);
+            vec3 ivorySpec = vec3(0.84, 0.91, 0.88);
+
+            col += mineralDeep * beamAura * (0.52 + 0.48 * wave2);
+            col += vec3(
+              emeraldRefract.r * beamR,
+              emeraldRefract.g * beamG,
+              emeraldRefract.b * beamB
+            ) * (0.28 + 0.46 * ribEdge);
+
+            /* Delicate specular glass ridge catches light mostly along outer light swells */
+            float fluteSpec = pow(ribCurve, 5.0) * beamCore * (0.26 + lensPull * 0.42);
+            col += ivorySpec * fluteSpec * 0.36;
+
+            /* Weight-to-Pixel micro-aperture matrix revealed softly ONLY around pointer focus & bright rims */
+            vec2 gridUv = (uv - 0.5) * vec2(aspect, 1.0) * 24.0;
+            vec2 cell = abs(fract(gridUv) - 0.5);
+            float microDot = smoothstep(0.07, 0.025, length(cell));
+            float microCross = max(
+              smoothstep(0.02, 0.006, cell.x) * smoothstep(0.12, 0.05, cell.y),
+              smoothstep(0.02, 0.006, cell.y) * smoothstep(0.12, 0.05, cell.x)
+            );
+            float pixelReveal = lensPull * 0.85 + beamCore * 0.14;
+            col += vec3(0.22, 0.72, 0.54) * microDot * pixelReveal * 0.26;
+            col += ivorySpec * microCross * lensPull * 0.22;
+
+            /* Center velvet legibility shield: keeps typography razor-clear while fluted light frames the stage */
+            float centerDist = length(p * vec2(0.74, 1.18));
+            float textShield = mix(0.26, 1.0, smoothstep(0.14, 0.62, centerDist));
+            col *= textShield;
+
+            /* Soft peripheral vignette */
+            float vig = smoothstep(1.45, 0.28, length(p * vec2(0.82, 1.02)));
+            col *= (0.48 + 0.52 * vig);
+
+            /* Analog 35mm fine photographic film grain (eliminates banding) */
+            float grain = (hash21(gl_FragCoord.xy + fract(uTime) * 100.0) - 0.5) * 0.024;
+            col += grain;
+
+            gl_FragColor = vec4(max(col, 0.0), 1.0);
           }
         `,
       });
-      const manifold = new THREE.Mesh(manifoldGeo, manifoldMat);
 
-      /* Two precision architectural orbital rings (split at Beat 2, unify at Beat 3!) */
-      const ringGroup = new THREE.Group();
-      const ringGeo1 = new THREE.TorusGeometry(2.55, 0.009, 16, 180);
-      const ringGeo2 = new THREE.TorusGeometry(3.15, 0.007, 16, 200);
-      const ringMat1 = new THREE.MeshBasicMaterial({
-        color: 0x34d399,
-        transparent: true,
-        opacity: 0.42,
-      });
-      const ringMat2 = new THREE.MeshBasicMaterial({
-        color: 0xf4f6f3,
-        transparent: true,
-        opacity: 0.16,
-      });
-      const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
-      const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
-      ring1.rotation.x = Math.PI * 0.38;
-      ring2.rotation.x = -Math.PI * 0.32;
-      ringGroup.add(ring1, ring2);
-
-      /* Precision floating optical dust particles */
-      const count = 420;
-      const positions = new Float32Array(count * 3);
-      for (let i = 0; i < count; i++) {
-        const radius = 2.1 + Math.random() * 4.2;
-        const theta = Math.random() * Math.PI * 2;
-        const phi = Math.acos(2 * Math.random() - 1);
-        positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-        positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-        positions[i * 3 + 2] = radius * Math.cos(phi);
-      }
-      const pGeo = new THREE.BufferGeometry();
-      pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      const pMat = new THREE.PointsMaterial({
-        color: 0x6ee7b7,
-        size: 0.026,
-        transparent: true,
-        opacity: 0.5,
-      });
-      const points = new THREE.Points(pGeo, pMat);
-
-      const master = new THREE.Group();
-      master.add(manifold, ringGroup, points);
-      scene.add(master);
+      const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat);
+      scene.add(quad);
 
       const resize = () => {
         const w = window.innerWidth;
         const h = window.innerHeight;
-        camera.aspect = w / Math.max(1, h);
-        camera.updateProjectionMatrix();
         renderer.setSize(w, h, false);
+        uniforms.uRes.value.set(w, h);
       };
       window.addEventListener('resize', resize, { passive: true });
       resize();
 
-      initWebGL = true;
+      glReady = true;
       const startMs = performance.now();
       let lastMs = startMs;
 
-      const tick = () => {
-        requestAnimationFrame(tick);
-        const nowMs = performance.now();
-        const dt = Math.min(0.1, Math.max(0.001, (nowMs - lastMs) * 0.001));
-        lastMs = nowMs;
+      const loop = () => {
+        requestAnimationFrame(loop);
+        const now = performance.now();
+        const dt = Math.min(0.1, Math.max(0.001, (now - lastMs) * 0.001));
+        lastMs = now;
 
-        if (!inViewport && Math.abs(targetProgress - smoothProgress) < 0.001) return;
+        if (!inView && Math.abs(targetP - smoothP) < 0.001) return;
 
-        const diff = targetProgress - smoothProgress;
-        if (reduced || Math.abs(diff) > 0.22) {
-          smoothProgress = targetProgress;
-        } else {
-          smoothProgress += diff * (1 - Math.exp(-dt * 14));
-        }
-        smoothPX += (pointerX - smoothPX) * (1 - Math.exp(-dt * 8));
-        smoothPY += (pointerY - smoothPY) * (1 - Math.exp(-dt * 8));
+        const diff = targetP - smoothP;
+        if (reduced || Math.abs(diff) > 0.22) smoothP = targetP;
+        else smoothP += diff * (1 - Math.exp(-dt * 14));
 
-        updateTypography(smoothProgress);
+        sMouseX += (mouseX - sMouseX) * (1 - Math.exp(-dt * 7));
+        sMouseY += (mouseY - sMouseY) * (1 - Math.exp(-dt * 7));
 
-        const t = reduced ? 0 : (nowMs - startMs) * 0.001;
-        manifoldMat.uniforms.uTime.value = t;
-        manifoldMat.uniforms.uProgress.value = smoothProgress;
+        syncTypography(smoothP);
 
-        /* Choreographed 3D scroll sculpture transformations */
-        const p = smoothProgress;
-        /* Split factor peaks cleanly during Beat 2 ("THE SEAM") around p = 0.58, then snaps back to 0! */
-        const split = Math.exp(-Math.pow((p - 0.58) / 0.14, 2));
-
-        manifold.rotation.y = t * 0.22 + p * Math.PI * 2.1;
-        manifold.rotation.x = Math.sin(t * 0.35) * 0.18 + p * Math.PI * 0.75;
-        const baseScale = 1 + p * 0.26 - split * 0.12;
-        manifold.scale.setScalar(baseScale);
-
-        ring1.position.x = -split * 1.35;
-        ring2.position.x = split * 1.35;
-        ring1.rotation.z = t * 0.14 + p * 2.4;
-        ring2.rotation.z = -t * 0.11 - p * 1.9;
-        ring1.rotation.y = p * 1.4;
-        ring2.rotation.y = -p * 1.4;
-
-        points.rotation.y = -t * 0.05 + p * 0.9;
-        points.rotation.x = p * 0.35;
-
-        master.rotation.y = smoothPX * 0.22;
-        master.rotation.x = -smoothPY * 0.14;
-        camera.position.z = 7.6 - p * 1.45;
+        uniforms.uTime.value = reduced ? 0 : (now - startMs) * 0.001;
+        uniforms.uProgress.value = smoothP;
+        uniforms.uMouse.value.set(sMouseX, sMouseY);
 
         renderer.render(scene, camera);
       };
-      tick();
+      loop();
     } catch {
-      initWebGL = false;
+      glReady = false;
     }
 
-    /* Fallback loop if WebGL fails */
-    if (!initWebGL) {
-      const tickFallback = () => {
-        requestAnimationFrame(tickFallback);
-        smoothProgress += (targetProgress - smoothProgress) * 0.1;
-        updateTypography(smoothProgress);
+    if (!glReady) {
+      const loopFallback = () => {
+        requestAnimationFrame(loopFallback);
+        smoothP += (targetP - smoothP) * 0.14;
+        syncTypography(smoothP);
       };
-      tickFallback();
+      loopFallback();
     }
   }
 </script>
@@ -373,7 +359,7 @@ const o = dict.film.opening;
 <style>
   .opening-track {
     position: relative;
-    height: 360vh;
+    height: 300vh;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -390,9 +376,7 @@ const o = dict.film.opening;
     overflow: hidden;
     display: grid;
     place-items: center;
-    background:
-      radial-gradient(62% 58% at 50% 46%, rgba(16, 185, 129, 0.11) 0%, rgba(6, 8, 7, 0) 70%),
-      var(--color-obsidian);
+    background: #050706;
   }
 
   .opening-canvas {
@@ -404,13 +388,24 @@ const o = dict.film.opening;
     z-index: 1;
   }
 
-  .opening-vignette {
+  .optical-hairlines {
     position: absolute;
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    background:
-      radial-gradient(56% 52% at 50% 50%, rgba(6, 8, 7, 0.28) 0%, rgba(6, 8, 7, 0.82) 100%);
+  }
+  .hairline-v {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(244, 246, 243, 0.06) 22%,
+      rgba(244, 246, 243, 0.06) 78%,
+      transparent 100%
+    );
   }
 
   .opening-frame {
@@ -433,11 +428,11 @@ const o = dict.film.opening;
     height: 6px;
     border-radius: 999px;
     background: var(--color-signal);
-    box-shadow: 0 0 14px var(--color-signal);
+    box-shadow: 0 0 12px var(--color-signal);
   }
 
   @media (max-width: 520px) {
-    .frame-hero .kicker {
+    .hero-kicker {
       font-size: 0.62rem;
       letter-spacing: 0.08em;
       gap: 0.45rem;
@@ -446,67 +441,31 @@ const o = dict.film.opening;
 
   .cue-stem {
     width: 1px;
-    height: 44px;
-    background: linear-gradient(180deg, var(--color-signal), transparent);
-    animation: cue-breathe 2.4s ease-in-out infinite;
+    height: 40px;
+    background: linear-gradient(180deg, rgba(244, 246, 243, 0.5), transparent);
+    animation: cue-breathe 2.6s ease-in-out infinite;
   }
 
   @keyframes cue-breathe {
     0%,
     100% {
-      opacity: 0.45;
-      transform: scaleY(0.82);
+      opacity: 0.35;
+      transform: scaleY(0.75);
       transform-origin: top center;
     }
     50% {
-      opacity: 1;
+      opacity: 0.9;
       transform: scaleY(1);
       transform-origin: top center;
     }
   }
 
-  .opening-rail {
-    position: absolute;
-    right: clamp(1.25rem, 3vw, 2.75rem);
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 6;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.9rem;
-  }
-
-  .rail-track {
-    width: 1.5px;
-    height: 120px;
-    background: rgba(244, 246, 243, 0.14);
-    border-radius: 999px;
-    overflow: hidden;
-  }
-
-  .rail-fill {
-    width: 100%;
-    height: 100%;
-    background: var(--color-signal);
-    transform: scaleY(0.04);
-    transform-origin: top center;
-  }
-
-  .rail-idx {
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
-    color: var(--color-obsidian-muted);
-    writing-mode: vertical-rl;
-  }
-
-  .iris-veil {
+  .shutter-veil {
     position: absolute;
     inset: 0;
     z-index: 8;
     background: var(--color-paper);
     opacity: 0;
-    clip-path: circle(0% at 50% 50%);
     pointer-events: none;
-    will-change: clip-path, opacity;
   }
 </style>
