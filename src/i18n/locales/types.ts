@@ -1,12 +1,44 @@
-/**
- * Site-wide typed copy contract — single source of truth for EN and ZH.
- */
+export type Locale = 'en' | 'zh';
 
-export interface SourceReceipt {
-  source: string;
-  endpoint: string;
-  verified: string;
-  verifyCmd: string;
+export interface ParadeeSample {
+  id: string;
+  label: string;
+  text: string;
+  subline: string;
+  segments: { text: string; lang: 'zh' | 'en' }[];
+  computeMs: number;
+  audioSec: number;
+  metric: string;
+}
+
+export interface RouterScenario {
+  id: string;
+  label: string;
+  prompt: string;
+  pFast: number;
+  forceFailover?: boolean;
+  fastNote: string;
+  strongNote: string;
+  failoverNote: string;
+}
+
+export interface WikiClaim {
+  id: string;
+  text: string;
+  lineNum: string;
+}
+
+export interface WikiLine {
+  num: string;
+  text: string;
+  claimId?: string;
+}
+
+export interface TtdRun {
+  label: string;
+  profitPerDay: string;
+  detail: string;
+  pct: number;
 }
 
 export interface Dict {
@@ -27,242 +59,152 @@ export interface Dict {
   brand: { homeHref: string };
   langSwitch: { label: string };
   nav: {
-    shift: string;
-    lab: string;
-    craft: string;
+    voice: string;
+    tools: string;
+    sim: string;
+    studio: string;
     blog: string;
-    github: string;
-    githubHref: string;
+    contact: string;
     menuLabel: string;
   };
-  home: {
-    hero: {
+
+  film: {
+    /* Movement I: Scroll-scrubbed Obsidian Opening */
+    opening: {
       eyebrow: string;
       line1: string;
       line2Prefix: string;
       line2Accent: string;
       sub: string;
-      ctaPrimary: string;
-      ctaSecondary: string;
-      telemetryLabel: string;
-      stats: [
-        { value: string; label: string },
-        { value: string; label: string },
-        { value: string; label: string },
-      ];
-      scrollHint: string;
+      scrollCue: string;
+      beats: {
+        kicker: string;
+        headline: string;
+        accent: string;
+        body: string;
+      }[];
     };
-    shift: {
+
+    /* Movement II: Paradee-zh — Scroll-scrubbed Compression + Acoustic Instrument */
+    paradee: {
+      chapter: string;
       eyebrow: string;
-      heading: string;
-      sub: string;
-      modeRetro: string;
-      modeNative: string;
-      retroCaption: string;
-      nativeCaption: string;
-      retroNodes: string[];
-      retroGate: string;
-      retroSticker: string;
-      nativeNodes: string[];
-      nativeLoopLabel: string;
-      metrics: {
-        handoffsLabel: string;
-        contextLabel: string;
-        cadenceLabel: string;
-        retro: { handoffs: string; context: string; cadence: string };
-        native: { handoffs: string; context: string; cadence: string };
+      headline: string;
+      headlineAccent: string;
+      story: string;
+      compression: {
+        fromLabel: string;
+        fromValue: string;
+        fromMeta: string;
+        toLabel: string;
+        toValue: string;
+        toMeta: string;
+        ratioNote: string;
       };
-      pillars: [
-        { index: string; title: string; body: string },
-        { index: string; title: string; body: string },
-        { index: string; title: string; body: string },
-      ];
-    };
-    lab: {
-      eyebrow: string;
-      heading: string;
-      sub: string;
-      verifyToggle: string;
-      verifyClose: string;
-      copyCmd: string;
-      copiedCmd: string;
-      sourceLabel: string;
-      verifiedLabel: string;
-      boundaryLabel: string;
-      paradee: {
-        tag: string;
-        name: string;
-        summary: string;
-        boundary: string;
-        demoCta: string;
-        githubCta: string;
-        hfCta: string;
-        synthBtn: string;
-        synthRunning: string;
+      instrument: {
+        eyebrow: string;
+        runBtn: string;
+        runningBtn: string;
         computeLabel: string;
         audioLabel: string;
-        ratioLabel: string;
-        sizeLabel: string;
-        samples: [
-          {
-            id: string;
-            label: string;
-            text: string;
-            tokens: { text: string; lang: 'zh' | 'en' }[];
-            metric: string;
-            computeMs: number;
-            audioSec: number;
-          },
-          {
-            id: string;
-            label: string;
-            text: string;
-            tokens: { text: string; lang: 'zh' | 'en' }[];
-            metric: string;
-            computeMs: number;
-            audioSec: number;
-          },
-          {
-            id: string;
-            label: string;
-            text: string;
-            tokens: { text: string; lang: 'zh' | 'en' }[];
-            metric: string;
-            computeMs: number;
-            audioSec: number;
-          },
-        ];
-        receipt: SourceReceipt;
+        vocabLabel: string;
+        samples: ParadeeSample[];
       };
+      honesty: string;
+      links: {
+        demo: string;
+        github: string;
+        hf: string;
+      };
+    };
+
+    /* Movement III: Tools Spread — Shift-Router & Karpathy LLM Wiki */
+    tools: {
+      chapter: string;
+      introLead: string;
+      introSub: string;
       router: {
-        tag: string;
+        eyebrow: string;
         name: string;
-        summary: string;
-        boundary: string;
+        headline: string;
+        story: string;
+        statLine: string;
+        scenarioLabel: string;
+        thresholdLabel: string;
+        probLabel: string;
+        routeFast: string;
+        routeStrong: string;
+        routeFailover: string;
+        scenarios: RouterScenario[];
         siteCta: string;
         npmCta: string;
-        promptLabel: string;
-        probLabel: string;
-        routeLabel: string;
-        fastTier: string;
-        strongTier: string;
-        failoverTier: string;
-        scenarios: [
-          {
-            id: string;
-            chip: string;
-            prompt: string;
-            prob: number;
-            route: 'fast' | 'strong' | 'failover';
-            detail: string;
-            latency: string;
-          },
-          {
-            id: string;
-            chip: string;
-            prompt: string;
-            prob: number;
-            route: 'fast' | 'strong' | 'failover';
-            detail: string;
-            latency: string;
-          },
-          {
-            id: string;
-            chip: string;
-            prompt: string;
-            prob: number;
-            route: 'fast' | 'strong' | 'failover';
-            detail: string;
-            latency: string;
-          },
-        ];
-        stats: [
-          { value: string; label: string },
-          { value: string; label: string },
-          { value: string; label: string },
-        ];
-        receipt: SourceReceipt;
       };
       wiki: {
-        tag: string;
+        eyebrow: string;
         name: string;
-        summary: string;
-        boundary: string;
+        headline: string;
+        story: string;
+        statLine: string;
+        hint: string;
+        synthTitle: string;
+        vaultTitle: string;
+        claims: WikiClaim[];
+        vaultLines: WikiLine[];
         siteCta: string;
         githubCta: string;
-        answerLabel: string;
-        vaultLabel: string;
-        hint: string;
-        claims: [
-          { id: string; text: string; ref: string; line: string },
-          { id: string; text: string; ref: string; line: string },
-          { id: string; text: string; ref: string; line: string },
-        ];
-        vaultLines: { num: string; text: string; claimId?: string }[];
-        stats: [
-          { value: string; label: string },
-          { value: string; label: string },
-        ];
-        receipt: SourceReceipt;
-      };
-      openttd: {
-        tag: string;
-        name: string;
-        summary: string;
-        boundary: string;
-        githubCta: string;
-        tabProfit: string;
-        tabBoundary: string;
-        profitCaption: string;
-        runs: [
-          { label: string; profit: string; delivered: string; pct: number },
-          { label: string; profit: string; delivered: string; pct: number },
-          { label: string; profit: string; delivered: string; pct: number },
-          { label: string; profit: string; delivered: string; pct: number },
-        ];
-        boundaryTitle: string;
-        boundaryBody: string;
-        boundaryStats: [
-          { value: string; label: string },
-          { value: string; label: string },
-          { value: string; label: string },
-          { value: string; label: string },
-        ];
-        receipt: SourceReceipt;
       };
     };
-    craft: {
+
+    /* Movement IV: OpenTTD — Darkroom Simulation & Statistical Power Explorer */
+    sim: {
+      chapter: string;
       eyebrow: string;
-      heading: string;
-      sub: string;
-      wingAi: {
-        label: string;
+      headline: string;
+      headlineAccent: string;
+      story: string;
+      runsTitle: string;
+      runsSub: string;
+      runs: TtdRun[];
+      power: {
+        eyebrow: string;
         title: string;
-        domain: string;
         body: string;
-        items: string[];
+        sliderLabel: string;
+        pairsUnit: string;
+        tokensLabel: string;
+        powerLabel: string;
+        verdictNoise: string;
+        verdictWeak: string;
+        verdictReal: string;
+        marker5v5: string;
+        markerOurs: string;
+        markerNeeded: string;
       };
-      wingDesign: {
-        label: string;
-        title: string;
-        domain: string;
-        domainHref: string;
-        body: string;
-        items: string[];
-      };
-      howTitle: string;
-      howPoints: [
-        { title: string; body: string },
-        { title: string; body: string },
-        { title: string; body: string },
-      ];
+      githubCta: string;
     };
-    notes: {
+
+    /* Movement V: One House, Two Hands + Essays + Final Door */
+    studio: {
+      chapter: string;
       eyebrow: string;
-      heading: string;
-      allCta: string;
+      headline: string;
+      headlineAccent: string;
+      lead: string;
+      body: string;
+      engTitle: string;
+      engDomain: string;
+      engBody: string;
+      designTitle: string;
+      designDomain: string;
+      designHref: string;
+      designBody: string;
+      designCta: string;
+      notesEyebrow: string;
+      notesHeading: string;
+      notesAll: string;
     };
-    door: {
+
+    finale: {
       eyebrow: string;
       line1: string;
       line2Accent: string;
@@ -270,10 +212,11 @@ export interface Dict {
       email: string;
       copyBtn: string;
       copiedBtn: string;
-      writeBtn: string;
-      footnote: string;
+      mailBtn: string;
+      quietNote: string;
     };
   };
+
   blog: {
     meta: { title: string; description: string };
     eyebrow: string;
@@ -309,6 +252,7 @@ export interface Dict {
     backHome: string;
     issue: string;
   };
+
   investors: {
     title: string;
     description: string;
@@ -320,6 +264,7 @@ export interface Dict {
     statusLabel: string;
     statusBody: string;
   };
+
   footer: {
     tagline: string;
     exploreLabel: string;
@@ -332,6 +277,5 @@ export interface Dict {
     investors: string;
     projects: { name: string; href: string }[];
     rights: string;
-    verifiedOn: string;
   };
 }

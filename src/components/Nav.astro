@@ -20,19 +20,25 @@ const isBlog =
 const root = isZh ? '/zh' : '';
 
 const links = [
-  { href: isHome ? '#shift' : `${root}/#shift`, label: dict.nav.shift, id: '#shift' },
-  { href: isHome ? '#work' : `${root}/#work`, label: dict.nav.lab, id: '#work' },
-  { href: isHome ? '#craft' : `${root}/#craft`, label: dict.nav.craft, id: '#craft' },
+  { href: isHome ? '#voice' : `${root}/#voice`, label: dict.nav.voice, id: '#voice' },
+  { href: isHome ? '#tools' : `${root}/#tools`, label: dict.nav.tools, id: '#tools' },
+  { href: isHome ? '#sim' : `${root}/#sim`, label: dict.nav.sim, id: '#sim' },
+  { href: isHome ? '#studio' : `${root}/#studio`, label: dict.nav.studio, id: '#studio' },
   { href: `${root}/blog/`, label: dict.nav.blog, id: null },
 ];
+const contactHref = isHome ? '#contact' : `${root}/#contact`;
 ---
+
+<div class="cinema-progress" aria-hidden="true">
+  <div class="cinema-progress-bar" data-scroll-progress></div>
+</div>
 
 <header
   data-header
   class:list={['site-header fixed inset-x-0 top-0 z-50', initialDark && 'on-dark']}
 >
   <div class="nav-surface">
-    <div class="container-site nav-inner">
+    <div class="container-cinema nav-inner">
       <Brand />
 
       <nav class="hidden items-center gap-8 lg:flex" aria-label="Primary">
@@ -50,15 +56,9 @@ const links = [
         }
       </nav>
 
-      <div class="flex items-center gap-3.5">
-        <a
-          href={dict.nav.githubHref}
-          target="_blank"
-          rel="noreferrer"
-          class="nav-github hidden lg:inline-flex"
-        >
-          {dict.nav.github}
-          <span aria-hidden="true">↗</span>
+      <div class="flex items-center gap-4">
+        <a href={contactHref} class="nav-contact hidden lg:inline-flex">
+          {dict.nav.contact}
         </a>
         <div class="hidden sm:block">
           <LanguageSwitch enHref={langHrefs?.en} zhHref={langHrefs?.zh} />
@@ -90,7 +90,7 @@ const links = [
   </div>
 
   <div id="mobile-menu" class="mobile-drawer hidden lg:hidden" data-menu aria-hidden="true">
-    <nav class="container-site flex flex-col py-5" aria-label="Primary mobile">
+    <nav class="container-cinema flex flex-col py-6" aria-label="Primary mobile">
       {
         links.map((l) => (
           <a
@@ -102,14 +102,15 @@ const links = [
           </a>
         ))
       }
-      <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-4">
+      <a href={contactHref} class="mobile-link text-[var(--color-signal)]">
+        {dict.nav.contact}
+      </a>
+      <div class="mt-5 flex items-center justify-between pt-2">
         <a
-          href={dict.nav.githubHref}
-          target="_blank"
-          rel="noreferrer"
-          class="text-sm font-medium text-signal"
+          href="mailto:hi@greenerai.top"
+          class="font-mono text-xs tracking-wider text-[var(--color-obsidian-muted)]"
         >
-          {dict.nav.github} ↗
+          hi@greenerai.top
         </a>
         <LanguageSwitch enHref={langHrefs?.en} zhHref={langHrefs?.zh} dark />
       </div>
@@ -144,19 +145,25 @@ const links = [
     });
   }
 
-  /* Adaptive dark/light cinema polarity:
-     Any section marked data-nav-theme="dark" smoothly flips the header into Obsidian mode
-     while it occupies the top band behind the navbar. */
+  /* Adaptive Obsidian <-> Alabaster navbar polarity + continuous scroll progress bar */
   const header = document.querySelector<HTMLElement>('[data-header]');
+  const progressBar = document.querySelector<HTMLElement>('[data-scroll-progress]');
   if (header) {
     const darkBands = Array.from(
       document.querySelectorAll<HTMLElement>('[data-nav-theme="dark"]'),
     );
-    const navHeight = () => header.querySelector<HTMLElement>('.nav-inner')?.offsetHeight ?? 68;
+    const navHeight = () => header.querySelector<HTMLElement>('.nav-inner')?.offsetHeight ?? 64;
 
     let ticking = false;
     const sync = () => {
-      header.classList.toggle('is-scrolled', window.scrollY > 24);
+      const scrollY = window.scrollY;
+      header.classList.toggle('is-scrolled', scrollY > 24);
+
+      if (progressBar) {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollY / max))})`;
+      }
+
       if (darkBands.length) {
         const probeY = navHeight() * 0.5;
         const onDark = darkBands.some((band) => {
@@ -188,21 +195,20 @@ const links = [
   }
 
   .nav-surface {
-    background: color-mix(in oklab, var(--color-paper) 78%, transparent);
+    background: color-mix(in oklab, var(--color-paper) 72%, transparent);
     border-bottom: 1px solid transparent;
-    backdrop-filter: blur(14px) saturate(1.25);
-    -webkit-backdrop-filter: blur(14px) saturate(1.25);
+    backdrop-filter: blur(18px) saturate(1.3);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
     transition:
-      background-color 0.32s var(--ease-signature),
-      border-color 0.32s var(--ease-signature);
+      background-color 0.35s var(--ease-cinema),
+      border-color 0.35s var(--ease-cinema);
   }
 
   .site-header.is-scrolled .nav-surface {
-    background: color-mix(in oklab, var(--color-paper) 90%, transparent);
+    background: color-mix(in oklab, var(--color-paper) 88%, transparent);
     border-bottom-color: var(--color-rule);
   }
 
-  /* Dark Obsidian Mode */
   .site-header.on-dark {
     --nav-ink: var(--color-obsidian-ink);
     --nav-muted: var(--color-obsidian-muted);
@@ -210,15 +216,14 @@ const links = [
     --nav-border: var(--color-obsidian-rule);
   }
   .site-header.on-dark .nav-surface {
-    background: color-mix(in oklab, var(--color-obsidian) 58%, transparent);
-    border-bottom-color: rgba(243, 245, 242, 0.06);
+    background: color-mix(in oklab, var(--color-obsidian) 45%, transparent);
+    border-bottom-color: rgba(244, 246, 243, 0.05);
   }
   .site-header.on-dark.is-scrolled .nav-surface {
-    background: color-mix(in oklab, var(--color-obsidian) 88%, transparent);
+    background: color-mix(in oklab, var(--color-obsidian) 82%, transparent);
     border-bottom-color: var(--color-obsidian-rule);
   }
 
-  /* Cross-component inversion for official Brand SVG + Wordmark */
   .site-header.on-dark :global(.brand-mark) {
     color: var(--color-obsidian-ink);
   }
@@ -230,13 +235,13 @@ const links = [
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 68px;
+    height: 64px;
   }
 
   .nav-link {
     position: relative;
     padding: 0.35rem 0;
-    font-size: 0.875rem;
+    font-size: 0.85rem;
     font-weight: 500;
     color: var(--nav-muted);
     transition: color 0.2s ease;
@@ -256,41 +261,39 @@ const links = [
     background: var(--nav-accent);
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 0.32s var(--ease-signature);
+    transition: transform 0.3s var(--ease-cinema);
   }
   .nav-link[data-active]::after,
   .nav-link[aria-current='page']::after {
     transform: scaleX(1);
   }
 
-  .nav-github {
-    align-items: center;
-    gap: 0.3rem;
-    font-size: 0.8125rem;
+  .nav-contact {
+    font-size: 0.82rem;
     font-weight: 500;
-    color: var(--nav-accent);
-    padding: 0.35rem 0.65rem;
-    border-radius: 6px;
-    border: 1px solid color-mix(in oklab, var(--nav-accent) 32%, transparent);
+    color: var(--nav-ink);
+    padding: 0.38rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--nav-border);
     transition:
-      background-color 0.2s ease,
-      border-color 0.2s ease;
+      border-color 0.25s ease,
+      color 0.25s ease,
+      background-color 0.25s ease;
   }
-  .nav-github:hover {
-    background: color-mix(in oklab, var(--nav-accent) 12%, transparent);
-    border-color: color-mix(in oklab, var(--nav-accent) 60%, transparent);
+  .nav-contact:hover {
+    border-color: var(--nav-accent);
+    color: var(--nav-accent);
   }
 
   .menu-btn {
     display: grid;
     place-items: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 8px;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
     border: 1px solid var(--nav-border);
     color: var(--nav-ink);
     background: transparent;
-    transition: border-color 0.2s ease;
     cursor: pointer;
   }
   @media (min-width: 1024px) {
@@ -302,17 +305,14 @@ const links = [
   .mobile-drawer {
     background: color-mix(in oklab, var(--color-obsidian) 96%, black);
     border-bottom: 1px solid var(--color-obsidian-rule);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
   }
   .mobile-link {
-    padding: 0.85rem 0;
+    padding: 0.9rem 0;
     font-family: var(--font-display);
-    font-size: 1.45rem;
+    font-size: 1.55rem;
     color: var(--color-obsidian-ink);
     border-bottom: 1px solid var(--color-obsidian-rule);
-  }
-  .mobile-link:last-of-type {
-    border-bottom: 0;
   }
 </style>

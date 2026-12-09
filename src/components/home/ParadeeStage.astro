@@ -1,0 +1,717 @@
+---
+import { getDict } from '../../i18n';
+
+const dict = getDict(Astro.currentLocale);
+const p = dict.film.paradee;
+const first = p.instrument.samples[0];
+---
+
+<section id="voice" class="paradee-stage stage-alabaster py-24 md:py-36" data-paradee-stage>
+  <div class="container-cinema">
+    <!-- Top Editorial Opening + Live Scroll-Scrubbed Compression Sculpture -->
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-6" data-reveal>
+        <div class="flex items-center gap-4">
+          <span class="chapter-num num-tab">{p.chapter}</span>
+          <span class="kicker text-[var(--color-primary)]">{p.eyebrow}</span>
+        </div>
+
+        <h2 class="cinema-h2 mt-6 text-[var(--color-ink)]">
+          {p.headline}{' '}
+          <em class="accent-em">{p.headlineAccent}</em>
+        </h2>
+
+        <p class="mt-7 max-w-[36rem] text-base leading-relaxed text-[var(--color-muted)] sm:text-[1.08rem]">
+          {p.story}
+        </p>
+
+        <!-- Clean direct links — zero neurotic receipt drawers -->
+        <div class="mt-8 flex flex-wrap items-center gap-7 text-[var(--color-ink)]">
+          <a
+            href="https://green-dalii.github.io/paradee-zh/"
+            target="_blank"
+            rel="noreferrer"
+            class="link-editorial text-[var(--color-primary)]"
+          >
+            {p.links.demo} <span class="arrow">↗</span>
+          </a>
+          <a
+            href="https://github.com/green-dalii/paradee-zh"
+            target="_blank"
+            rel="noreferrer"
+            class="link-editorial text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+          >
+            {p.links.github} <span class="arrow">↗</span>
+          </a>
+          <a
+            href="https://huggingface.co/greenerdalii/paradee-zh-8m-bilingual"
+            target="_blank"
+            rel="noreferrer"
+            class="link-editorial text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+          >
+            {p.links.hf} <span class="arrow">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll-Scrubbed 82M -> 8.46 MB Acoustic Lens Sculpture -->
+      <div class="lg:col-span-6" data-reveal>
+        <div class="lens-plinth" data-compress-zone>
+          <canvas class="lens-canvas" data-compress-canvas aria-hidden="true"></canvas>
+
+          <div class="lens-readout">
+            <div class="flex items-end justify-between gap-4">
+              <div>
+                <span class="mono-label text-[var(--color-muted)]" data-comp-label>
+                  {p.compression.toLabel}
+                </span>
+                <div
+                  class="mt-1 font-display text-[clamp(2.4rem,4.5vw,3.4rem)] leading-none tracking-tight text-[var(--color-ink)] num-tab"
+                  data-comp-val
+                >
+                  {p.compression.toValue}
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="mono-label text-[var(--color-primary)]">35–37×</span>
+                <p class="mt-1 text-xs text-[var(--color-muted)]">{p.compression.toMeta}</p>
+              </div>
+            </div>
+
+            <div class="comp-bar mt-4" aria-hidden="true">
+              <div class="comp-bar-fill" data-comp-bar></div>
+            </div>
+            <p class="mt-2.5 font-mono text-[0.7rem] tracking-wide text-[var(--color-muted)]">
+              {p.compression.ratioNote}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Playable Acoustic Instrument Bay -->
+    <div class="acoustic-bay mt-16 md:mt-24" data-paradee-bench data-reveal>
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+        <span class="kicker text-[var(--color-signal)]">{p.instrument.eyebrow}</span>
+        <div class="flex flex-wrap gap-2" role="tablist">
+          {
+            p.instrument.samples.map((s, idx) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                class:list={['sample-pill', idx === 0 && 'is-active']}
+                data-p-sample={s.id}
+              >
+                {s.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Phrase display with dual-language token color coding -->
+      <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <div class="token-row" data-p-tokens>
+            {
+              first.segments.map((seg) => (
+                <span class:list={['seg-chip', seg.lang === 'en' ? 'is-en' : 'is-zh']}>
+                  {seg.text}
+                </span>
+              ))
+            }
+          </div>
+          <p class="mt-4 text-sm text-[var(--color-obsidian-muted)]" data-p-subline>
+            {first.subline}
+          </p>
+        </div>
+
+        <div class="flex flex-col items-start gap-3 lg:col-span-5 lg:items-end">
+          <button type="button" class="synth-trigger" data-p-run>
+            <span class="trigger-pulse" aria-hidden="true"></span>
+            <span data-p-run-text>{p.instrument.runBtn}</span>
+          </button>
+          <span class="font-mono text-xs text-[var(--color-signal)]" data-p-metric>
+            {first.metric}
+          </span>
+        </div>
+      </div>
+
+      <!-- Live Interactive Multi-Harmonic Spectral Ribbon -->
+      <div class="wave-stage mt-8">
+        <canvas class="wave-canvas" data-p-wave aria-hidden="true"></canvas>
+      </div>
+
+      <!-- Physical 138ms vs 5.0s Speed Comparison Bars -->
+      <div class="mt-7 grid grid-cols-1 gap-5 border-t border-white/10 pt-6 md:grid-cols-3">
+        <div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="mono-label text-[var(--color-obsidian-muted)]">
+              {p.instrument.computeLabel}
+            </span>
+            <span class="font-mono text-sm font-medium text-[var(--color-signal)]" data-p-ms>
+              {first.computeMs} ms
+            </span>
+          </div>
+          <div class="race-track mt-2.5">
+            <div class="race-fill race-cpu" data-p-cpu-bar style="width: 3.5%"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="mono-label text-[var(--color-obsidian-muted)]">
+              {p.instrument.audioLabel}
+            </span>
+            <span class="font-mono text-sm font-medium text-[var(--color-obsidian-ink)]" data-p-sec>
+              {first.audioSec.toFixed(1)} s
+            </span>
+          </div>
+          <div class="race-track mt-2.5">
+            <div class="race-fill race-audio" data-p-audio-bar style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between">
+          <span class="mono-label text-[var(--color-obsidian-muted)]">
+            {p.instrument.vocabLabel}
+          </span>
+          <span class="mt-1.5 font-mono text-sm text-[var(--color-obsidian-ink)]">
+            178 slots · ZH + EN unified
+          </span>
+        </div>
+      </div>
+
+      <!-- Data payload for JS -->
+      <script
+        is:inline
+        type="application/json"
+        data-p-payload
+        set:html={JSON.stringify({
+          samples: p.instrument.samples,
+          runBtn: p.instrument.runBtn,
+          runningBtn: p.instrument.runningBtn,
+          fromVal: p.compression.fromValue,
+          toVal: p.compression.toValue,
+          fromLabel: p.compression.fromLabel,
+          toLabel: p.compression.toLabel,
+        })}
+      />
+    </div>
+
+    <!-- Natural honest engineering note -->
+    <p class="mt-8 max-w-[46rem] text-sm leading-relaxed text-[var(--color-muted)]" data-reveal>
+      {p.honesty}
+    </p>
+  </div>
+</section>
+
+<script>
+  /* --------------------------------------------------------------------------
+     1) Scroll-Scrubbed 82M -> 8.46 MB Acoustic Lens Particle Implosion
+     -------------------------------------------------------------------------- */
+  const compZone = document.querySelector<HTMLElement>('[data-compress-zone]');
+  const compCanvas = document.querySelector<HTMLCanvasElement>('[data-compress-canvas]');
+  const compValEl = document.querySelector<HTMLElement>('[data-comp-val]');
+  const compLabelEl = document.querySelector<HTMLElement>('[data-comp-label]');
+  const compBarEl = document.querySelector<HTMLElement>('[data-comp-bar]');
+  const payloadEl = document.querySelector<HTMLScriptElement>('[data-p-payload]');
+
+  interface SampleData {
+    id: string;
+    label: string;
+    text: string;
+    subline: string;
+    segments: { text: string; lang: 'zh' | 'en' }[];
+    computeMs: number;
+    audioSec: number;
+    metric: string;
+  }
+
+  interface Payload {
+    samples: SampleData[];
+    runBtn: string;
+    runningBtn: string;
+    fromVal: string;
+    toVal: string;
+    fromLabel: string;
+    toLabel: string;
+  }
+
+  const payload: Payload | null = payloadEl ? JSON.parse(payloadEl.textContent || 'null') : null;
+
+  if (compZone && compCanvas && payload) {
+    const ctx = compCanvas.getContext('2d');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let dpr = 1;
+    let w = 520;
+    let h = 380;
+
+    /* 150 deterministic particles arranged in an expansive 82M cloud -> crisp 8.46 MB jewel */
+    const particles = Array.from({ length: 150 }, (_, i) => {
+      const golden = i * 2.399963229728653;
+      const spreadR = 0.24 + (i / 150) * 0.72;
+      const tightR = 0.08 + ((i % 7) / 7) * 0.17;
+      return {
+        angle: golden,
+        spreadR,
+        tightR,
+        speed: 0.2 + (i % 5) * 0.09,
+        size: 1.4 + (i % 4) * 0.75,
+        isEmerald: i % 3 === 0,
+      };
+    });
+
+    const resizeComp = () => {
+      const rect = compCanvas.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = Math.max(300, rect.width);
+      h = Math.max(260, rect.height);
+      compCanvas.width = Math.round(w * dpr);
+      compCanvas.height = Math.round(h * dpr);
+    };
+    resizeComp();
+    window.addEventListener('resize', resizeComp, { passive: true });
+
+    let targetT = 1;
+    let smoothT = 1;
+    let tTime = 0;
+
+    const updateCompScroll = () => {
+      const r = compZone.getBoundingClientRect();
+      const vh = window.innerHeight;
+      /* 0 when entering bottom of viewport -> 1 well before resting center */
+      const raw = (vh * 0.96 - r.top) / (vh * 0.4);
+      targetT = reduced ? 1 : Math.min(1, Math.max(0, raw));
+    };
+    window.addEventListener('scroll', updateCompScroll, { passive: true });
+    updateCompScroll();
+
+    let lastCompMs = performance.now();
+    const drawComp = () => {
+      requestAnimationFrame(drawComp);
+      if (!ctx) return;
+
+      const nowMs = performance.now();
+      const dt = Math.min(0.1, Math.max(0.001, (nowMs - lastCompMs) * 0.001));
+      lastCompMs = nowMs;
+
+      const diff = targetT - smoothT;
+      if (reduced || Math.abs(diff) > 0.32) smoothT = targetT;
+      else smoothT += diff * (1 - Math.exp(-dt * 12));
+      tTime += reduced ? 0 : dt * 0.72;
+
+      /* Smoothly scrub the numeric readout as user scrolls */
+      if (compValEl && compBarEl && compLabelEl) {
+        const eased = smoothT * smoothT * (3 - 2 * smoothT);
+        if (eased < 0.92) {
+          const mb = (82.0 - eased * (82.0 - 8.46)).toFixed(1);
+          compValEl.textContent = eased < 0.25 ? `${mb}M` : `${mb} MB`;
+          compLabelEl.textContent = eased < 0.45 ? payload.fromLabel : payload.toLabel;
+        } else {
+          compValEl.textContent = payload.toVal;
+          compLabelEl.textContent = payload.toLabel;
+        }
+        const barPct = 100 - eased * 89.7; /* 100% -> 10.3% representing 82M -> 8.46 MB */
+        compBarEl.style.width = `${barPct.toFixed(2)}%`;
+      }
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w * 0.5;
+      const cy = h * 0.45;
+      const maxR = Math.min(w, h) * 0.46;
+      const eased = smoothT * smoothT * (3 - 2 * smoothT);
+
+      /* Concentric machined titanium / glass rings */
+      const ringRadii = [0.92, 0.7, 0.48, 0.28];
+      ringRadii.forEach((factor, idx) => {
+        const r = maxR * (factor * (1 - eased * 0.46) + 0.12 * eased * (idx + 1) * 0.32);
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.strokeStyle =
+          idx === 3
+            ? `rgba(4, 120, 87, ${(0.22 + eased * 0.55).toFixed(3)})`
+            : `rgba(11, 17, 14, ${(0.07 + idx * 0.025).toFixed(3)})`;
+        ctx.lineWidth = idx === 3 ? 1.5 : 1;
+        ctx.stroke();
+      });
+
+      /* Dark obsidian acoustic lens core that solidifies as compression finishes */
+      const coreR = maxR * (0.14 + eased * 0.15);
+      const grad = ctx.createRadialGradient(
+        cx - coreR * 0.28,
+        cy - coreR * 0.28,
+        coreR * 0.1,
+        cx,
+        cy,
+        coreR,
+      );
+      grad.addColorStop(0, '#1e2c24');
+      grad.addColorStop(0.55, '#0a100d');
+      grad.addColorStop(1, '#040705');
+      ctx.beginPath();
+      ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      /* Delicate emerald refraction arc along the smoked glass bevel */
+      ctx.beginPath();
+      ctx.arc(cx, cy, coreR - 2, -Math.PI * 0.2 + tTime * 0.3, Math.PI * 0.45 + tTime * 0.3);
+      ctx.strokeStyle = `rgba(52, 211, 153, ${(0.35 + eased * 0.55).toFixed(3)})`;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      /* Imploding parameter cloud particles */
+      particles.forEach((pt) => {
+        const rad = maxR * (pt.spreadR * (1 - eased) + pt.tightR * eased);
+        const ang = pt.angle + tTime * pt.speed * (0.6 + eased * 0.8);
+        const px = cx + Math.cos(ang) * rad;
+        const py = cy + Math.sin(ang) * rad;
+        ctx.beginPath();
+        ctx.arc(px, py, pt.size * (1 - eased * 0.25), 0, Math.PI * 2);
+        ctx.fillStyle = pt.isEmerald
+          ? `rgba(4, 120, 87, ${(0.35 + eased * 0.5).toFixed(3)})`
+          : `rgba(11, 17, 14, ${(0.18 + eased * 0.24).toFixed(3)})`;
+        ctx.fill();
+      });
+    };
+    drawComp();
+  }
+
+  /* --------------------------------------------------------------------------
+     2) Interactive Multi-Harmonic Spectral Wave + 140ms CPU Synthesis Race
+     -------------------------------------------------------------------------- */
+  const bench = document.querySelector<HTMLElement>('[data-paradee-bench]');
+  const waveCanvas = document.querySelector<HTMLCanvasElement>('[data-p-wave]');
+  if (bench && waveCanvas && payload) {
+    const wctx = waveCanvas.getContext('2d');
+    const tokensEl = bench.querySelector<HTMLElement>('[data-p-tokens]');
+    const sublineEl = bench.querySelector<HTMLElement>('[data-p-subline]');
+    const metricEl = bench.querySelector<HTMLElement>('[data-p-metric]');
+    const msEl = bench.querySelector<HTMLElement>('[data-p-ms]');
+    const secEl = bench.querySelector<HTMLElement>('[data-p-sec]');
+    const cpuBar = bench.querySelector<HTMLElement>('[data-p-cpu-bar]');
+    const audioBar = bench.querySelector<HTMLElement>('[data-p-audio-bar]');
+    const runBtn = bench.querySelector<HTMLButtonElement>('[data-p-run]');
+    const runText = bench.querySelector<HTMLElement>('[data-p-run-text]');
+    const tabs = Array.from(bench.querySelectorAll<HTMLButtonElement>('[data-p-sample]'));
+
+    let active = payload.samples[0];
+    let energy = 0.25;
+    let targetEnergy = 0.25;
+    let phase = 0;
+    let hoverX = 0.5;
+    let ww = 800;
+    let wh = 120;
+    let wdpr = 1;
+
+    const resizeWave = () => {
+      const r = waveCanvas.getBoundingClientRect();
+      wdpr = Math.min(window.devicePixelRatio || 1, 2);
+      ww = Math.max(300, r.width);
+      wh = Math.max(100, r.height);
+      waveCanvas.width = Math.round(ww * wdpr);
+      waveCanvas.height = Math.round(wh * wdpr);
+    };
+    resizeWave();
+    window.addEventListener('resize', resizeWave, { passive: true });
+
+    waveCanvas.addEventListener(
+      'pointermove',
+      (e) => {
+        const r = waveCanvas.getBoundingClientRect();
+        hoverX = (e.clientX - r.left) / Math.max(1, r.width);
+      },
+      { passive: true },
+    );
+
+    const playChime = () => {
+      try {
+        const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        if (!AudioCtx) return;
+        const ac = new AudioCtx();
+        const now = ac.currentTime;
+        [523.25, 659.25, 783.99].forEach((freq, idx) => {
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.04);
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + idx * 0.04 + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.04 + 0.34);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now + idx * 0.04);
+          osc.stop(now + idx * 0.04 + 0.36);
+        });
+      } catch {
+        /* Audio blocked before gesture or unsupported */
+      }
+    };
+
+    const renderSample = (sample: SampleData) => {
+      active = sample;
+      tabs.forEach((b) => {
+        const on = b.dataset.pSample === sample.id;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      if (tokensEl) {
+        tokensEl.innerHTML = '';
+        sample.segments.forEach((seg) => {
+          const span = document.createElement('span');
+          span.className = `seg-chip ${seg.lang === 'en' ? 'is-en' : 'is-zh'}`;
+          span.textContent = seg.text;
+          tokensEl.appendChild(span);
+        });
+      }
+      if (sublineEl) sublineEl.textContent = sample.subline;
+      if (metricEl) metricEl.textContent = sample.metric;
+      if (msEl) msEl.textContent = `${sample.computeMs} ms`;
+      if (secEl) secEl.textContent = `${sample.audioSec.toFixed(1)} s`;
+      if (cpuBar) {
+        const ratioPct = Math.max(2.6, (sample.computeMs / (sample.audioSec * 1000)) * 100);
+        cpuBar.style.width = `${ratioPct.toFixed(2)}%`;
+      }
+    };
+
+    tabs.forEach((b) => {
+      b.addEventListener('click', () => {
+        const found = payload.samples.find((s) => s.id === b.dataset.pSample);
+        if (found) {
+          renderSample(found);
+          targetEnergy = 0.72;
+          setTimeout(() => (targetEnergy = 0.25), 550);
+        }
+      });
+    });
+
+    runBtn?.addEventListener('click', () => {
+      playChime();
+      targetEnergy = 1.0;
+      if (runText) runText.textContent = payload.runningBtn;
+      if (cpuBar && audioBar) {
+        cpuBar.style.transition = 'none';
+        audioBar.style.transition = 'none';
+        cpuBar.style.width = '0%';
+        audioBar.style.width = '0%';
+        void cpuBar.offsetWidth;
+        const cpuPct = Math.max(2.6, (active.computeMs / (active.audioSec * 1000)) * 100);
+        cpuBar.style.transition = `width ${active.computeMs}ms cubic-bezier(0.16, 1, 0.3, 1)`;
+        audioBar.style.transition = 'width 1600ms linear';
+        cpuBar.style.width = `${cpuPct.toFixed(2)}%`;
+        audioBar.style.width = '100%';
+      }
+      setTimeout(() => {
+        if (runText) runText.textContent = payload.runBtn;
+      }, 420);
+      setTimeout(() => {
+        targetEnergy = 0.25;
+      }, 1500);
+    });
+
+    const drawWave = () => {
+      requestAnimationFrame(drawWave);
+      if (!wctx) return;
+      energy += (targetEnergy - energy) * 0.08;
+      phase += 0.03 + energy * 0.045;
+
+      wctx.setTransform(wdpr, 0, 0, wdpr, 0, 0);
+      wctx.clearRect(0, 0, ww, wh);
+
+      const mid = wh * 0.5;
+      const lines = [
+        { amp: 24, freq: 0.014, speed: 1.0, alpha: 0.9, width: 2.0, color: '52, 211, 153' },
+        { amp: 18, freq: 0.021, speed: -1.35, alpha: 0.42, width: 1.3, color: '110, 231, 183' },
+        { amp: 12, freq: 0.009, speed: 0.72, alpha: 0.22, width: 1.0, color: '244, 246, 243' },
+      ];
+
+      lines.forEach((ln) => {
+        wctx.beginPath();
+        for (let x = 0; x <= ww; x += 4) {
+          const nx = x / ww;
+          const envelope = Math.sin(nx * Math.PI);
+          const focus = Math.exp(-Math.pow((nx - hoverX) / 0.28, 2));
+          const y =
+            mid +
+            Math.sin(x * ln.freq + phase * ln.speed) *
+              ln.amp *
+              envelope *
+              (0.35 + energy * 0.95 + focus * 0.22) *
+              Math.cos(nx * 5 - phase * 0.4);
+          if (x === 0) wctx.moveTo(x, y);
+          else wctx.lineTo(x, y);
+        }
+        wctx.strokeStyle = `rgba(${ln.color}, ${ln.alpha})`;
+        wctx.lineWidth = ln.width;
+        wctx.stroke();
+      });
+    };
+    drawWave();
+  }
+</script>
+
+<style>
+  .chapter-num {
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+  }
+
+  .lens-plinth {
+    position: relative;
+    border-radius: 24px;
+    background: linear-gradient(160deg, #ffffff 0%, #edf0ea 100%);
+    border: 1px solid rgba(11, 17, 14, 0.08);
+    padding: 1.75rem;
+    box-shadow: 0 30px 70px -45px rgba(6, 8, 7, 0.25);
+    overflow: hidden;
+  }
+
+  .lens-canvas {
+    width: 100%;
+    height: clamp(240px, 30vw, 330px);
+    display: block;
+  }
+
+  .lens-readout {
+    margin-top: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .comp-bar {
+    height: 4px;
+    width: 100%;
+    border-radius: 999px;
+    background: rgba(11, 17, 14, 0.09);
+    overflow: hidden;
+  }
+  .comp-bar-fill {
+    height: 100%;
+    width: 10.3%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-signal));
+  }
+
+  /* Embedded Leica-dark acoustic glass bay */
+  .acoustic-bay {
+    border-radius: 26px;
+    background:
+      radial-gradient(80% 70% at 80% 0%, rgba(52, 211, 153, 0.09), transparent 65%),
+      #0a0f0c;
+    color: var(--color-obsidian-ink);
+    padding: clamp(1.5rem, 3.5vw, 2.75rem);
+    border: 1px solid rgba(244, 246, 243, 0.08);
+    box-shadow: 0 40px 90px -40px rgba(6, 8, 7, 0.52);
+  }
+
+  .sample-pill {
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.42rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(244, 246, 243, 0.14);
+    color: var(--color-obsidian-muted);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.22s var(--ease-cinema);
+  }
+  .sample-pill:hover {
+    color: var(--color-obsidian-ink);
+    border-color: rgba(244, 246, 243, 0.34);
+  }
+  .sample-pill.is-active {
+    background: var(--color-obsidian-ink);
+    color: var(--color-obsidian);
+    border-color: var(--color-obsidian-ink);
+  }
+
+  .token-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+  .token-row :global(.seg-chip) {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.6vw, 2.15rem);
+    line-height: 1.3;
+    padding: 0.12rem 0.48rem;
+    border-radius: 8px;
+    transition: background-color 0.25s ease;
+  }
+  .token-row :global(.seg-chip.is-zh) {
+    color: var(--color-obsidian-ink);
+    background: rgba(244, 246, 243, 0.06);
+  }
+  .token-row :global(.seg-chip.is-en) {
+    color: var(--color-signal-bright);
+    background: rgba(52, 211, 153, 0.14);
+    font-style: italic;
+  }
+
+  .synth-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.78rem 1.45rem;
+    border-radius: 999px;
+    background: var(--color-signal);
+    color: #05140d;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 0;
+    cursor: pointer;
+    transition: transform 0.22s var(--ease-cinema), background-color 0.2s ease, box-shadow 0.25s ease;
+    box-shadow: 0 0 28px rgba(52, 211, 153, 0.28);
+  }
+  .synth-trigger:hover {
+    transform: translateY(-1px);
+    background: var(--color-signal-bright);
+    box-shadow: 0 0 36px rgba(52, 211, 153, 0.44);
+  }
+  .trigger-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #05140d;
+  }
+
+  .wave-stage {
+    height: 120px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(244, 246, 243, 0.07);
+    overflow: hidden;
+  }
+  .wave-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .race-track {
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(244, 246, 243, 0.1);
+    overflow: hidden;
+  }
+  .race-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+  .race-cpu {
+    background: var(--color-signal);
+    box-shadow: 0 0 12px rgba(52, 211, 153, 0.7);
+  }
+  .race-audio {
+    background: rgba(244, 246, 243, 0.5);
+  }
+</style>

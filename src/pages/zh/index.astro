@@ -1,18 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
-import HeroStage from '../../components/home/HeroStage.astro';
-import ShiftMorph from '../../components/home/ShiftMorph.astro';
-import LiveWorkbench from '../../components/home/LiveWorkbench.astro';
-import CraftSection from '../../components/home/CraftSection.astro';
-import FieldNotes from '../../components/home/FieldNotes.astro';
-import DoorFinale from '../../components/home/DoorFinale.astro';
+import OpeningStage from '../../components/home/OpeningStage.astro';
+import ParadeeStage from '../../components/home/ParadeeStage.astro';
+import ToolsSpread from '../../components/home/ToolsSpread.astro';
+import SimulationStage from '../../components/home/SimulationStage.astro';
+import StudioAndFinale from '../../components/home/StudioAndFinale.astro';
 ---
 
-<Base initialDarkNav>
-  <HeroStage />
-  <ShiftMorph />
-  <LiveWorkbench />
-  <CraftSection />
-  <FieldNotes />
-  <DoorFinale />
+<Base alternates={{ en: '/', zh: '/zh/' }} langHrefs={{ en: '/', zh: '/zh/' }} initialDarkNav>
+  <OpeningStage />
+  <ParadeeStage />
+  <ToolsSpread />
+  <SimulationStage />
+  <StudioAndFinale />
 </Base>

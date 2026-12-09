@@ -1,0 +1,378 @@
+---
+import { getCollection } from 'astro:content';
+import { getDict } from '../../i18n';
+import {
+  BLOG_COLLECTION,
+  blogIndexPath,
+  estimateReadingTime,
+  formatDate,
+  postPath,
+  sortByDateDesc,
+} from '../../lib/blog';
+import type { Locale } from '../../i18n';
+
+const locale: Locale = Astro.currentLocale === 'zh' ? 'zh' : 'en';
+const dict = getDict(locale);
+const st = dict.film.studio;
+const f = dict.film.finale;
+const rawPosts = await getCollection(BLOG_COLLECTION[locale]);
+const posts = rawPosts.filter((p) => !p.data.draft).sort(sortByDateDesc);
+const blogIndexHref = blogIndexPath(locale);
+---
+
+<!-- ==========================================================================
+     MOVEMENT V · ONE HOUSE, TWO HANDS + SELECTED ESSAYS (Alabaster Gallery)
+     ========================================================================== -->
+<section id="studio" class="studio-stage stage-alabaster py-28 md:py-40">
+  <div class="container-cinema">
+    <div class="max-w-[52rem]" data-reveal>
+      <div class="flex items-center gap-4">
+        <span class="chapter-pill num-tab">{st.chapter}</span>
+        <span class="kicker text-[var(--color-primary)]">{st.eyebrow}</span>
+      </div>
+
+      <h2 class="cinema-h2 mt-6 text-[var(--color-ink)]">
+        <span class="block">{st.headline}</span>
+        <em class="accent-em block">{st.headlineAccent}</em>
+      </h2>
+
+      <p class="mt-7 max-w-[38rem] text-lg font-medium leading-relaxed text-[var(--color-ink)]">
+        {st.lead}
+      </p>
+      <p class="mt-3 max-w-[38rem] text-base leading-relaxed text-[var(--color-muted)]">
+        {st.body}
+      </p>
+    </div>
+
+    <!-- Interactive Split-Material Diptych (Obsidian Engineering × Alabaster Design Studio) -->
+    <div class="diptych mt-16 md:mt-20" data-diptych data-reveal>
+      <!-- Dynamic emerald light seam that tracks cursor vertical position -->
+      <div class="diptych-seam" data-diptych-seam aria-hidden="true"></div>
+
+      <!-- Left Wing: Obsidian Engineering -->
+      <div class="wing wing-dark">
+        <div class="flex items-center justify-between gap-4">
+          <span class="mono-label text-[var(--color-signal)]">01 · {st.engDomain}</span>
+          <span class="wing-dot bg-[var(--color-signal)]" aria-hidden="true"></span>
+        </div>
+        <h3 class="cinema-h3 mt-10 text-[var(--color-obsidian-ink)]">{st.engTitle}</h3>
+        <p class="mt-5 max-w-[28rem] text-base leading-relaxed text-[var(--color-obsidian-muted)]">
+          {st.engBody}
+        </p>
+        <div class="mt-10 pt-6 border-t border-white/10 font-mono text-xs text-[var(--color-obsidian-muted)]">
+          ONNX Distillation · Probabilistic Routing · Agent Harnesses
+        </div>
+      </div>
+
+      <!-- Right Wing: Alabaster Design Studio -->
+      <div class="wing wing-light">
+        <div class="flex items-center justify-between gap-4">
+          <span class="mono-label text-[var(--color-primary)]">02 · {st.designDomain}</span>
+          <span class="wing-dot bg-[var(--color-primary)]" aria-hidden="true"></span>
+        </div>
+        <h3 class="cinema-h3 mt-10 text-[var(--color-ink)]">{st.designTitle}</h3>
+        <p class="mt-5 max-w-[28rem] text-base leading-relaxed text-[var(--color-muted)]">
+          {st.designBody}
+        </p>
+        <div class="mt-10 border-t border-[var(--color-rule)] pt-6">
+          <a
+            href={st.designHref}
+            target="_blank"
+            rel="noreferrer"
+            class="link-editorial text-[var(--color-primary)]"
+          >
+            {st.designCta} <span class="arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Selected Essays — Airy Editorial Index -->
+    {
+      posts.length > 0 && (
+        <div class="mt-28 border-t border-[var(--color-rule)] pt-20 md:mt-36 md:pt-24" data-reveal>
+          <div class="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <span class="kicker text-[var(--color-primary)]">{st.notesEyebrow}</span>
+              <h3 class="cinema-h3 mt-3 text-[var(--color-ink)]">{st.notesHeading}</h3>
+            </div>
+            <a href={blogIndexHref} class="link-editorial text-[var(--color-muted)] hover:text-[var(--color-ink)]">
+              {st.notesAll} <span class="arrow">→</span>
+            </a>
+          </div>
+
+          <div class="mt-10 divide-y divide-[var(--color-rule)] border-y border-[var(--color-rule)]">
+            {posts.slice(0, 3).map((post) => {
+              const mins = estimateReadingTime(post.body ?? '', locale);
+              return (
+                <a href={postPath(locale, post.id)} class="essay-row group">
+                  <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--color-muted)] md:w-52 md:shrink-0">
+                    <time datetime={post.data.publishedAt.toISOString()}>
+                      {formatDate(post.data.publishedAt, locale)}
+                    </time>
+                    <span>·</span>
+                    <span>{dict.blog.readTime.replace('{n}', String(mins))}</span>
+                  </div>
+
+                  <div class="flex-1">
+                    <h4 class="font-display text-2xl leading-snug text-[var(--color-ink)] transition-colors group-hover:text-[var(--color-primary)] sm:text-[1.75rem]">
+                      {post.data.title}
+                    </h4>
+                    <p class="mt-2 max-w-[44rem] text-sm leading-relaxed text-[var(--color-muted)]">
+                      {post.data.dek}
+                    </p>
+                  </div>
+
+                  <span
+                    class="essay-arrow hidden text-lg text-[var(--color-muted)] transition-all group-hover:translate-x-1.5 group-hover:text-[var(--color-primary)] md:inline-block"
+                    aria-hidden="true"
+                  >
+                    →
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<!-- ==========================================================================
+     CINEMA FINALE · THE QUIET DOOR (Deep Obsidian)
+     ========================================================================== -->
+<section id="contact" class="finale-stage stage-obsidian" data-nav-theme="dark">
+  <div class="finale-glow" aria-hidden="true"></div>
+
+  <div class="container-cinema relative z-10 py-32 text-center md:py-44">
+    <div class="mx-auto max-w-[68rem]" data-reveal>
+      <span class="kicker text-[var(--color-signal)]">{f.eyebrow}</span>
+
+      <h2 class="cinema-h1 mt-7 text-[var(--color-obsidian-ink)]">
+        <span class="block">{f.line1}</span>
+        <em class="accent-em block">{f.line2Accent}</em>
+      </h2>
+
+      <p class="mx-auto mt-8 max-w-[34rem] text-base leading-relaxed text-[var(--color-obsidian-muted)] sm:text-lg">
+        {f.sub}
+      </p>
+
+      <div class="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <button
+          type="button"
+          class="email-pill"
+          data-copy-email={f.email}
+          data-label-default={f.copyBtn}
+          data-label-copied={f.copiedBtn}
+        >
+          <span class="font-mono text-base tracking-tight text-[var(--color-obsidian-ink)] sm:text-lg">
+            {f.email}
+          </span>
+          <span class="copy-tag" data-copy-tag>{f.copyBtn}</span>
+        </button>
+
+        <a href={`mailto:${f.email}`} class="mail-pill">
+          {f.mailBtn} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <p class="mt-10 font-mono text-xs tracking-wider text-[var(--color-obsidian-muted)]/70">
+        {f.quietNote}
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* Diptych optical seam tracking pointer Y */
+  const diptych = document.querySelector<HTMLElement>('[data-diptych]');
+  const seam = document.querySelector<HTMLElement>('[data-diptych-seam]');
+  if (diptych && seam) {
+    diptych.addEventListener(
+      'pointermove',
+      (e) => {
+        const r = diptych.getBoundingClientRect();
+        const yPct = ((e.clientY - r.top) / Math.max(1, r.height)) * 100;
+        seam.style.setProperty('--seam-y', `${yPct.toFixed(1)}%`);
+      },
+      { passive: true },
+    );
+  }
+
+  /* One-click email copy with crisp visual feedback */
+  const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+  const copyTag = document.querySelector<HTMLElement>('[data-copy-tag]');
+  if (copyBtn && copyTag) {
+    let timer: number | undefined;
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.copyEmail || 'hi@greenerai.top';
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        /* fallback silently if clipboard API restricted */
+      }
+      copyBtn.classList.add('is-copied');
+      copyTag.textContent = copyBtn.dataset.labelCopied || 'Copied';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        copyBtn.classList.remove('is-copied');
+        copyTag.textContent = copyBtn.dataset.labelDefault || 'Copy';
+      }, 2200);
+    });
+  }
+</script>
+
+<style>
+  .chapter-pill {
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+  }
+
+  .diptych {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid rgba(11, 17, 14, 0.1);
+    box-shadow: 0 36px 90px -50px rgba(6, 8, 7, 0.35);
+  }
+  @media (min-width: 900px) {
+    .diptych {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .diptych-seam {
+    display: none;
+  }
+  @media (min-width: 900px) {
+    .diptych-seam {
+      display: block;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      transform: translateX(-50%);
+      z-index: 4;
+      pointer-events: none;
+      background: radial-gradient(
+        140px 180px at 50% var(--seam-y, 50%),
+        rgba(52, 211, 153, 0.95) 0%,
+        rgba(52, 211, 153, 0.25) 45%,
+        transparent 100%
+      );
+    }
+  }
+
+  .wing {
+    padding: clamp(2rem, 4.5vw, 3.75rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .wing-dark {
+    background:
+      radial-gradient(90% 80% at 100% 50%, rgba(52, 211, 153, 0.11), transparent 65%),
+      #090e0b;
+    color: var(--color-obsidian-ink);
+  }
+  .wing-light {
+    background:
+      radial-gradient(90% 80% at 0% 50%, rgba(4, 120, 87, 0.06), transparent 65%),
+      #ffffff;
+    color: var(--color-ink);
+  }
+  .wing-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+  }
+
+  .essay-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 2rem 0;
+    transition: padding-left 0.28s var(--ease-cinema);
+  }
+  @media (min-width: 768px) {
+    .essay-row {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 2.5rem;
+    }
+    .essay-row:hover {
+      padding-left: 0.65rem;
+    }
+  }
+
+  .finale-stage {
+    position: relative;
+    overflow: hidden;
+  }
+  .finale-glow {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    width: min(900px, 95vw);
+    height: 520px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+      ellipse at center,
+      rgba(52, 211, 153, 0.14) 0%,
+      rgba(4, 120, 87, 0.04) 45%,
+      transparent 72%
+    );
+    pointer-events: none;
+  }
+
+  .email-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.78rem 0.85rem 0.78rem 1.5rem;
+    border-radius: 999px;
+    background: rgba(244, 246, 243, 0.06);
+    border: 1px solid rgba(244, 246, 243, 0.18);
+    cursor: pointer;
+    transition: all 0.25s var(--ease-cinema);
+  }
+  .email-pill:hover {
+    border-color: var(--color-signal);
+    background: rgba(52, 211, 153, 0.1);
+  }
+  .email-pill.is-copied {
+    border-color: var(--color-signal);
+  }
+  .copy-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.42rem 0.9rem;
+    border-radius: 999px;
+    background: var(--color-signal);
+    color: #05140d;
+  }
+
+  .mail-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.95rem 1.55rem;
+    border-radius: 999px;
+    border: 1px solid rgba(244, 246, 243, 0.18);
+    color: var(--color-obsidian-ink);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.25s var(--ease-cinema);
+  }
+  .mail-pill:hover {
+    border-color: var(--color-obsidian-ink);
+    background: rgba(244, 246, 243, 0.06);
+  }
+</style>

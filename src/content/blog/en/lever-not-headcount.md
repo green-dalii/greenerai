@@ -1,120 +1,58 @@
 ---
-title: 'A company is a lever, not a headcount.'
-dek: 'The department was how the work got handed along. We stopped handing it along.'
+title: 'Why the weights and the pixels belong in the same room'
+dek: 'Most AI teams ship ugly demos; most design studios stop at the API boundary. Here is what changed when we collapsed both practices into one small house — and what our open-source work taught us along the way.'
 category: Essay
 tags:
-  - Handoffs
-  - Org design
-  - Method
+  - Craft
+  - AI Systems
+  - Studio
 publishedAt: 2026-11-14
-pullquote: 'The handoff was the cost.'
+pullquote: 'When the person compressing the weights is the same person kerning the headline, the seam disappears.'
 featured: true
 ---
 
-A department is a map of its handoffs.
+Spend an hour clicking through recent AI product launches and you start noticing a strange, symmetrical failure.
 
-Ours has almost none. The work that usually takes a research team, an engineering team, a design studio, and an operations team is done here, across the same projects, with a set of instruments built along the way.
+On one side sit deep engineering teams who built something genuinely impressive — a clever agent harness, a fast model, a novel retrieval layer — and then wrapped it in an interface that looks like an unfinished admin panel from 2016. Everything is a grey box, a streaming wall of text, and a disclaimer.
 
-It reads as a boast. It is meant as an observation about what a small unit can now carry.
+On the other side sit acclaimed design studios producing breathtaking landing pages and Figma prototypes for AI products they have never actually run against a real model. The typography glows, the motion curves purr — until engineering tries to wire up real inference latency, probabilistic failures, and rate limits, and the entire interaction collapses into a spinner.
 
-## The cost.
+We built **Greener-Dalii** because we got tired of watching great engineering get flattened by clumsy interfaces, and great design get shattered by contact with real models.
 
-A department is not a collection of people. It is a map of its handoffs.
+## The hidden tax of the handoff
 
-A researcher hands off to a designer. The designer hands off to a builder. The builder hands off to whoever ships it, and someone else is supposed to check it. Each boundary has a price: context compressed into a document, a meeting, or a ticket; time spent waiting; the truth of the work retold by someone who did not do it.
+In a traditional company, the split isn't an accident; it's the floor plan. Research writes a memo and tosses it over to design. Design exports a static Figma file and tosses it over to frontend. Backend wires up an API and tosses it over to QA.
 
-The org chart is that map. A manager's job, in large part, is to keep the handoffs from failing.
+Every wall between those rooms charges a tax. Context gets flattened into tickets. Subtle intuitions about what a model can do in 140 milliseconds — or where it reliably hallucinates — never reach the designer shaping the screen. By the time a user touches the finished product, nobody in the building actually felt the whole loop from end to end.
 
-This is not a complaint about bureaucracy. It is an explanation of why the department existed: the loop was too large for one person, so it was cut into pieces small enough for specialists, and the pieces were glued together with process.
+For decades, you had no choice: every stage required a separate department because every stage was slow and expensive. Today, three things have quietly shifted beneath our feet. First, rough generation is nearly free — you can test six real interactive directions in code before a traditional team finishes scheduling a design review. Second, coordination can live inside software harnesses instead of endless status meetings. Third, small tools let a tight team verify its own assumptions in the open.
 
-## The loop.
+The point isn't working harder or celebrating smallness for its own sake. It's noticing that when the handoff disappears, the material changes. You start designing *with* the physics of the model instead of painting over them.
 
-The work has a shape:
+## Four ways we pressure-tested this on ourselves
 
-**Research → design → build → ship → verify → back to research.**
+Before pitching an "AI-native workflow" to anyone else, we wanted artifacts anyone could download, inspect, break, or run on their own machine.
 
-Most firms are good at one or two stages and borrow the rest — a studio for design, a dev shop for build, a lab for research. Then the parts are handed along, and the handoffs become the company.
+**1. Speech that lives inside the interface ([Paradee-zh](https://github.com/green-dalii/paradee-zh)).**  
+Distilling an 82M bilingual TTS teacher into a single 8.46 MB int8 ONNX file (7.885M params) running 35–37× real time on one CPU thread wasn't just a compression exercise. It was an interface decision: once voice takes 140ms locally with zero network round-trip, you can treat speech as a tactile UI material. And because honest engineering matters more than flattering charts, we published the −0.38 MOS Mandarin naturalness gap on UTMOS22 right alongside the weights.
 
-We run the whole loop. That is the claim, and it is what gets tested.
+**2. Knowing when a model is overthinking ([Shift-Router](https://shiftrouter.greenerai.top)).**  
+Watching coding agents burn frontier reasoning tokens to fix a broken Markdown link felt absurd — almost as absurd as watching a 20-minute refactor die because an upstream provider threw an HTTP 429. So we wrote a zero-dependency, 710 KB probabilistic router (`2,156` downloads in the last 30 days across `pi-shift-router` and `dsh-shift-router`) that weighs each turn in milliseconds, keeping routine edits fast, escalating genuine complexity, and failing over mid-turn without dropping context.
 
-It is a loop, not a waterfall. Verification is not the last step; it decides whether the next research question is worth asking. A failed gate is a result. A shipped thing nobody can check is a liability.
+**3. Knowledge that keeps its receipts ([Karpathy LLM Wiki](https://llmwiki.greenerai.top)).**  
+People don't actually want an AI that paraphrases their life's notes into confident, untraceable prose. They want synthesis that stays anchored to their own words. Our open-source Obsidian plugin (`76,894` community downloads, `837★`) compiles local Markdown vaults into an interactive wiki where every generated claim points straight back to the exact source line.
 
-The point is not to work more. A lever does not replace the hand; it changes how much the hand can move.
+**4. Knowing when the math says "stop" ([OpenTTD Agent](https://github.com/green-dalii/openttd-agent)).**  
+Most agent demos stop at the cherry-picked highlight reel. In our live OpenTTD transport simulation harness — where an LLM receives raw game facts and typed tools with zero scripted strategy — the agent has verified profitable autonomous freight lines (`+14.13/day` over 151 days, and `+20.66`, `+36.90`, `+36.91` profit per day across three fresh gate runs). Yet when we tested whether cross-run memory improves performance on paired seeds, 4 pairs ran and 2 arrived valid (`+8.11` and `+8.59/day`) with a paired coefficient of variation of `1.12`. Do the power math and you find a sobering truth: reliably confirming a +20% lift under that variance requires roughly **500 pairs (~1.25 billion tokens)**, while the industry's favorite 5v5 benchmark carries just **8–20% statistical power**. So we published the verdict as **"not determinable."** Refusing to sell noise as a breakthrough is part of the craft.
 
-Know, taste, do: the three things the loop draws on. None of them is evidence. Verify is.
+## What this shape can — and cannot — do
 
-## What changed.
+Working as a unified engineering-and-design house isn't magic, and it comes with real edges.
 
-For most of the last century, every stage of the loop was expensive. Every stage needed people who did nothing else: researchers for research, a studio for design, engineers for build, operators for ship. Verify needed a separate team, because the people who built the thing should not be the ones to check it.
+We don't have an endless bench. We can't run ten client engagements in parallel, and we have zero interest in growing into an agency that sells hours through layers of account managers. When you work with us, the person arguing with you about typography and interaction physics on Tuesday morning is the exact person profiling inference latency on Tuesday afternoon.
 
-The cost of the handoffs was the cost of the company.
+The hardest trade-off in a tight studio is guarding against tunnel vision — making sure there is always a sharp second perspective in the room. That is why we lean so heavily on open-source releases, hard evaluation gates, and letting real users poke holes in our work. Shipping in public is the fastest cure for falling in love with your own ideas.
 
-Three costs collapsed at once.
+## If you're building something worth caring about
 
-Generation became cheap. A model can produce a plausible first draft of almost anything in seconds, cheap enough to throw away. The work did not disappear. A great deal of the labor did.
-
-Coordination became encodable. Context can live in a tool instead of a handoff document. A harness can hold the protocol, the constraints, and the memory that used to pass between people.
-
-Verification became something a stranger could do. A claim can carry its source; a run can carry its log. The person who built the thing can publish evidence a stranger can inspect.
-
-Those three changes are why the loop no longer needs a department — for the work we take on: software, models, interfaces, and the receipts for all three. Not because of heroics. Because the handoffs are gone.
-
-## The instruments are stage equipment.
-
-The tools are not the company. They are the equipment for each stage, and they will change.
-
-Research runs on a bilingual voice model: a teacher with 82 million parameters compressed into a student with 7.885 million, then quantized to a single 8.46 MB file that runs at 35–37× real time on one CPU thread. The release check passes six of six.
-
-The evaluation that came before it passes three of five; both failures are calibration, not the model, and we left them in. We report both because reporting only the six would be picking the flattering number. Chinese naturalness is 0.38 MOS below the teacher on UTMOS22, an instrument rather than a listener panel. All of it is public now: the card, the weights, the failures.
-
-Build runs on a harness that lets a language model play a live transport simulation. It gives the model facts, mechanisms, and typed tools; it does not give it a strategy. The agent now runs profitable freight lines in live simulation (+20.66 / +36.90 / +36.91 operating profit per game day across three fresh gate runs), while the open question of cross-run memory stays honestly marked "not determinable" (earlier 5v5 comparisons carried only 8–20% statistical power). Each run keeps its savegame, and the full record is in [the repository](https://github.com/green-dalii/openttd-agent).
-
-Design is the one stage with no instrument: a page, a rejected draft, and a reason. It decides what deserves to exist, and it is trained by making things and throwing most of them away.
-
-Ship is the sites themselves — this one, the studio site, and the sites for the instruments — designed, built, and deployed by the same hands that wrote the copy.
-
-Verify is gates and receipts: every number we publish traces to a source you can open — a file, an API call, a command. The ones that don't carry a source are marked internal and stay that way.
-
-The names will change, and some of these will stop. The loop will not.
-
-## The method.
-
-A loop run this way only works if quality does not depend on the mood of the person running it. So the loop has a method:
-
-**Claim → gate → build → receipt.**
-
-Write the claim down before the build: what will be true when this works. Set the gate before the build: a number that is allowed to fail. Build the smallest piece that can produce the number. Publish the receipt, including the failure.
-
-This is not a process diagram. It is what keeps the loop from being an opinion. The claim is public. The gate is public. The result is public, or it did not happen.
-
-Two experiments in the voice project were rejected this way. One tried to fix a mismatch by retraining the decoder; the numbers got worse. The other tried a short GAN fine-tune; they got worse again. Both are written down. The project is stronger because the failures are inspectable.
-
-## What this form cannot do.
-
-There is no bench. If the work stops, it stops. A client who needs two projects at once gets one of them later. A skill we do not have is either learned or declined.
-
-That is the real limit, and better instruments do not remove it.
-
-The hardest part is not the missing skill; it is the missing second opinion. When we are wrong about a model, there is no one in the room who has seen that failure before. We have to build the second opinion out of gates, or borrow someone else's eyes. It is slower, and it is the honest cost of the form.
-
-What the loop changes is the shape of the limit. The question is no longer how many people to hire. It is how much of the loop can be made to run twice.
-
-This is not a scaling story. A loop someone else can run is. That is not proven yet.
-
-Hiring was the old way to make the loop bigger: add a person at the stage that is slow. That is still available to us. It is just no longer the first move.
-
-## What is not built yet.
-
-The first is verification at the level of the work, not the number. The [front page](/#work) can prove a download count. It cannot yet prove that a sentence in a proposal came from a specific document and was changed by a specific person. That is the next layer: work that carries its own evidence.
-
-The second is repetition. A loop run this way is an existence proof. A loop someone else can run — or the same person can run on a different problem without starting from zero — is a company. The write-ups, the gates, the receipts: those are the first attempts to make the loop portable.
-
-If that works, the unit economics change. Not because the unit is cheaper than a team, but because the handoffs stop being the thing you pay for.
-
-## What done means.
-
-If you are building an AI product and want all five stages run — research, design, build, ship, verify — write to [hi@greenerai.top](mailto:hi@greenerai.top). We take a small number of projects at a time. Start with a sentence about what "done" means.
-
-If you are interested in the company model rather than a project, the same address works. We are not raising. We are publishing the method and looking for people who want to test it.
-
-The tools are open, and so is the voice model now. The numbers have receipts.
+Whether you need a core workflow rebuilt around what models can actually do today, a custom edge model or agent harness, or a product experience designed and engineered as one indivisible piece — write directly to [hi@greenerai.top](mailto:hi@greenerai.top). Tell us what feels heavier than it should, and what an extraordinary version of it would feel like.

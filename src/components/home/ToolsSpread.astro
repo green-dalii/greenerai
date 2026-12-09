@@ -1,0 +1,641 @@
+---
+import { getDict } from '../../i18n';
+
+const dict = getDict(Astro.currentLocale);
+const t = dict.film.tools;
+const r = t.router;
+const w = t.wiki;
+const firstScenario = r.scenarios[0];
+---
+
+<section id="tools" class="tools-stage stage-alabaster pb-28 pt-10 md:pb-40 md:pt-16">
+  <div class="container-cinema">
+    <!-- Quiet gallery chapter lead -->
+    <div class="border-t border-[var(--color-rule)] pt-14 md:pt-20" data-reveal>
+      <div class="flex flex-wrap items-baseline justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <span class="chapter-pill num-tab">{t.chapter}</span>
+          <span class="kicker text-[var(--color-muted)]">{t.introSub}</span>
+        </div>
+      </div>
+      <h2 class="cinema-h2 mt-6 max-w-[22ch] text-[var(--color-ink)]">
+        {t.introLead}
+      </h2>
+    </div>
+
+    <!-- ======================================================================
+         EXHIBIT 02 · SHIFT-ROUTER (Draggable Confidence Threshold τ Console)
+         ====================================================================== -->
+    <div class="mt-20 grid grid-cols-1 items-center gap-12 lg:mt-28 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5" data-reveal>
+        <span class="kicker text-[var(--color-primary)]">{r.eyebrow}</span>
+        <h3 class="cinema-h3 mt-4 text-[var(--color-ink)]">{r.headline}</h3>
+        <p class="mt-5 text-base leading-relaxed text-[var(--color-muted)]">{r.story}</p>
+        <p class="mt-5 font-mono text-xs tracking-wide text-[var(--color-ink-2)]">
+          {r.statLine}
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center gap-6">
+          <a
+            href="https://shiftrouter.greenerai.top"
+            target="_blank"
+            rel="noreferrer"
+            class="link-editorial text-[var(--color-primary)]"
+          >
+            {r.siteCta} <span class="arrow">↗</span>
+          </a>
+          <a
+            href="https://www.npmjs.com/package/pi-shift-router"
+            target="_blank"
+            rel="noreferrer"
+            class="link-editorial text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+          >
+            {r.npmCta} <span class="arrow">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7" data-reveal>
+        <div class="router-console" data-router-console>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="mono-label text-[var(--color-muted)]">{r.scenarioLabel}</span>
+            <div class="flex flex-wrap gap-2">
+              {
+                r.scenarios.map((sc, idx) => (
+                  <button
+                    type="button"
+                    class:list={['sc-btn', idx === 0 && 'is-active']}
+                    data-r-sc={sc.id}
+                  >
+                    {sc.label}
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <p class="mt-5 rounded-xl bg-[var(--color-paper)] px-4 py-3 font-mono text-xs leading-relaxed text-[var(--color-ink-2)]" data-r-prompt>
+            {firstScenario.prompt}
+          </p>
+
+          <!-- Live Probability Curve + Draggable Threshold Knife-Edge -->
+          <div class="mt-6">
+            <div class="flex items-end justify-between gap-4">
+              <div>
+                <span class="mono-label text-[var(--color-muted)]">{r.probLabel}</span>
+                <div class="mt-0.5 font-mono text-3xl font-medium text-[var(--color-ink)] num-tab" data-r-prob>
+                  {firstScenario.pFast.toFixed(2)}
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="mono-label text-[var(--color-muted)]">{r.thresholdLabel}</span>
+                <div class="mt-0.5 font-mono text-xl font-medium text-[var(--color-primary)] num-tab" data-r-tau>
+                  0.60
+                </div>
+              </div>
+            </div>
+
+            <div class="curve-frame mt-4">
+              <svg viewBox="0 0 500 110" class="h-full w-full" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="fastZoneGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="rgba(4, 120, 87, 0.04)"></stop>
+                    <stop offset="100%" stop-color="rgba(4, 120, 87, 0.22)"></stop>
+                  </linearGradient>
+                </defs>
+                <!-- Fast zone shading right of tau -->
+                <rect data-r-zone x="300" y="0" width="200" height="110" fill="url(#fastZoneGrad)"></rect>
+                <!-- Smooth bell-curve probability density around P(fast) -->
+                <path data-r-curve d="" fill="rgba(11, 17, 14, 0.06)" stroke="#0b110e" stroke-width="2"></path>
+                <!-- Draggable threshold vertical line -->
+                <line data-r-tau-line x1="300" y1="0" x2="300" y2="110" stroke="#047857" stroke-width="2" stroke-dasharray="4 4"></line>
+                <!-- Active P(fast) dot -->
+                <circle data-r-dot cx="460" cy="26" r="5.5" fill="#047857" stroke="#ffffff" stroke-width="2"></circle>
+              </svg>
+            </div>
+
+            <div class="mt-4">
+              <input
+                type="range"
+                min="15"
+                max="95"
+                value="60"
+                step="1"
+                aria-label={r.thresholdLabel}
+                class="cinema-slider"
+                data-r-slider
+              />
+            </div>
+          </div>
+
+          <!-- 3 Signal Rails -->
+          <div class="mt-6 grid grid-cols-3 gap-2.5">
+            <div class="rail-pill is-lit-fast" data-r-rail="fast">
+              <span class="rail-dot"></span>
+              <span>{r.routeFast}</span>
+            </div>
+            <div class="rail-pill" data-r-rail="strong">
+              <span class="rail-dot"></span>
+              <span>{r.routeStrong}</span>
+            </div>
+            <div class="rail-pill" data-r-rail="failover">
+              <span class="rail-dot"></span>
+              <span>{r.routeFailover}</span>
+            </div>
+          </div>
+
+          <p class="mt-4 text-xs leading-relaxed text-[var(--color-muted)]" data-r-note>
+            {firstScenario.fastNote}
+          </p>
+
+          <script is:inline type="application/json" data-r-payload set:html={JSON.stringify(r.scenarios)} />
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         EXHIBIT 03 · KARPATHY LLM WIKI (Optical Thread Citation Loupe)
+         ====================================================================== -->
+    <div class="mt-28 border-t border-[var(--color-rule)] pt-20 lg:mt-36 lg:pt-28" data-reveal>
+      <div class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <span class="kicker text-[var(--color-primary)]">{w.eyebrow}</span>
+          <h3 class="cinema-h3 mt-4 text-[var(--color-ink)]">{w.headline}</h3>
+          <p class="mt-5 max-w-[40rem] text-base leading-relaxed text-[var(--color-muted)]">
+            {w.story}
+          </p>
+        </div>
+        <div class="flex flex-col items-start gap-4 lg:col-span-5 lg:items-end">
+          <p class="font-mono text-xs tracking-wide text-[var(--color-ink-2)]">{w.statLine}</p>
+          <div class="flex flex-wrap items-center gap-6">
+            <a
+              href="https://llmwiki.greenerai.top"
+              target="_blank"
+              rel="noreferrer"
+              class="link-editorial text-[var(--color-primary)]"
+            >
+              {w.siteCta} <span class="arrow">↗</span>
+            </a>
+            <a
+              href="https://github.com/GD4AI/obsidian-llm-wiki"
+              target="_blank"
+              rel="noreferrer"
+              class="link-editorial text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+            >
+              {w.githubCta} <span class="arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optical Bezier Citation Stage -->
+      <div class="wiki-loupe mt-12" data-wiki-loupe>
+        <!-- Dynamic SVG Optical Laser Thread (desktop) -->
+        <svg class="wiki-threads hidden lg:block" data-wiki-svg aria-hidden="true">
+          <path class="thread-glow" data-wiki-path-glow d=""></path>
+          <path class="thread-core" data-wiki-path-core d=""></path>
+          <circle class="thread-node" data-wiki-dot-l r="4" cx="-20" cy="-20"></circle>
+          <circle class="thread-node" data-wiki-dot-r r="4" cx="-20" cy="-20"></circle>
+        </svg>
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-14">
+          <!-- Left: Synthesized Claims -->
+          <div class="lg:col-span-6">
+            <div class="flex items-center justify-between pb-3">
+              <span class="mono-label text-[var(--color-primary)]">{w.synthTitle}</span>
+              <span class="text-xs text-[var(--color-muted)]">{w.hint}</span>
+            </div>
+
+            <div class="flex flex-col gap-3">
+              {
+                w.claims.map((cl, idx) => (
+                  <button
+                    type="button"
+                    class:list={['wiki-claim', idx === 0 && 'is-active']}
+                    data-w-claim={cl.id}
+                  >
+                    <span class="claim-copy">{cl.text}</span>
+                    <span class="claim-ref num-tab">L{cl.lineNum}</span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- Right: Raw Local Markdown Vault -->
+          <div class="lg:col-span-6">
+            <div class="flex items-center justify-between pb-3">
+              <span class="mono-label text-[var(--color-obsidian-muted)]">{w.vaultTitle}</span>
+              <span class="font-mono text-[0.7rem] text-[var(--color-signal)]">local-first</span>
+            </div>
+
+            <div class="vault-pane">
+              {
+                w.vaultLines.map((ln) => (
+                  <div
+                    class:list={[
+                      'vault-row',
+                      ln.claimId === 'c1' && 'is-active',
+                      ln.claimId && 'is-linkable',
+                    ]}
+                    data-w-line={ln.claimId ?? undefined}
+                  >
+                    <span class="vault-num num-tab">{ln.num}</span>
+                    <span class="vault-txt">{ln.text}</span>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* --------------------------------------------------------------------------
+     1) Shift-Router Interactive Threshold τ Console
+     -------------------------------------------------------------------------- */
+  const routerEl = document.querySelector<HTMLElement>('[data-router-console]');
+  if (routerEl) {
+    interface RScenario {
+      id: string;
+      label: string;
+      prompt: string;
+      pFast: number;
+      forceFailover?: boolean;
+      fastNote: string;
+      strongNote: string;
+      failoverNote: string;
+    }
+    const payloadRaw = routerEl.querySelector<HTMLScriptElement>('[data-r-payload]')?.textContent;
+    const scenarios: RScenario[] = payloadRaw ? JSON.parse(payloadRaw) : [];
+
+    const scBtns = Array.from(routerEl.querySelectorAll<HTMLButtonElement>('[data-r-sc]'));
+    const promptEl = routerEl.querySelector<HTMLElement>('[data-r-prompt]');
+    const probEl = routerEl.querySelector<HTMLElement>('[data-r-prob]');
+    const tauEl = routerEl.querySelector<HTMLElement>('[data-r-tau]');
+    const noteEl = routerEl.querySelector<HTMLElement>('[data-r-note]');
+    const slider = routerEl.querySelector<HTMLInputElement>('[data-r-slider]');
+    const curvePath = routerEl.querySelector<SVGPathElement>('[data-r-curve]');
+    const zoneRect = routerEl.querySelector<SVGRectElement>('[data-r-zone]');
+    const tauLine = routerEl.querySelector<SVGLineElement>('[data-r-tau-line]');
+    const dot = routerEl.querySelector<SVGCircleElement>('[data-r-dot]');
+    const rails = Array.from(routerEl.querySelectorAll<HTMLElement>('[data-r-rail]'));
+
+    let current = scenarios[0];
+    let tau = 0.6;
+
+    const renderRouter = () => {
+      if (!current) return;
+      const p = current.pFast;
+      const mode: 'fast' | 'strong' | 'failover' = current.forceFailover
+        ? 'failover'
+        : p >= tau
+          ? 'fast'
+          : 'strong';
+
+      if (promptEl) promptEl.textContent = current.prompt;
+      if (probEl) probEl.textContent = p.toFixed(2);
+      if (tauEl) tauEl.textContent = tau.toFixed(2);
+
+      if (noteEl) {
+        noteEl.textContent =
+          mode === 'failover'
+            ? current.failoverNote
+            : mode === 'fast'
+              ? current.fastNote
+              : current.strongNote;
+      }
+
+      /* Build smooth Gaussian probability curve centered on p */
+      if (curvePath && zoneRect && tauLine && dot) {
+        const tauX = tau * 500;
+        zoneRect.setAttribute('x', tauX.toFixed(1));
+        zoneRect.setAttribute('width', Math.max(0, 500 - tauX).toFixed(1));
+        tauLine.setAttribute('x1', tauX.toFixed(1));
+        tauLine.setAttribute('x2', tauX.toFixed(1));
+
+        const sigma = 0.11;
+        let d = 'M 0 108';
+        for (let i = 0; i <= 50; i++) {
+          const xNorm = i / 50;
+          const x = xNorm * 500;
+          const g = Math.exp(-Math.pow((xNorm - p) / sigma, 2));
+          const y = 104 - g * 82;
+          d += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+        }
+        d += ' L 500 108 Z';
+        curvePath.setAttribute('d', d);
+
+        const dotColor =
+          mode === 'failover' ? '#d97706' : mode === 'fast' ? '#047857' : '#0b110e';
+        dot.setAttribute('cx', (p * 500).toFixed(1));
+        dot.setAttribute('cy', '22');
+        dot.setAttribute('fill', dotColor);
+        curvePath.setAttribute('stroke', dotColor);
+      }
+
+      rails.forEach((rail) => {
+        rail.classList.remove('is-lit-fast', 'is-lit-strong', 'is-lit-failover');
+        if (rail.dataset.rRail === mode) {
+          rail.classList.add(`is-lit-${mode}`);
+        }
+      });
+    };
+
+    scBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = scenarios.find((s) => s.id === btn.dataset.rSc);
+        if (!next) return;
+        current = next;
+        scBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        renderRouter();
+      });
+    });
+
+    slider?.addEventListener('input', () => {
+      tau = Number(slider.value) / 100;
+      renderRouter();
+    });
+
+    renderRouter();
+  }
+
+  /* --------------------------------------------------------------------------
+     2) Karpathy LLM Wiki — Optical Bezier Laser Thread Connector
+     -------------------------------------------------------------------------- */
+  const loupe = document.querySelector<HTMLElement>('[data-wiki-loupe]');
+  if (loupe) {
+    const claims = Array.from(loupe.querySelectorAll<HTMLElement>('[data-w-claim]'));
+    const lines = Array.from(loupe.querySelectorAll<HTMLElement>('[data-w-line]'));
+    const svg = loupe.querySelector<SVGSVGElement>('[data-wiki-svg]');
+    const pathGlow = loupe.querySelector<SVGPathElement>('[data-wiki-path-glow]');
+    const pathCore = loupe.querySelector<SVGPathElement>('[data-wiki-path-core]');
+    const dotL = loupe.querySelector<SVGCircleElement>('[data-wiki-dot-l]');
+    const dotR = loupe.querySelector<SVGCircleElement>('[data-wiki-dot-r]');
+
+    let activeId = 'c1';
+
+    const drawThread = () => {
+      const claimEl = claims.find((c) => c.dataset.wClaim === activeId);
+      const lineEl = lines.find((l) => l.dataset.wLine === activeId);
+      if (!claimEl || !lineEl || !svg || !pathGlow || !pathCore || !dotL || !dotR) return;
+
+      const rootR = loupe.getBoundingClientRect();
+      if (rootR.width < 900) return;
+
+      const cR = claimEl.getBoundingClientRect();
+      const lR = lineEl.getBoundingClientRect();
+
+      const x1 = cR.right - rootR.left;
+      const y1 = cR.top + cR.height * 0.5 - rootR.top;
+      const x2 = lR.left - rootR.left;
+      const y2 = lR.top + lR.height * 0.5 - rootR.top;
+      const midX = (x1 + x2) * 0.5;
+
+      const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${midX.toFixed(1)} ${y1.toFixed(1)}, ${midX.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      pathGlow.setAttribute('d', d);
+      pathCore.setAttribute('d', d);
+      dotL.setAttribute('cx', x1.toFixed(1));
+      dotL.setAttribute('cy', y1.toFixed(1));
+      dotR.setAttribute('cx', x2.toFixed(1));
+      dotR.setAttribute('cy', y2.toFixed(1));
+    };
+
+    const setActive = (id: string) => {
+      activeId = id;
+      claims.forEach((c) => c.classList.toggle('is-active', c.dataset.wClaim === id));
+      lines.forEach((l) => l.classList.toggle('is-active', l.dataset.wLine === id));
+      drawThread();
+    };
+
+    claims.forEach((c) => {
+      const id = c.dataset.wClaim;
+      if (!id) return;
+      c.addEventListener('mouseenter', () => setActive(id));
+      c.addEventListener('click', () => setActive(id));
+      c.addEventListener('focus', () => setActive(id));
+    });
+    lines.forEach((l) => {
+      const id = l.dataset.wLine;
+      if (!id) return;
+      l.addEventListener('mouseenter', () => setActive(id));
+      l.addEventListener('click', () => setActive(id));
+    });
+
+    window.addEventListener('resize', drawThread, { passive: true });
+    requestAnimationFrame(() => setTimeout(drawThread, 120));
+  }
+</script>
+
+<style>
+  .chapter-pill {
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--color-rule);
+    border-radius: 999px;
+  }
+
+  .router-console {
+    border-radius: 24px;
+    background: var(--color-paper-pure);
+    border: 1px solid rgba(11, 17, 14, 0.09);
+    padding: clamp(1.35rem, 3vw, 2.25rem);
+    box-shadow: 0 28px 70px -48px rgba(6, 8, 7, 0.28);
+  }
+
+  .sc-btn {
+    font-size: 0.76rem;
+    font-weight: 500;
+    padding: 0.38rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-rule);
+    color: var(--color-muted);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .sc-btn:hover {
+    color: var(--color-ink);
+    border-color: rgba(11, 17, 14, 0.32);
+  }
+  .sc-btn.is-active {
+    background: var(--color-ink);
+    color: var(--color-paper-pure);
+    border-color: var(--color-ink);
+  }
+
+  .curve-frame {
+    height: 112px;
+    border-radius: 14px;
+    background: var(--color-paper);
+    border: 1px solid rgba(11, 17, 14, 0.06);
+    overflow: hidden;
+  }
+
+  .rail-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.65rem 0.6rem;
+    border-radius: 12px;
+    border: 1px solid var(--color-rule);
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--color-muted);
+    background: var(--color-paper);
+    transition: all 0.25s var(--ease-cinema);
+  }
+  .rail-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(11, 17, 14, 0.18);
+    transition: all 0.25s ease;
+  }
+  .rail-pill.is-lit-fast {
+    background: #06281d;
+    color: var(--color-signal-bright);
+    border-color: var(--color-primary);
+  }
+  .rail-pill.is-lit-fast .rail-dot {
+    background: var(--color-signal);
+    box-shadow: 0 0 10px var(--color-signal);
+  }
+  .rail-pill.is-lit-strong {
+    background: var(--color-ink);
+    color: var(--color-paper-pure);
+    border-color: var(--color-ink);
+  }
+  .rail-pill.is-lit-strong .rail-dot {
+    background: var(--color-paper-pure);
+  }
+  .rail-pill.is-lit-failover {
+    background: #2b1a04;
+    color: #fcd34d;
+    border-color: #d97706;
+  }
+  .rail-pill.is-lit-failover .rail-dot {
+    background: #f59e0b;
+    box-shadow: 0 0 10px #f59e0b;
+  }
+
+  /* Wiki Loupe */
+  .wiki-loupe {
+    position: relative;
+    border-radius: 26px;
+    background: var(--color-paper-pure);
+    border: 1px solid rgba(11, 17, 14, 0.08);
+    padding: clamp(1.35rem, 3vw, 2.5rem);
+    box-shadow: 0 28px 70px -48px rgba(6, 8, 7, 0.22);
+  }
+
+  .wiki-threads {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+    overflow: visible;
+  }
+  .thread-glow {
+    fill: none;
+    stroke: rgba(52, 211, 153, 0.3);
+    stroke-width: 7;
+    stroke-linecap: round;
+  }
+  .thread-core {
+    fill: none;
+    stroke: var(--color-primary);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+  }
+  .thread-node {
+    fill: var(--color-primary);
+    stroke: var(--color-paper-pure);
+    stroke-width: 2;
+  }
+
+  .wiki-claim {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.15rem;
+    border-radius: 14px;
+    border: 1px solid var(--color-rule);
+    background: var(--color-paper);
+    color: var(--color-ink-2);
+    font-size: 0.94rem;
+    line-height: 1.55;
+    cursor: pointer;
+    transition: all 0.24s var(--ease-cinema);
+  }
+  .wiki-claim:hover {
+    border-color: rgba(4, 120, 87, 0.45);
+  }
+  .wiki-claim.is-active {
+    background: #ffffff;
+    border-color: var(--color-primary);
+    color: var(--color-ink);
+    box-shadow: 0 10px 28px -18px rgba(4, 120, 87, 0.55);
+  }
+  .claim-ref {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.2rem 0.48rem;
+    border-radius: 6px;
+    background: rgba(4, 120, 87, 0.1);
+    color: var(--color-primary);
+  }
+  .wiki-claim.is-active .claim-ref {
+    background: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .vault-pane {
+    position: relative;
+    z-index: 2;
+    border-radius: 16px;
+    background: #0a0f0c;
+    color: var(--color-obsidian-muted);
+    padding: 1.1rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.65;
+  }
+  .vault-row {
+    display: flex;
+    gap: 1rem;
+    padding: 0.42rem 1.25rem;
+    border-left: 2px solid transparent;
+    transition: all 0.22s ease;
+  }
+  .vault-row.is-linkable {
+    cursor: pointer;
+  }
+  .vault-row.is-active {
+    background: rgba(52, 211, 153, 0.12);
+    border-left-color: var(--color-signal);
+    color: var(--color-obsidian-ink);
+  }
+  .vault-num {
+    width: 1.6rem;
+    text-align: right;
+    color: rgba(143, 158, 149, 0.5);
+    user-select: none;
+  }
+  .vault-row.is-active .vault-num {
+    color: var(--color-signal);
+  }
+</style>

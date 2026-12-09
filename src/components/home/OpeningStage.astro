@@ -1,0 +1,512 @@
+---
+import { getDict } from '../../i18n';
+
+const dict = getDict(Astro.currentLocale);
+const isZh = Astro.currentLocale === 'zh';
+const o = dict.film.opening;
+---
+
+<section
+  id="opening"
+  class="opening-track stage-obsidian"
+  data-nav-theme="dark"
+  data-opening-track
+>
+  <div class="opening-sticky">
+    <!-- Real-time Three.js / WebGL Optical Sculpture -->
+    <canvas class="opening-canvas" data-opening-canvas aria-hidden="true"></canvas>
+
+    <!-- Atmospheric vignette for editorial legibility -->
+    <div class="opening-vignette" aria-hidden="true"></div>
+
+    <!-- Subtle chapter index rail on right margin -->
+    <aside class="opening-rail hidden md:flex" aria-hidden="true">
+      <div class="rail-track">
+        <div class="rail-fill" data-opening-rail></div>
+      </div>
+      <span class="rail-idx num-tab" data-opening-step>00 / 03</span>
+    </aside>
+
+    <!-- Frame 0: Monumental Opening Title -->
+    <div class="opening-frame frame-hero" data-frame="0">
+      <div class="container-cinema flex flex-col items-center text-center">
+        <p class="kicker justify-center text-center text-[var(--color-signal)] opacity-90 max-sm:text-[0.64rem] max-sm:tracking-[0.1em]">
+          <span class="kicker-dot shrink-0" aria-hidden="true"></span>
+          <span>{o.eyebrow}</span>
+        </p>
+
+        <h1 class="cinema-h1 mt-7 max-w-[16ch] text-[var(--color-obsidian-ink)]">
+          <span class="block">{o.line1}</span>
+          <span class="block">
+            {o.line2Prefix}{isZh ? '' : ' '}<em class="accent-em">{o.line2Accent}</em>
+          </span>
+        </h1>
+
+        <p
+          class="mt-8 max-w-[38rem] text-base leading-relaxed text-[var(--color-obsidian-muted)] sm:text-[1.125rem]"
+        >
+          {o.sub}
+        </p>
+
+        <div class="scroll-cue mt-14 flex flex-col items-center gap-3" data-scroll-cue>
+          <span class="mono-label text-[var(--color-obsidian-muted)]/75">{o.scrollCue}</span>
+          <span class="cue-stem" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrubbed Thesis Beats 1–3 -->
+    {
+      o.beats.map((beat, i) => (
+        <div class="opening-frame frame-beat" data-frame={String(i + 1)} aria-hidden="true">
+          <div class="container-cinema flex flex-col items-center text-center">
+            <span class="kicker text-[var(--color-signal)]">{beat.kicker}</span>
+            <h2 class="cinema-h2 mt-6 max-w-[20ch] text-[var(--color-obsidian-ink)]">
+              <span class="block">{beat.headline}</span>
+              <em class="accent-em block">{beat.accent}</em>
+            </h2>
+            <p class="mt-7 max-w-[34rem] text-base leading-relaxed text-[var(--color-obsidian-muted)] sm:text-lg">
+              {beat.body}
+            </p>
+          </div>
+        </div>
+      ))
+    }
+
+    <!-- Luminous Alabaster Iris Transition Curtain (scrubbed at 0.87 -> 1.0) -->
+    <div class="iris-veil" data-iris-veil aria-hidden="true"></div>
+  </div>
+</section>
+
+<script>
+  import * as THREE from 'three';
+
+  const track = document.querySelector<HTMLElement>('[data-opening-track]');
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-opening-canvas]');
+  const railFill = document.querySelector<HTMLElement>('[data-opening-rail]');
+  const stepLabel = document.querySelector<HTMLElement>('[data-opening-step]');
+  const irisVeil = document.querySelector<HTMLElement>('[data-iris-veil]');
+  const frames = Array.from(document.querySelectorAll<HTMLElement>('[data-frame]'));
+
+  if (track && canvas) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* Smoothly tracked scroll progress [0..1] across the pinned opening track */
+    let targetProgress = 0;
+    let smoothProgress = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    let smoothPX = 0;
+    let smoothPY = 0;
+    let inViewport = true;
+
+    const computeScrollProgress = () => {
+      const rect = track.getBoundingClientRect();
+      const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+      const raw = -rect.top / scrollable;
+      targetProgress = Math.min(1, Math.max(0, raw));
+      inViewport = rect.bottom > -120 && rect.top < window.innerHeight + 120;
+    };
+
+    window.addEventListener('scroll', computeScrollProgress, { passive: true });
+    window.addEventListener('resize', computeScrollProgress, { passive: true });
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        pointerX = (e.clientX / window.innerWidth) * 2 - 1;
+        pointerY = (e.clientY / window.innerHeight) * 2 - 1;
+      },
+      { passive: true },
+    );
+    computeScrollProgress();
+
+    /* Piecewise smooth opacity + depth transform for each choreographed keynote frame */
+    const bandCurve = (p: number, start: number, peakIn: number, peakOut: number, end: number) => {
+      if (p <= start || p >= end) return 0;
+      if (p < peakIn) return (p - start) / Math.max(0.001, peakIn - start);
+      if (p > peakOut) return (end - p) / Math.max(0.001, end - peakOut);
+      return 1;
+    };
+
+    const updateTypography = (p: number) => {
+      /* Frame 0 (Hero): fully visible at 0..0.14, fades out 0.14..0.27 */
+      const f0 = p < 0.14 ? 1 : p < 0.27 ? 1 - (p - 0.14) / 0.13 : 0;
+      /* Beat 1: 0.23..0.49 */
+      const f1 = bandCurve(p, 0.23, 0.31, 0.42, 0.5);
+      /* Beat 2: 0.47..0.72 */
+      const f2 = bandCurve(p, 0.47, 0.55, 0.65, 0.73);
+      /* Beat 3: 0.70..0.92 */
+      const f3 = bandCurve(p, 0.7, 0.77, 0.85, 0.92);
+
+      const curves = [f0, f1, f2, f3];
+      const centers = [0.06, 0.365, 0.6, 0.81];
+
+      frames.forEach((el, idx) => {
+        const alpha = curves[idx] ?? 0;
+        const delta = p - (centers[idx] ?? 0);
+        const y = idx === 0 ? -Math.max(0, p) * 140 : delta * -120;
+        const scale = 1 - Math.abs(1 - alpha) * 0.04;
+        el.style.opacity = alpha.toFixed(4);
+        el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+        el.style.pointerEvents = alpha > 0.35 ? 'auto' : 'none';
+        el.setAttribute('aria-hidden', alpha < 0.1 ? 'true' : 'false');
+      });
+
+      if (railFill) {
+        railFill.style.transform = `scaleY(${Math.max(0.04, p)})`;
+      }
+      if (stepLabel) {
+        const idx = p < 0.24 ? '00' : p < 0.48 ? '01' : p < 0.71 ? '02' : '03';
+        stepLabel.textContent = `${idx} / 03`;
+      }
+
+      /* Luminous Alabaster aperture iris expanding cleanly from center at 0.87..1.0 */
+      if (irisVeil) {
+        const irisT = Math.min(1, Math.max(0, (p - 0.86) / 0.14));
+        const eased = irisT * irisT * (3 - 2 * irisT);
+        irisVeil.style.opacity = eased > 0.001 ? '1' : '0';
+        irisVeil.style.clipPath = `circle(${(eased * 115).toFixed(2)}% at 50% 50%)`;
+      }
+    };
+
+    /* Attempt Three.js WebGL optical sculpture; fall back gracefully if unavailable */
+    let initWebGL = false;
+    try {
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance',
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0, 7.6);
+
+      /* Custom Fresnel Obsidian-Emerald Refractive Shader for Central Optical Manifold */
+      const manifoldGeo = new THREE.TorusKnotGeometry(1.55, 0.36, 220, 36, 2, 3);
+      const manifoldMat = new THREE.ShaderMaterial({
+        transparent: true,
+        uniforms: {
+          uTime: { value: 0 },
+          uProgress: { value: 0 },
+          uColorCore: { value: new THREE.Color('#09110d') },
+          uColorRim: { value: new THREE.Color('#34d399') },
+          uColorSpec: { value: new THREE.Color('#d1fae5') },
+        },
+        vertexShader: `
+          uniform float uTime;
+          uniform float uProgress;
+          varying vec3 vNormal;
+          varying vec3 vViewDir;
+          varying float vWave;
+          void main() {
+            vec3 pos = position;
+            float wave = sin(pos.x * 2.4 + uTime * 0.9) * cos(pos.y * 2.2 - uTime * 0.7);
+            pos += normal * wave * (0.045 + uProgress * 0.05);
+            vWave = wave;
+            vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+            vNormal = normalize(normalMatrix * normal);
+            vViewDir = normalize(-mvPosition.xyz);
+            gl_Position = projectionMatrix * mvPosition;
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          uniform float uProgress;
+          uniform vec3 uColorCore;
+          uniform vec3 uColorRim;
+          uniform vec3 uColorSpec;
+          varying vec3 vNormal;
+          varying vec3 vViewDir;
+          varying float vWave;
+          void main() {
+            float ndotv = clamp(dot(normalize(vNormal), normalize(vViewDir)), 0.0, 1.0);
+            float fresnel = pow(1.0 - ndotv, 2.7);
+            vec3 lightDir1 = normalize(vec3(0.65, 0.85, 0.5));
+            vec3 lightDir2 = normalize(vec3(-0.7, -0.4, 0.6));
+            vec3 h1 = normalize(lightDir1 + vViewDir);
+            vec3 h2 = normalize(lightDir2 + vViewDir);
+            float spec1 = pow(max(dot(vNormal, h1), 0.0), 44.0);
+            float spec2 = pow(max(dot(vNormal, h2), 0.0), 24.0);
+
+            vec3 col = mix(uColorCore, uColorRim, fresnel * 1.05);
+            col += uColorSpec * spec1 * 0.92;
+            col += uColorRim * spec2 * 0.44;
+            col += uColorRim * smoothstep(0.3, 1.0, vWave) * 0.12;
+
+            float alpha = 0.34 + fresnel * 0.72 + spec1 * 0.28;
+            gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.96));
+          }
+        `,
+      });
+      const manifold = new THREE.Mesh(manifoldGeo, manifoldMat);
+
+      /* Two precision architectural orbital rings (split at Beat 2, unify at Beat 3!) */
+      const ringGroup = new THREE.Group();
+      const ringGeo1 = new THREE.TorusGeometry(2.55, 0.009, 16, 180);
+      const ringGeo2 = new THREE.TorusGeometry(3.15, 0.007, 16, 200);
+      const ringMat1 = new THREE.MeshBasicMaterial({
+        color: 0x34d399,
+        transparent: true,
+        opacity: 0.42,
+      });
+      const ringMat2 = new THREE.MeshBasicMaterial({
+        color: 0xf4f6f3,
+        transparent: true,
+        opacity: 0.16,
+      });
+      const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
+      const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
+      ring1.rotation.x = Math.PI * 0.38;
+      ring2.rotation.x = -Math.PI * 0.32;
+      ringGroup.add(ring1, ring2);
+
+      /* Precision floating optical dust particles */
+      const count = 420;
+      const positions = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        const radius = 2.1 + Math.random() * 4.2;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+        positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
+        positions[i * 3 + 2] = radius * Math.cos(phi);
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const pMat = new THREE.PointsMaterial({
+        color: 0x6ee7b7,
+        size: 0.026,
+        transparent: true,
+        opacity: 0.5,
+      });
+      const points = new THREE.Points(pGeo, pMat);
+
+      const master = new THREE.Group();
+      master.add(manifold, ringGroup, points);
+      scene.add(master);
+
+      const resize = () => {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        camera.aspect = w / Math.max(1, h);
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+      };
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+
+      initWebGL = true;
+      const startMs = performance.now();
+      let lastMs = startMs;
+
+      const tick = () => {
+        requestAnimationFrame(tick);
+        const nowMs = performance.now();
+        const dt = Math.min(0.1, Math.max(0.001, (nowMs - lastMs) * 0.001));
+        lastMs = nowMs;
+
+        if (!inViewport && Math.abs(targetProgress - smoothProgress) < 0.001) return;
+
+        const diff = targetProgress - smoothProgress;
+        if (reduced || Math.abs(diff) > 0.22) {
+          smoothProgress = targetProgress;
+        } else {
+          smoothProgress += diff * (1 - Math.exp(-dt * 14));
+        }
+        smoothPX += (pointerX - smoothPX) * (1 - Math.exp(-dt * 8));
+        smoothPY += (pointerY - smoothPY) * (1 - Math.exp(-dt * 8));
+
+        updateTypography(smoothProgress);
+
+        const t = reduced ? 0 : (nowMs - startMs) * 0.001;
+        manifoldMat.uniforms.uTime.value = t;
+        manifoldMat.uniforms.uProgress.value = smoothProgress;
+
+        /* Choreographed 3D scroll sculpture transformations */
+        const p = smoothProgress;
+        /* Split factor peaks cleanly during Beat 2 ("THE SEAM") around p = 0.58, then snaps back to 0! */
+        const split = Math.exp(-Math.pow((p - 0.58) / 0.14, 2));
+
+        manifold.rotation.y = t * 0.22 + p * Math.PI * 2.1;
+        manifold.rotation.x = Math.sin(t * 0.35) * 0.18 + p * Math.PI * 0.75;
+        const baseScale = 1 + p * 0.26 - split * 0.12;
+        manifold.scale.setScalar(baseScale);
+
+        ring1.position.x = -split * 1.35;
+        ring2.position.x = split * 1.35;
+        ring1.rotation.z = t * 0.14 + p * 2.4;
+        ring2.rotation.z = -t * 0.11 - p * 1.9;
+        ring1.rotation.y = p * 1.4;
+        ring2.rotation.y = -p * 1.4;
+
+        points.rotation.y = -t * 0.05 + p * 0.9;
+        points.rotation.x = p * 0.35;
+
+        master.rotation.y = smoothPX * 0.22;
+        master.rotation.x = -smoothPY * 0.14;
+        camera.position.z = 7.6 - p * 1.45;
+
+        renderer.render(scene, camera);
+      };
+      tick();
+    } catch {
+      initWebGL = false;
+    }
+
+    /* Fallback loop if WebGL fails */
+    if (!initWebGL) {
+      const tickFallback = () => {
+        requestAnimationFrame(tickFallback);
+        smoothProgress += (targetProgress - smoothProgress) * 0.1;
+        updateTypography(smoothProgress);
+      };
+      tickFallback();
+    }
+  }
+</script>
+
+<style>
+  .opening-track {
+    position: relative;
+    height: 360vh;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .opening-track {
+      height: auto;
+    }
+  }
+
+  .opening-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    width: 100%;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(62% 58% at 50% 46%, rgba(16, 185, 129, 0.11) 0%, rgba(6, 8, 7, 0) 70%),
+      var(--color-obsidian);
+  }
+
+  .opening-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 1;
+  }
+
+  .opening-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      radial-gradient(56% 52% at 50% 50%, rgba(6, 8, 7, 0.28) 0%, rgba(6, 8, 7, 0.82) 100%);
+  }
+
+  .opening-frame {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    padding-top: 2.5rem;
+    will-change: transform, opacity;
+  }
+
+  .frame-beat {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .kicker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-signal);
+    box-shadow: 0 0 14px var(--color-signal);
+  }
+
+  @media (max-width: 520px) {
+    .frame-hero .kicker {
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      gap: 0.45rem;
+    }
+  }
+
+  .cue-stem {
+    width: 1px;
+    height: 44px;
+    background: linear-gradient(180deg, var(--color-signal), transparent);
+    animation: cue-breathe 2.4s ease-in-out infinite;
+  }
+
+  @keyframes cue-breathe {
+    0%,
+    100% {
+      opacity: 0.45;
+      transform: scaleY(0.82);
+      transform-origin: top center;
+    }
+    50% {
+      opacity: 1;
+      transform: scaleY(1);
+      transform-origin: top center;
+    }
+  }
+
+  .opening-rail {
+    position: absolute;
+    right: clamp(1.25rem, 3vw, 2.75rem);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 6;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .rail-track {
+    width: 1.5px;
+    height: 120px;
+    background: rgba(244, 246, 243, 0.14);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .rail-fill {
+    width: 100%;
+    height: 100%;
+    background: var(--color-signal);
+    transform: scaleY(0.04);
+    transform-origin: top center;
+  }
+
+  .rail-idx {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--color-obsidian-muted);
+    writing-mode: vertical-rl;
+  }
+
+  .iris-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    background: var(--color-paper);
+    opacity: 0;
+    clip-path: circle(0% at 50% 50%);
+    pointer-events: none;
+    will-change: clip-path, opacity;
+  }
+</style>

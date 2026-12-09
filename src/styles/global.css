@@ -1,657 +1,450 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-/* ==========================================================================
-   Greener-Dalii Design System — Obsidian × Alabaster × Signal Emerald
-   --------------------------------------------------------------------------
-   Cinema polarity: Deep Obsidian Dark (#080b09) ↔ Museum Alabaster (#f6f7f4)
-   Brand green DNA: Forest Primary (#0a6c4b) + Signal Emerald (#2ee59d)
-   Typography: Instrument Serif (EN) / Noto Serif SC (ZH) + Inter + JetBrains Mono
-   ========================================================================== */
+/* ============================================================================
+   GREENER-DALII — CINEMA DESIGN SYSTEM
+   Obsidian (#060807) × Museum Alabaster (#f5f6f2) × Mineral Emerald (#10b981)
+   ============================================================================ */
 
 @theme {
-  --ease-signature: cubic-bezier(0.16, 0.84, 0.24, 1);
-  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --color-obsidian: #060807;
+  --color-obsidian-2: #0c110e;
+  --color-obsidian-3: #131b16;
+  --color-obsidian-ink: #f4f6f3;
+  --color-obsidian-muted: #8f9e95;
+  --color-obsidian-rule: rgba(244, 246, 243, 0.1);
 
-  /* Light museum surfaces */
-  --color-paper: #f6f7f4;
-  --color-surface: #ffffff;
-  --color-paper-tint: #eef2ee;
-  --color-ink: #111513;
-  --color-muted: #56615b;
-  --color-rule: #dfe4df;
-  --color-rule-strong: #c5cdc6;
+  --color-paper: #f5f6f2;
+  --color-paper-pure: #ffffff;
+  --color-paper-soft: #ecefe9;
+  --color-ink: #0b110e;
+  --color-ink-2: #2c3731;
+  --color-muted: #5a665f;
+  --color-rule: rgba(11, 17, 14, 0.1);
 
-  /* Dark obsidian stages */
-  --color-obsidian: #080b09;
-  --color-obsidian-elevated: #0f1411;
-  --color-obsidian-panel: #141b17;
-  --color-obsidian-ink: #f3f5f2;
-  --color-obsidian-muted: #93a098;
-  --color-obsidian-rule: rgba(243, 245, 242, 0.11);
-  --color-obsidian-rule-strong: rgba(243, 245, 242, 0.22);
-
-  /* Brand greens */
-  --color-primary: #0a6c4b;
-  --color-primary-deep: #074f37;
-  --color-signal: #2ee59d;
-  --color-signal-soft: rgba(46, 229, 157, 0.14);
-  --color-accent: #10b981;
+  --color-primary: #047857;
+  --color-primary-deep: #065f46;
+  --color-signal: #34d399;
+  --color-signal-bright: #6ee7b7;
   --color-amber: #f59e0b;
 
-  /* Typography */
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
-    "Noto Sans CJK SC", "Source Han Sans SC", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Noto Sans SC', 'Helvetica Neue', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
 
-  /* Geometry — architectural, never pill-soft */
-  --radius-btn: 8px;
-  --radius-card: 14px;
+  --ease-cinema: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ==========================================================================
-   Chinese Editorial Display Voice — Self-Hosted Noto Serif SC
-   ========================================================================== */
-html[lang^="zh"] {
-  --font-display: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+html[lang^='zh'] {
+  --font-display: 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'STSong', Georgia, serif;
 }
 
-/* ==========================================================================
-   Base
-   ========================================================================== */
 @layer base {
   html {
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
     background: var(--color-obsidian);
-  }
-
-  body {
-    background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.68;
-    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    scroll-behavior: smooth;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[lang^='zh'] {
+    line-height: 1.72;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--color-paper);
+    color: var(--color-ink);
     overflow-x: clip;
   }
 
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
   ::selection {
-    background: color-mix(in oklab, var(--color-signal) 34%, transparent);
+    background: color-mix(in oklab, var(--color-signal) 28%, transparent);
     color: inherit;
   }
 
-  :is(button, input, select, textarea) {
-    font: inherit;
-    color: inherit;
-  }
-
-  h1,
-  h2,
-  h3 {
-    text-wrap: balance;
-  }
-
-  html[lang^="zh"] body {
-    line-height: 1.85;
-    letter-spacing: 0.01em;
-  }
-
-  html[lang^="zh"] :is(h1, h2, h3) {
-    line-height: 1.28;
-    letter-spacing: -0.01em;
-    line-break: strict;
-    word-break: normal;
-  }
-
-  :is(p, h1, h2, h3, li) {
-    hanging-punctuation: first allow-end;
-  }
-
-  html[lang^="zh"] p {
-    text-spacing-trim: trim-start;
+  section[id] {
+    scroll-margin-top: 0;
   }
 }
 
-/* ==========================================================================
-   Core Layout & Typographic Scale
-   ========================================================================== */
-@layer components {
-  .container-site {
-    margin-inline: auto;
-    width: 100%;
-    max-width: 1320px;
-    padding-inline: clamp(1.25rem, 3.6vw, 3rem);
-  }
-
-  /* Monumental Hero Display */
-  .t-hero {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(3.15rem, 8.2vw, 7.25rem);
-    line-height: 0.96;
-    letter-spacing: -0.028em;
-  }
-
-  /* Section Display Headline */
-  .t-display {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(2.1rem, 4.4vw, 3.85rem);
-    line-height: 1.06;
-    letter-spacing: -0.022em;
-  }
-
-  /* Sub-headline / Statement */
-  .t-statement {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(1.65rem, 2.8vw, 2.55rem);
-    line-height: 1.16;
-    letter-spacing: -0.018em;
-  }
-
-  /* Exhibit / Card Title */
-  .t-entry {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(1.45rem, 2vw, 1.95rem);
-    line-height: 1.15;
-    letter-spacing: -0.014em;
-  }
-
-  .t-lead {
-    font-size: clamp(1.0625rem, 1.25vw, 1.22rem);
-    line-height: 1.62;
-  }
-
-  .t-body {
-    font-size: 0.96875rem;
-    line-height: 1.7;
-  }
-
-  .t-note {
-    font-size: 0.8125rem;
-    line-height: 1.6;
-  }
-
-  .t-figure {
-    font-family: var(--font-sans);
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    line-height: 1;
-    font-variant-numeric: tabular-nums lining-nums;
-    font-feature-settings: "tnum" 1;
-  }
-
-  /* Eyebrow & Metadata Labels */
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-primary);
-  }
-
-  .eyebrow-dark {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-signal);
-  }
-
-  .mono-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  /* Architectural Buttons — 8px radius, crisp borders, tactile hover */
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.55rem;
-    padding: 0.78rem 1.4rem;
-    border-radius: var(--radius-btn);
-    font-size: 0.9rem;
-    font-weight: 500;
-    letter-spacing: -0.005em;
-    background: var(--color-primary);
-    color: #ffffff;
-    border: 1px solid transparent;
-    transition:
-      background-color 0.25s var(--ease-signature),
-      transform 0.25s var(--ease-signature),
-      box-shadow 0.25s var(--ease-signature);
-    cursor: pointer;
-  }
-  .btn-primary:hover {
-    background: var(--color-primary-deep);
-    transform: translateY(-1px);
-  }
-
-  .btn-signal {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.55rem;
-    padding: 0.82rem 1.5rem;
-    border-radius: var(--radius-btn);
-    font-size: 0.92rem;
-    font-weight: 500;
-    letter-spacing: -0.005em;
-    background: var(--color-signal);
-    color: #06130d;
-    border: 1px solid transparent;
-    transition:
-      background-color 0.25s var(--ease-signature),
-      transform 0.25s var(--ease-signature),
-      box-shadow 0.25s var(--ease-signature);
-    cursor: pointer;
-  }
-  .btn-signal:hover {
-    background: #4ef0b0;
-    transform: translateY(-1px);
-    box-shadow: 0 10px 30px -10px rgba(46, 229, 157, 0.45);
-  }
-
-  .btn-ghost-dark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.55rem;
-    padding: 0.82rem 1.45rem;
-    border-radius: var(--radius-btn);
-    font-size: 0.92rem;
-    font-weight: 500;
-    background: rgba(243, 245, 242, 0.04);
-    color: var(--color-obsidian-ink);
-    border: 1px solid var(--color-obsidian-rule-strong);
-    transition:
-      background-color 0.25s var(--ease-signature),
-      border-color 0.25s var(--ease-signature),
-      transform 0.25s var(--ease-signature);
-    cursor: pointer;
-  }
-  .btn-ghost-dark:hover {
-    background: rgba(243, 245, 242, 0.09);
-    border-color: rgba(243, 245, 242, 0.42);
-    transform: translateY(-1px);
-  }
-
-  .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.72rem 1.3rem;
-    border-radius: var(--radius-btn);
-    font-size: 0.875rem;
-    font-weight: 500;
-    background: transparent;
-    color: var(--color-ink);
-    border: 1px solid var(--color-rule-strong);
-    transition:
-      background-color 0.22s var(--ease-signature),
-      border-color 0.22s var(--ease-signature);
-    cursor: pointer;
-  }
-  .btn-secondary:hover {
-    background: var(--color-paper-tint);
-    border-color: var(--color-ink);
-  }
-
-  /* Obsidian Stage Atmospheric Grain */
-  .stage-obsidian {
-    position: relative;
-    background: var(--color-obsidian);
-    color: var(--color-obsidian-ink);
-    isolation: isolate;
-  }
-  .stage-obsidian::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    opacity: 0.028;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  /* Optical signature rule */
-  .signature-rule {
-    height: 1px;
-    width: 100%;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      color-mix(in oklab, var(--color-signal) 60%, var(--color-primary)) 18%,
-      var(--color-primary) 50%,
-      rgba(243, 245, 242, 0.14) 100%
-    );
-  }
-
-  /* Underline link sweep */
-  .link-underline {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 1px;
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    transition: background-size 0.3s var(--ease-signature);
-  }
-  .link-underline:hover {
-    background-size: 100% 1px;
-  }
+/* ---------- Layout & Surfaces ---------- */
+.container-cinema {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.5vw, 4rem);
 }
 
-/* ==========================================================================
-   Chinese Typographic Overrides (Noto Serif SC Display + Clean Sans Labels)
-   Unlayered so they reliably win over component styles.
-   ========================================================================== */
-html[lang^="zh"] .t-hero {
-  font-size: clamp(2.55rem, 6.2vw, 5.5rem);
-  line-height: 1.14;
-  letter-spacing: -0.015em;
+.container-site {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.25rem);
+}
+
+.container-reading {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+}
+
+.stage-obsidian {
+  position: relative;
+  background: var(--color-obsidian);
+  color: var(--color-obsidian-ink);
+}
+
+.stage-alabaster {
+  position: relative;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* ---------- Typography Primitives ---------- */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
-html[lang^="zh"] .t-display {
-  font-size: clamp(1.85rem, 3.6vw, 3.15rem);
-  line-height: 1.24;
-  letter-spacing: -0.01em;
+html[lang^='zh'] .kicker {
+  font-family: var(--font-sans);
+  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
 
-html[lang^="zh"] .t-statement {
-  font-size: clamp(1.45rem, 2.3vw, 2.15rem);
-  line-height: 1.34;
-  letter-spacing: -0.008em;
-  font-weight: 500;
-}
-
-html[lang^="zh"] .t-entry {
-  font-size: clamp(1.3rem, 1.8vw, 1.7rem);
-  line-height: 1.3;
-  font-weight: 600;
-}
-
-html[lang^="zh"] :is(
-  .eyebrow,
-  .eyebrow-dark,
-  .mono-label,
-  .post-back,
-  .post-back-bottom,
-  .post-byline-author,
-  .post-row-index,
-  .post-toc-index,
-  .rail-count
-) {
+html[lang^='zh'] .mono-label {
   font-family: var(--font-sans);
   letter-spacing: 0.08em;
-  text-transform: none;
-  font-size: 12px;
 }
 
-html[lang^="zh"] :is(.blog-title, .post-title, .post-row-title, .post-plate blockquote, .prose-blog h2, .prose-blog h3, .prose-blog h4, .prose-blog blockquote) {
+.cinema-h1 {
   font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(3.3rem, 8.8vw, 7.6rem);
+  line-height: 0.94;
+  letter-spacing: -0.032em;
+}
+
+html[lang^='zh'] .cinema-h1 {
   font-weight: 500;
+  font-size: clamp(2.85rem, 7.2vw, 6.2rem);
+  line-height: 1.14;
+  letter-spacing: -0.015em;
 }
 
-/* ==========================================================================
-   Accessibility & Scroll Anchors
-   ========================================================================== */
-:where(a, button, [role="button"], [role="tab"], summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-signal);
-  outline-offset: 2px;
-  border-radius: 4px;
+.cinema-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.35rem, 5.2vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
 }
 
-section[id] {
-  scroll-margin-top: 0;
-}
-div[id] {
-  scroll-margin-top: 5.5rem;
-}
-
-/* ==========================================================================
-   Motion Reveal Contract — Failsafe First
-   Hidden state ONLY activates after motion.ts successfully adds .motion-ready
-   ========================================================================== */
-.motion-ready [data-reveal] {
-  opacity: 0;
-}
-[data-reveal].is-in {
-  opacity: 1;
+html[lang^='zh'] .cinema-h2 {
+  font-weight: 500;
+  font-size: clamp(2.05rem, 4.3vw, 3.6rem);
+  line-height: 1.22;
+  letter-spacing: -0.012em;
 }
 
-.hero-line-mask {
-  overflow: hidden;
-  padding-bottom: 0.16em;
-  margin-bottom: -0.16em;
+.cinema-h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.1vw, 2.55rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
 }
-.hero-line-inner {
+
+html[lang^='zh'] .cinema-h3 {
+  font-weight: 500;
+  font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.accent-em {
+  font-style: italic;
+  color: var(--color-signal);
+}
+
+.stage-alabaster .accent-em {
+  color: var(--color-primary);
+}
+
+html[lang^='zh'] .accent-em {
+  font-style: normal;
+}
+
+.num-tab {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.signature-rule {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(52, 211, 153, 0.45) 35%,
+    rgba(244, 246, 243, 0.14) 75%,
+    transparent 100%
+  );
+}
+
+/* ---------- Scroll Progress Hairline ---------- */
+.cinema-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 60;
+  pointer-events: none;
+  background: transparent;
+}
+.cinema-progress-bar {
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-signal));
+}
+
+/* ---------- Clean Action Links ---------- */
+.link-editorial {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.2s ease, transform 0.25s var(--ease-cinema), border-color 0.2s ease;
+}
+.link-editorial:hover {
+  opacity: 0.78;
+}
+.link-editorial .arrow {
   display: inline-block;
-  will-change: transform;
+  transition: transform 0.28s var(--ease-cinema);
+}
+.link-editorial:hover .arrow {
+  transform: translate(3px, -2px);
+}
+
+/* ---------- Custom Tactile Range Sliders ---------- */
+.cinema-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(11, 17, 14, 0.14);
+  outline: none;
+  cursor: pointer;
+}
+.cinema-slider-dark {
+  background: rgba(244, 246, 243, 0.16);
+}
+.cinema-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  border: 2px solid var(--color-paper-pure);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+  transition: transform 0.18s var(--ease-cinema), background-color 0.2s ease;
+}
+.cinema-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+  background: var(--color-primary);
+}
+.cinema-slider-dark::-webkit-slider-thumb {
+  background: var(--color-signal);
+  border: 2px solid var(--color-obsidian);
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.45);
+}
+.cinema-slider-dark::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+  background: var(--color-signal-bright);
+}
+
+/* ---------- Reveal Failsafe Contract ---------- */
+html.js-motion [data-reveal]:not([data-revealed='1']) {
+  opacity: 0;
+  transform: translateY(22px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .motion-ready [data-reveal] {
-    opacity: 1;
-  }
-}
-
-@media print {
-  [data-reveal],
-  .motion-ready [data-reveal] {
+  html.js-motion [data-reveal] {
     opacity: 1 !important;
-    visibility: visible !important;
     transform: none !important;
   }
 }
 
-/* ==========================================================================
-   Blog Prose — Editorial Reading Contract (.prose-blog)
-   ========================================================================== */
-@layer components {
-  .prose-blog {
-    font-size: 1.0625rem;
-    line-height: 1.8;
-    color: color-mix(in oklab, var(--color-ink) 88%, var(--color-paper));
-    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
-  }
-  html[lang^="zh"] .prose-blog {
-    line-height: 1.94;
-    letter-spacing: 0.01em;
-  }
+/* ---------- Editorial Blog Prose ---------- */
+.prose-blog {
+  font-size: 1.075rem;
+  line-height: 1.85;
+  color: var(--color-ink-2);
+}
 
-  .prose-blog > * {
-    max-width: 38rem;
-  }
-  .prose-blog > :is(pre, table, figure) {
-    max-width: 100%;
-  }
-  .prose-blog > * + * {
-    margin-top: 1.35em;
-  }
-  .prose-blog > p:first-child {
-    font-size: 1.1875rem;
-    line-height: 1.68;
-    color: var(--color-ink);
-  }
-  html[lang^="zh"] .prose-blog > p:first-child {
-    line-height: 1.88;
-  }
+html[lang^='zh'] .prose-blog {
+  font-size: 1.0625rem;
+  line-height: 1.98;
+}
 
-  .prose-blog :is(h2, h3, h4) {
-    scroll-margin-top: 6rem;
-    color: var(--color-ink);
-    text-wrap: balance;
-    position: relative;
-  }
-  .prose-blog h2 {
-    margin-top: 3.25rem;
-    font-family: var(--font-display);
-    font-size: clamp(1.55rem, 2.2vw, 2rem);
-    font-weight: 400;
-    line-height: 1.24;
-    letter-spacing: -0.012em;
-  }
-  .prose-blog h3 {
-    margin-top: 2.4rem;
-    font-family: var(--font-display);
-    font-size: clamp(1.25rem, 1.6vw, 1.5rem);
-    font-weight: 400;
-    line-height: 1.32;
-  }
-  .prose-blog h4 {
-    margin-top: 2rem;
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 400;
-    line-height: 1.4;
-  }
-  html[lang^="zh"] .prose-blog :is(h2, h3, h4) {
-    line-height: 1.4;
-  }
+.prose-blog > * + * {
+  margin-top: 1.55em;
+}
 
-  .prose-blog p {
-    text-wrap: pretty;
-  }
-  .prose-blog strong {
-    font-weight: 600;
-    color: var(--color-ink);
-  }
-  html[lang^="zh"] .prose-blog em {
-    font-style: normal;
-    color: var(--color-primary);
-  }
+.prose-blog h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 2.9vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  margin-top: 2.8em;
+  margin-bottom: 0.7em;
+  scroll-margin-top: 6rem;
+}
 
-  .prose-blog a {
-    color: var(--color-primary);
-    text-decoration-line: underline;
-    text-decoration-style: dotted;
-    text-decoration-color: color-mix(in oklab, var(--color-primary) 48%, transparent);
-    text-underline-offset: 0.24em;
-    transition: text-decoration-color 0.2s ease;
-  }
-  .prose-blog a:hover {
-    text-decoration-style: solid;
-    text-decoration-color: var(--color-primary);
-  }
+html[lang^='zh'] .prose-blog h2 {
+  font-weight: 500;
+  line-height: 1.32;
+}
 
-  .prose-blog :is(ul, ol) {
-    padding-left: 1.35rem;
-  }
-  .prose-blog :is(ul, ol) > li + li {
-    margin-top: 0.45rem;
-  }
-  .prose-blog li::marker {
-    color: var(--color-primary);
-  }
+.prose-blog h3 {
+  font-weight: 600;
+  font-size: 1.12rem;
+  color: var(--color-ink);
+  margin-top: 2.1em;
+  margin-bottom: 0.45em;
+  scroll-margin-top: 6rem;
+}
 
-  .prose-blog blockquote {
-    margin-block: 2.5rem;
-    padding-left: 1.35rem;
-    border-left: 2px solid var(--color-primary);
-    font-family: var(--font-display);
-    font-size: clamp(1.3rem, 2vw, 1.65rem);
-    line-height: 1.38;
-    letter-spacing: -0.008em;
-    color: var(--color-ink);
-  }
-  .prose-blog blockquote p {
-    margin: 0;
-  }
-  html[lang^="zh"] .prose-blog blockquote {
-    line-height: 1.7;
-  }
+.prose-blog a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in oklab, var(--color-primary) 35%, transparent);
+  transition: text-decoration-color 0.2s ease;
+}
 
-  .prose-blog :not(pre) > code {
-    padding: 0.12em 0.38em;
-    border: 1px solid var(--color-rule);
-    border-radius: 4px;
-    background: var(--color-surface);
-    font-family: var(--font-mono);
-    font-size: 0.84em;
-    color: var(--color-ink);
-  }
-  .prose-blog pre {
-    margin-block: 1.9rem;
-    padding: 1.15rem 1.3rem;
-    border: 1px solid var(--color-rule);
-    border-radius: var(--radius-card);
-    background: var(--color-surface) !important;
-    overflow-x: auto;
-    font-size: 0.8125rem;
-    line-height: 1.75;
-  }
-  .prose-blog pre code {
-    font-family: var(--font-mono);
-    font-size: inherit;
-    background: none;
-    border: 0;
-    padding: 0;
-  }
+.prose-blog a:hover {
+  text-decoration-color: var(--color-primary);
+}
 
-  .prose-blog table {
-    display: block;
-    width: 100%;
-    overflow-x: auto;
-    border-collapse: collapse;
-    font-size: 0.875rem;
-  }
-  .prose-blog thead {
-    border-bottom: 1px solid var(--color-rule-strong);
-  }
-  .prose-blog th {
-    padding: 0.6rem 0.75rem;
-    text-align: left;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-    white-space: nowrap;
-  }
-  .prose-blog td {
-    padding: 0.65rem 0.75rem;
-    border-bottom: 1px solid var(--color-rule);
-    vertical-align: top;
-  }
+.prose-blog strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
 
-  .prose-blog hr {
-    height: 1px;
-    margin-block: 3rem;
-    border: 0;
-    background: var(--color-rule);
-  }
+.prose-blog blockquote {
+  margin-block: 2.2em;
+  padding: 0.25rem 0 0.25rem 1.35rem;
+  border-left: 2px solid var(--color-primary);
+  color: var(--color-muted);
+  font-size: 0.98rem;
+}
 
-  .heading-anchor {
-    margin-left: 0.35rem;
-    font-family: var(--font-mono);
-    font-size: 0.58em;
-    font-weight: 400;
-    color: var(--color-rule-strong);
-    text-decoration: none;
-    opacity: 0;
-    transition: opacity 0.2s ease, color 0.2s ease;
-  }
-  .prose-blog :is(h2, h3):hover .heading-anchor,
-  .heading-anchor:focus-visible {
-    opacity: 1;
-    color: var(--color-primary);
-  }
+.prose-blog code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.14em 0.4em;
+  border-radius: 4px;
+  background: var(--color-paper-soft);
+  color: var(--color-ink);
+}
+
+.prose-blog pre {
+  margin-block: 2em;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  background: var(--color-obsidian-2);
+  color: var(--color-obsidian-ink);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.prose-blog pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.prose-blog ul,
+.prose-blog ol {
+  padding-left: 1.4rem;
+}
+
+.prose-blog li + li {
+  margin-top: 0.55em;
+}
+
+.prose-blog hr {
+  border: 0;
+  height: 1px;
+  background: var(--color-rule);
+  margin-block: 2.8em;
+}
+
+.prose-blog .heading-anchor {
+  margin-left: 0.45rem;
+  opacity: 0;
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.prose-blog h2:hover .heading-anchor,
+.prose-blog h3:hover .heading-anchor,
+.prose-blog .heading-anchor:focus-visible {
+  opacity: 1;
 }
