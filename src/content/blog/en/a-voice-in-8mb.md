@@ -1,62 +1,66 @@
 ---
-title: 'Shrinking a voice until it weighs less than two photographs'
-dek: 'How we distilled an 82-million-parameter bilingual TTS model into a single 8.46 MB file that speaks in 138 milliseconds on one CPU thread — plus the two detours that failed and the 0.38 MOS trade-off we left on page one.'
+title: 'Distilling a bilingual voice into 8.46 MB — and catching the metrics that lied'
+dek: 'The motivation was simple: no ~8 MB Mandarin-English TTS existed, and upstream Paradee did not support Chinese. Here is what went into compressing Kokoro-82M into a 7.885M int8 ONNX model, plus the calibration work that overturned our own naturalness metric and caught a 4× tone regression.'
 category: Engineering
 tags:
   - Speech
   - Distillation
-  - On-device
+  - Calibration
 publishedAt: 2026-11-15
-pullquote: 'A voice behind a billing meter belongs to a platform. A voice in 8.46 MB belongs to the craft.'
+pullquote: 'Shrinking the weights was only half the work. The harder half was discovering when our own instruments were measuring the wrong thing.'
 featured: false
 ---
 
-> **Open release (2026-12-04).** Paradee-zh is published under Apache-2.0 — weights and code on [GitHub](https://github.com/green-dalii/paradee-zh) and [Hugging Face](https://huggingface.co/greenerdalii/paradee-zh-8m-bilingual), alongside a [seven-chapter visual walkthrough and live browser demo](https://green-dalii.github.io/paradee-zh/).
+> **Open release:** Paradee-zh is published under Apache-2.0. Code and weights live on [GitHub](https://github.com/green-dalii/paradee-zh) and [Hugging Face](https://huggingface.co/greenerdalii/paradee-zh-8m-bilingual), with an offline browser demo and seven-chapter walkthrough at [green-dalii.github.io/paradee-zh](https://green-dalii.github.io/paradee-zh/).
 
-The moment a train dives into a river tunnel is the most honest benchmark a voice product will ever face.
+Paradee-zh did not start from a market roadmap. It started from simple curiosity: there was no open-source Mandarin-English TTS under 10 MB, and upstream [Paradee](https://github.com/sahilmahendrakar/paradee) — which distilled Kokoro-82M into roughly 8M parameters — supported English, Hindi, French, and Spanish (one language per utterance), not Chinese or intra-sentence code-switching.
 
-Most apps do not actually have a voice; they rent one. Wiring up a cloud TTS endpoint takes an afternoon, and it sounds dazzling on a conference-room speaker. Take it into the street, though, and the seams start showing. Drop to one bar of signal and the sentence freezes mid-syllable. Ask it to read a private journal entry aloud and every word leaves your machine for someone else’s wire. Worst of all is the half-second network pause — brief on a stopwatch, yet just long enough to turn an intimate exchange into a slightly awkward walkie-talkie call.
+We wanted to see whether the same ~8M parameter budget could run on a single CPU thread and speak Mandarin, English, and Chinese sentences with inline English words using one continuous Mandarin voice.
 
-We wanted to know what changes when a voice stops being a utility bill and starts weighing less than two photos on your phone — bundled quietly beside the stylesheets and fonts, speaking instantly with zero network calls and no GPU in sight.
+The shipped `v1.2.1` artifact is a single **8.46 MB (8,462,409 bytes, 7.885M parameters)** int8 ONNX graph. On one CPU thread (Apple M1 Pro, unloaded), it runs at **35–37× real time** (53–55× on two threads), computing a five-second utterance in roughly 140 ms with byte-identical output on repeated calls — and runs offline in a browser via WebAssembly.
 
-That curiosity became **Paradee-zh**: an 82-million-parameter Mandarin-English neural speech teacher distilled down to **7.885 million parameters** and quantized into a single **8.46 MB** int8 ONNX artifact. On one ordinary CPU thread, it synthesizes at **35–37× real time** — meaning five full seconds of bilingual speech finish computing in roughly 138 milliseconds.
+## Credit and the real deployment bill
 
-Your finger hasn’t even left the key when the voice arrives.
+Two facts belong up front before looking at benchmarks.
 
-## Crossing 10 MB changes the species of the object
+**The architecture is upstream Paradee’s.** We inherited its two-half split (`text_side` predicting duration, F0, energy, and phoneme features; `decoder` turning features into 24 kHz audio), its ~8M parameter budget, and its teacher-distillation recipe under Apache-2.0. We warm-started from Paradee v1.3 (`text_side.pt` + `decoder.pt`) rather than training the decoder from scratch. Our work was everything required to make Mandarin and intra-sentence code-switching work: distilling from `Kokoro-82M-v1.1-zh` (`zf_023` Mandarin + `af_heart` English) over **24,022 utterances (45.46 hours)** on a unified 178-slot vocabulary (105 shared symbol IDs, zero English OOV), Tone-3 repair, int8 export, and runtime packaging.
 
-Engineers usually talk about model compression as a way to shave cloud spend. For anyone who cares about how software actually *feels*, dropping below ten megabytes changes what category of thing a voice is.
+**An 8.46 MB graph does not mean an 8.46 MB deployment.** Paradee-zh is not an end-to-end text model; text first passes through G2P frontends (`pypinyin` + `jieba` for Mandarin, `misaki` for English). In the full Python runtime, weights plus ONNX Runtime and frontend data take **138.8 MiB** on disk and **567 MB** peak RAM for pure Mandarin (down from 953 MB before `v1.2.1` made the English frontend lazy-loaded). If a target device cannot afford that frontend cost, calling `synth_phonemes()` directly trims dependencies to `onnxruntime` and `numpy`. In the browser WASM demo, the ONNX graph stays 8.46 MB while JS G2P dictionaries load on demand (6.43 MB gzip ZH, 2.58 MB gzip EN).
 
-At 8.46 MB, speech stops acting like an external service with an uptime page and starts acting like a typeface. You can cache it inside a browser tab, ship it inside an offline kiosk, or run it on a fanless laptop on a flight. You can hash the artifact in CI and get byte-identical PCM audio on every CPU runner.
+## Six release gates and two rejected detours
 
-Making a speech model small is trivial if you don’t mind sounding like a 2004 dashboard GPS. The entire craft lies in keeping a human breath inside 8.46 megabytes.
+On our 600-utterance held-out set (200 Mandarin, 200 English, 200 code-switch, unseen in training), intelligibility matched or beat the 82M teacher:
 
-## From 82M to 7.885M: six iron gates and two dead ends
+- Mandarin CER (Paraformer-zh): **8.49%** vs teacher 8.84%
+- English WER (Whisper large-v3): **3.31%** vs teacher 3.45%
+- Code-switch CER (Whisper): **3.79%** vs teacher 5.75%, with English word recall **0.8467** vs teacher 0.7983
+- Speaker similarity to teacher (CAM++): **0.9445**
 
-Instead of scraping noisy wild audio from scratch, we leaned on clean knowledge distillation. An 82-million-parameter teacher synthesized a consistent 45-hour corpus — 24,022 utterances spanning pure Mandarin, pure English, and natural mid-sentence bilingual switches.
+Two detours that looked obvious on paper failed on disk and remain documented as rejected in the repository: `stage 3` (retraining the decoder on student-predicted features to close cascade mismatch) and experiment `R2` (short GAN fine-tuning of the decoder). Both degraded DTW and code-switch CER (+1.16 pp, English UTMOS down to 4.1975).
 
-Our 7.885M student learned straight from that acoustic distribution, converging at 34.78 MB in float32 before int8 quantization folded it down to 8.46 MB.
+The improvements that survived release gates were plainer: switching the Mandarin voice to `zf_023` in `v1.1`; retraining the text side in `v1.2` to cut Tone-3-judged-as-Tone-4 curve error from **17.90% to 5.79%** (audio-side 2.28% → 0.97%), while explicitly refusing to claim “better sounding” because small-sample blind listening did not clear our pre-registered audibility bar; and `v1.2.1`, which kept weights byte-identical while cutting pure-Mandarin peak RAM from 953 to 567 MB and trimming long-sentence join dead air from 810 to 150 ms.
 
-What ate the calendar wasn’t the training loop; it was refusing to fool ourselves. Before keeping a single checkpoint, we welded six release gates into the pipeline: footprint, single-thread speed, intelligibility, naturalness, speaker similarity, and code-switch recall. The shipped model passes all six. On a broader five-check diagnostic suite it passes three of five — the two misses traced back to miscalibrated legacy harness thresholds rather than model regressions, and we left both untouched in the public log anyway.
+## The plot twist: calibrating the metric we trusted
 
-Two detours that looked brilliant on the whiteboard blew up completely on disk. First, we retrained the decoder hoping to close an acoustic mismatch; every score slid downhill. Next, we ran a short GAN fine-tune hoping to add sheen; the numbers fell a second time. Both failed branches remain in the repository. What ships is never the cleverest idea from Monday morning — it is the sole checkpoint that survives Friday’s gates.
+Since launch, our model card printed one prominent caveat: on **UTMOS22**, our 8M student trailed the 82M teacher by **0.38 MOS** (3.57 vs 3.95).
 
-## The bilingual seam where voices usually break
+In early December 2026, we calibrated UTMOS against real human Mandarin recordings (AISHELL-3) and 31 blind human listening judgments — and the metric collapsed under inspection:
 
-Most “bilingual” speech pipelines quietly cheat. They split the sentence by script, ship the Mandarin half to engine A and the English half to engine B, then glue the two waveforms back together. Human ears catch the scar instantly: the room tone jumps, the cadence hiccups, or the English word emerges wrapped in stiff synthetic static.
+1. **UTMOS scored real human Mandarin (`2.478`) lower than our 8M synthetic model (`3.593`) and teacher (`3.924`).** MOS regressors trained largely on clean TTS outputs penalize the 22–25 dB higher room-noise floor of real speech, and on our stack UTMOS correlated at `r = +0.977` with silence duration.
+2. On 4-way blind listening choices, UTMOS agreed with human ears only **35.5%** of the time (random chance = 25%, `p = 0.21`). In direct blind A/B between the 8M student and 82M teacher, listeners split **3:3**.
 
-People who actually think in both languages never pause at the border. Saying *"下周二下午三点，Figma 里的 dark mode 再过一遍"* happens in one continuous breath, one unbroken prosodic curve.
+The `0.38` difference was a real instrument reading, but treating it as an established human naturalness gap was not supported.
 
-Paradee-zh runs both languages through a single unified vocabulary and one acoustic pass — no sentence splitting and no handoff between engines. On our code-switch evaluation channel, the 8M student lands at **3.79% CER** (beating the teacher’s 5.75%) and **0.8067 English word recall** (teacher 0.7667). Pure English reaches **3.31% WER** (teacher 3.45%) and pure Mandarin reaches **8.49% CER** (teacher 8.84%).
+To build a ruler that cannot invert real humans and synthetic audio, we set up **SPEAR** — cosine distance to real human speech in Whisper encoder space. Even there, self-audits caught two of our own measurement bugs first: zero-padding to 3,000 frames tied distance tightly to duration (`corr = +0.965`), and sentence content dominated the embedding space by **22.8×**, invalidating any cross-text comparison between Wikipedia test lines and AISHELL-3 clips. Once we pulled official AISHELL-3 transcripts and synthesized the exact same 40 sentences across systems, the signal became clean.
 
-## The 0.38 MOS scar we printed on page one
+## Closing the short-utterance gap — and hitting a subtler wall
 
-If we stopped right here, this essay would read like a glossy launch brochure — which is precisely why we won’t.
+Splitting those content-matched results by length exposed a gap every earlier benchmark had missed. On 16–22 character sentences, our 8M model was already tied with the 82M teacher (`Δ = −0.00012`); **nearly the entire gap sat in utterances of 15 characters or fewer.** Checking the training corpus explained why: lines of `≤7` characters made up just **0.80%** of our 24,022 training utterances versus **17.5%** in human reference speech. We had been evaluating mostly on the lengths we trained on.
 
-Physics always collects its fee. On **UTMOS22** — an automated acoustic naturalness instrument, with no human blind listening panel run yet — the 8.46 MB student’s Mandarin naturalness still trails the 82M teacher by **0.38 MOS**. Put headphones on and listen to long Mandarin prose side by side, and you can hear where the tighter capacity irons out a layer of delicate prosodic texture.
+We synthesized 4,000 short utterances from AISHELL-3 transcripts (3.07 hours, zero OOV) and ran a 2,000-step decoder continuation (`v2`). Early numbers looked decisive: the short-utterance SPEAR gap to the teacher vanished (`Δ +0.00001`), long sentences showed zero regression, graph size stayed 8.46 MB at 38.9× real time on one thread, and net UTMOS rose `+0.1291`.
 
-The other honest rough edge is Chinese polyphones — characters whose reading shifts with context. Under eight million parameters, there is simply less room to memorize rare lexical exceptions by brute force. The answer isn’t bloating the weights back to 80 MB; it is pairing the acoustic model with a tiny, surgical pronunciation layer upstream.
+Before shipping, a tone check caught both an evaluation bug and a genuine mechanism failure. First, our existing `tone_check.py` only inspected text-side F0 curves and never read decoder wavs at all — making it structurally blind to decoder changes. Switching to audio-side measurement (`audio_tone_check.py`) revealed that **Tone-3 error jumped 4×, from 2.96% to 11.96%.**
 
-The weights, the code, the two failed detours, and that 0.38 MOS gap all sit right on page one of the public model card. A model card that hides its trade-offs isn’t engineering documentation — it’s a flyer.
+Tracing the cause was illuminating. Short utterances have fewer syllables and narrower pitch spans, so their relative onset pitch sits higher even in teacher audio (not a corpus bug). During continuation, the decoder generalized that higher onset across all lengths. Comparing baseline and `v2` on the exact same text-side output showed bit-identical `f0_student` inputs (`100/100`) producing double the falling Tone-3 shapes (`28% → 56%`) in rendered audio. Cutting short utterances to one-quarter (`4,000 → 1,000`) made Tone-3 error worse (`14.60%`) — ruling out a simple dosage fix and showing the decoder had shifted its F0-to-waveform rendering law under the mixed data distribution.
 
-If you are building something tactile that deserves a voice of its own — a web instrument, a local reader, an offline device, or any product where privacy and half-second delays actually matter — try the live browser demo first. And if you need a custom on-device model shaped around your exact constraints, write directly to [hi@greenerai.top](mailto:hi@greenerai.top).
+That is why `v1.2.1` remains shipped untouched today. Compressing a bilingual voice into 8.46 MB was a fun systems puzzle; the part that actually sharpened our engineering was catching our own instruments lying and holding back a promising checkpoint when the audio-side tone check pushed back.

@@ -1,60 +1,60 @@
 ---
-title: 'Why most AI software still feels like a server room'
-dek: 'You can tell within three seconds when the model was built on the ninth floor and the interface was drawn on the third.'
+title: 'When execution approaches zero: rebuilding capability, teams, and collaboration'
+dek: 'Universities, functional departments, and hiring ladders were engineered for a world where skilled execution was slow and expensive. As AI absorbs routine knowledge work, what needs rebuilding isn’t our toolchain — it is how people learn, organize, and work together.'
 category: Essay
 tags:
-  - Craft
-  - AI Systems
-  - Taste
+  - Organizations
+  - Human-AI Leverage
+  - Perspective
 publishedAt: 2026-11-14
-pullquote: 'Four hundred milliseconds of hesitation breaks the spell of a product faster than any misaligned pixel.'
+pullquote: 'We used to add headcount to share the cost of slow execution. When execution approaches zero, extra layers mostly scale translation loss.'
 featured: true
 ---
 
-Open any handful of AI products released this month, use them quietly for thirty seconds, and you will recognize a peculiar chill.
+Look closely at the institutions built over the past century: four-year degrees, functional departments, multi-tier approvals, quarter-long handoffs. They all evolved around one historical bottleneck. **Skilled knowledge execution was slow, scarce, and had to be parallelized by adding people.**
 
-They are not stupid. In fact, they are astonishingly capable — writing whole modules, summarizing hundred-page filings, untangling bugs that had you pacing the hallway. Yet using them rarely feels like holding a fine instrument. It feels like standing in a fluorescent server room wearing shoe covers, shouting instructions through thick glass.
+That constraint is dissolving on a quarterly cadence. In *What If AGI Eats All Knowledge Work?*, Jiayi Pan — who left his Berkeley CS PhD to join a frontier lab — points out that models moved from chatbots to real software engineering and hard math in four years. Much of digital work may be automated far sooner than standard career tracks assume. Borrowing C. N. Yang’s 1980 remark to high-energy physicists (*“The party is over”*), he argues that junior researchers should stop planning on five-year warm-ups and attack the most important questions on a one-to-two-year horizon.
 
-There is always a trembling cursor, a firehose of streaming prose you didn’t ask to read in real time, and a sheepish grey disclaimer tucked under the fold. Or else you hit the opposite tragedy: a breathtaking launch video and a Figma prototype smooth as warm honey that disintegrates into an anxious spinner the instant it meets real inference latency and an upstream `HTTP 429`.
+Whether that timeline plays out in two years or seven, one shift is already here: **the marginal cost of producing competent output is collapsing, while the structures we use to develop people, organize teams, and collaborate still assume execution is expensive.**
 
-You don’t need to check the org chart to know how either one happened. The weights were trained on the ninth floor, the pixels were arranged on the third, and the two rooms met once in a conference call the week before launch.
+If AI keeps absorbing standardized cognitive labor, three things have to be rebuilt from first principles.
 
-## Latency, variance, and failure are design materials
+## 1. Individual capability: from narrow skill moats to framing, taste, and verification
 
-For twenty years, interface designers enjoyed a quiet bargain with physics.
+In the industrial and software eras, the safest career bet was vertical specialization — memorizing enough domain procedure and tooling to earn a durable rent on execution speed.
 
-Click a button, and the screen answered in thirty milliseconds. Flick a list, and gravity behaved the same way on Tuesday as it did on Friday. Because the backend delivered certainty, design could safely live inside static rectangles.
+When models compress routine implementation from weeks to minutes, procedural specialization depreciates quickly. Three human capabilities compound instead:
 
-Language models broke that truce.
+**Problem framing.** Cheap execution raises the odds of building the wrong thing faster and with higher polish. In a field moving faster than curricula, long tenure is no longer an automatic lead; heavy priors often slow people down. Spotting which question actually matters is now worth more than fluency across twenty frameworks.
 
-They hesitate. They wander. They occasionally spend forty seconds of deep theatrical brooding on a three-character typo, then collapse mid-sentence when an upstream rate limit snaps shut. Treat those behaviors as backend embarrassments to be painted over afterward, and you get one of two familiar ruins: raw engineering dumped straight onto the user, or glossy art direction that cannot survive first contact with reality.
+**End-to-end judgment.** We split work into "systems people" and "design people" largely because one person did not have the hours to carry both. Once AI absorbs the boilerplate across adjacent disciplines, a small group of high-agency builders can hold both technical constraints and user feel in the same head. Knowing what to cut and where not to compromise cannot be prompted into existence from a vacuum.
 
-The order has to flip. **Latency, footprint, probability, and failure modes are not plumbing to hide behind drywall — they are the grain of the wood.** A good carpenter doesn’t bury the grain under thick enamel; she cuts along it.
+**Empirical verification.** When generating plausible code or a convincing report takes seconds, the scarce skill shifts to catching self-deception. If you believe an approach works — or believe models cannot cross a given wall — turning that belief into an honest, falsifiable benchmark is the sharpest way to stay calibrated against reality.
 
-## Speak, react, remember, explore — rebuilt from the ground up
+## 2. Organization design: from functional walls to small, end-to-end units
 
-Before offering to rebuild anyone else’s software around AI, we put engineering and design at one desk and tested the premise on four open-source projects of our own. On paper they look unrelated — speech synthesis, turn routing, personal notes, and a railroad simulator. Step back and they are all answering the same question: **how does intelligent software actually live in the real world?**
+Large hierarchies split research, engineering, product, and design into separate rooms connected by tickets and weekly syncs because breaking complex work into standardized parts was the only way to coordinate hundreds of people.
 
-**First, how it speaks ([Paradee-zh](https://github.com/green-dalii/paradee-zh)).**  
-We were tired of treating a product’s voice like an overseas phone call. The moment speech lives behind a per-character meter, a train tunnel silences it and every private sentence crosses someone else’s wire. So we distilled an 82-million-parameter bilingual teacher down into one **8.46 MB** int8 ONNX file (7.885M parameters) — smaller than two photos on your phone. On a single ordinary CPU thread, five seconds of natural Mandarin-English speech finishes computing in roughly 138 milliseconds. The afternoon it dropped below 10 MB, the conversation in our room shifted completely: people stopped doing API math and started choosing timbres the way typographers choose a font.
+Everyone knows the cost. Every handoff drops context. Real model latency, variance, and failure modes get flattened into status updates on the way up; subtle product instincts get reduced to feature checklists on the way down.
 
-**Second, how it reacts ([Shift-Router](https://shiftrouter.greenerai.top)).**  
-Waiting forty seconds for a frontier reasoning model to mend a broken Markdown link feels broken — almost as broken as losing a six-file refactor because an API threw `HTTP 429` halfway through. So we wrote Shift-Router, a zero-dependency, 710 KB router (`2,156` monthly npm installs across `pi-shift-router` and `dsh-shift-router`). In roughly fifteen milliseconds it reads the weight of a turn: quick edits go down the fast lane, real snarls climb to frontier depth, and rate limits switch onto backup rails mid-turn without losing context.
+Once a single strong builder with AI leverage can carry the execution load of a former sub-team, functional walls stop buying scale and start generating pure latency.
 
-**Third, how it remembers ([Karpathy LLM Wiki](https://llmwiki.greenerai.top)).**  
-Handing five years of private notes to a model and getting back smooth, unattributed fog erodes trust fast — you can no longer tell which insight was yours and which one the model invented over breakfast. Our open-source Obsidian plugin (`76,894` downloads, `837★`) turns raw local Markdown into a self-organizing knowledge graph that discovers hidden links across months of notes — while keeping every single synthesized sentence anchored straight back to the exact line you wrote.
+Organizations are already bifurcating toward two viable shapes: a handful of capital-intensive frontier platforms at one end, and **very small, tightly coupled units with zero internal handoff layers** at the other. In the small unit, the people touching underlying models and systems are the same people shaping how the work looks and behaves. Headcount stops serving as a proxy for ambition; leverage per person and density of judgment become the real measure.
 
-**Fourth, how it explores ([OpenTTD Agent](https://github.com/green-dalii/openttd-agent)).**  
-Inside our live OpenTTD transport simulator, an LLM receives raw map state and typed tools — zero scripted strategy — and already surveys terrain, lays rail, and builds profitable freight lines from scratch (`+14.13/day` across a 151-day run, and `+20.66`, `+36.90`, `+36.91/day` across three fresh gate runs). Yet when we tested whether cross-run memory genuinely improved performance on paired seeds (`4` pairs run, `2` valid at `+8.11` and `+8.59/day`), the paired coefficient of variation hit `1.12`. At variance that wide, the industry’s standard 5v5 benchmark carries only **8–20% statistical power** — scarcely better than a coin flip — while proving a +20% lift honestly takes roughly **500 pairs (~1.25 billion tokens)**. So instead of cropping the two happiest charts for a launch thread, we published the verdict plainly: **not determinable.**
+## 3. Collaboration: from credentials and closed agencies to open proof and focused R&D
 
-## Staying inside one room
+Shrinking teams does not mean working alone. It changes how trust is formed.
 
-Look at those four instincts side by side — speaking, reacting, remembering, exploring. Every one sounds like a product feel question. Every one had to be solved in systems engineering.
+Old collaboration relied on slow proxies: degrees, employer logos, pitch decks, and heavyweight vendor procurement. When the technical ground shifts every twelve months, static credentials lag too far behind reality to tell you who can actually build today.
 
-That is why **Greener-Dalii** stays deliberately small and refuses to split into departments or hire translators between builders and clients. The hands profiling ONNX quantization error at ten in the morning are the exact hands arguing over optical kerning and spring damping at three.
+Collaboration is converging on the mechanics of open source: **publish working code, reproducible measurements, and candid boundaries in the open so peers can evaluate judgment directly.** Instead of sprawling employer hierarchies or bloated agency-client chains, high-trust teams form around specific hard problems in tight, short-horizon R&D collaborations — working together while the problem warrants it, without bureaucracy holding the structure together afterward.
 
-Small rooms have one real hazard: falling in love with the sound of your own voice. Our cure is shipping in the open and printing the scars on page one — the `−0.38 MOS` naturalness trade-off on UTMOS22 for Paradee-zh, the two failed fine-tuning branches sitting unedited in git, the “not determinable” verdict on OpenTTD memory. Letting strangers poke at real code is the fastest antidote to vanity.
+## The real risk of moving faster: uncalibrated confidence
 
-Smart machines are everywhere now. What remains rare is software so quiet, light, and sure of itself that you forget it’s AI at all.
+High leverage in a tiny room comes with one serious hazard: **removing organizational friction also removes the speed bumps that catch wishful thinking.**
 
-If you are building something hard that you refuse to leave feeling like a server room, write directly to [hi@greenerai.top](mailto:hi@greenerai.top).
+Slow committees are frustrating, yet they occasionally stop bad ideas from shipping. A small team armed with immense AI execution power can construct a self-consistent, polished illusion in a weekend if nobody checks it against reality.
+
+That is why open verification becomes more necessary as execution gets cheaper. Shipping code where strangers can inspect it, leaving failed experiments in the log, and stating plainly when a test lacks statistical power are not stylistic quirks. They are the only reliable counterweight to speed.
+
+AI is flattening the cost of execution across the board. What separates durable work from noise is no longer how many people sit on an org chart, but how clearly a small group can frame the right problem, keep engineering and taste undivided, and refuse to fool itself when the numbers push back.

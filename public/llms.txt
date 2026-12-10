@@ -1,7 +1,7 @@
 # Greener-Dalii · 格润达理
 
 > Smart is everywhere. Grace isn’t. / 聪明的机器很多，迷人的太少。
-> AI & Design House. Software that speaks, reacts, remembers, and explores — without making a scene.
+> AI & Design House. Open-source systems built in the open, plus a very small number of deep R&D collaborations.
 
 > Detailed reference: [llms-full.txt](https://greenerai.top/llms-full.txt)
 
@@ -22,8 +22,8 @@
 ## Essays
 
 - [Essays · EN](https://greenerai.top/blog/) / [文章 · 中文](https://greenerai.top/zh/blog/)
-- [Why most AI software still feels like a server room](https://greenerai.top/blog/lever-not-headcount/)
-- [Shrinking a voice until it weighs less than two photographs](https://greenerai.top/blog/a-voice-in-8mb/)
+- [When execution approaches zero: rebuilding capability, teams, and collaboration](https://greenerai.top/blog/lever-not-headcount/)
+- [Distilling a bilingual voice into 8.46 MB — and catching the metrics that lied](https://greenerai.top/blog/a-voice-in-8mb/)
 - [RSS · EN](https://greenerai.top/rss.xml) / [RSS · 中文](https://greenerai.top/zh/rss.xml)
 
 ## Organization
