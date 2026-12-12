@@ -320,18 +320,20 @@ const contactHref = isHome ? '#contact' : `${root}/#contact`;
     height: 64px;
   }
 
-  /* Index Hero panoramic width (--hero-shrink: 0) -> contracts smoothly from pixel 0 to .container-cinema (1320px, --hero-shrink: 1) */
-  .site-header.has-hero .nav-inner {
-    --nav-wide: min(1760px, 100vw);
-    --nav-settled: min(1320px, 100vw);
-    max-width: calc(
-      var(--nav-wide) - (var(--nav-wide) - var(--nav-settled)) * var(--hero-shrink, 0)
-    );
-    padding-inline: calc(
-      clamp(1.25rem, 4.5vw, 4rem) -
-        (clamp(1.25rem, 4.5vw, 4rem) - clamp(1rem, 2vw, 1.75rem)) * (1 - var(--hero-shrink, 0))
-    );
-    height: calc(64px + 12px * (1 - var(--hero-shrink, 0)));
+  /* Desktop-only Hero panoramic width (--hero-shrink: 0) -> contracts smoothly from pixel 0 to .container-cinema (1320px, --hero-shrink: 1) */
+  @media (min-width: 1024px) {
+    .site-header.has-hero .nav-inner {
+      --nav-wide: min(1760px, 100vw);
+      --nav-settled: min(1320px, 100vw);
+      max-width: calc(
+        var(--nav-wide) - (var(--nav-wide) - var(--nav-settled)) * var(--hero-shrink, 0)
+      );
+      padding-inline: calc(
+        clamp(1.25rem, 4.5vw, 4rem) -
+          (clamp(1.25rem, 4.5vw, 4rem) - clamp(1rem, 2vw, 1.75rem)) * (1 - var(--hero-shrink, 0))
+      );
+      height: calc(64px + 12px * (1 - var(--hero-shrink, 0)));
+    }
   }
 
   .nav-link {

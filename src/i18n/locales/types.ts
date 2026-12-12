@@ -31,6 +31,12 @@ export interface RouterTask {
   verdict: string;
 }
 
+export interface WikiSatellite {
+  id: string;
+  kind: 'entity' | 'concept';
+  links: string[];
+}
+
 export interface WikiRawNote {
   id: string;
   file: string;
@@ -39,11 +45,15 @@ export interface WikiRawNote {
   excerpt: string;
   initial?: boolean;
   concepts: string[];
+  satellites?: WikiSatellite[];
 }
 
 export interface WikiConcept {
   id: string;
+  kind: 'entity' | 'concept';
+  file: string;
   label: string;
+  aliases: string[];
   summary: string;
   citations: { noteId: string; file: string; line: string; quote: string }[];
   related: string[];
@@ -167,7 +177,12 @@ export interface Dict {
       resetBtn: string;
       graphHint: string;
       nodesLabel: string;
+      entitiesLabel: string;
+      conceptsLabel: string;
       edgesLabel: string;
+      entityKindLabel: string;
+      conceptKindLabel: string;
+      linksHeader: string;
       inspectorHeader: string;
       citationsHeader: string;
       vaultTag: string;

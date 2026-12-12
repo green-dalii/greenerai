@@ -421,9 +421,7 @@ const o = dict.site.opening;
     position: relative;
     width: 100%;
     height: 100%;
-    max-width: calc(
-      var(--ret-wide) - (var(--ret-wide) - var(--ret-settled)) * var(--hero-shrink, 0)
-    );
+    max-width: 1320px;
     margin-inline: auto;
   }
   .hairline-v {
@@ -440,16 +438,29 @@ const o = dict.site.opening;
     );
   }
   .hairline-l {
-    left: calc(
-      clamp(1.25rem, 4.5vw, 4rem) -
-        (clamp(1.25rem, 4.5vw, 4rem) - clamp(1rem, 2vw, 1.75rem)) * (1 - var(--hero-shrink, 0))
-    );
+    left: clamp(1.25rem, 4.5vw, 4rem);
   }
   .hairline-r {
-    right: calc(
-      clamp(1.25rem, 4.5vw, 4rem) -
-        (clamp(1.25rem, 4.5vw, 4rem) - clamp(1rem, 2vw, 1.75rem)) * (1 - var(--hero-shrink, 0))
-    );
+    right: clamp(1.25rem, 4.5vw, 4rem);
+  }
+  @media (min-width: 1024px) {
+    .reticle-frame {
+      max-width: calc(
+        var(--ret-wide) - (var(--ret-wide) - var(--ret-settled)) * var(--hero-shrink, 0)
+      );
+    }
+    .hairline-l {
+      left: calc(
+        clamp(1.25rem, 4.5vw, 4rem) -
+          (clamp(1.25rem, 4.5vw, 4rem) - clamp(1rem, 2vw, 1.75rem)) * (1 - var(--hero-shrink, 0))
+      );
+    }
+    .hairline-r {
+      right: calc(
+        clamp(1.25rem, 4.5vw, 4rem) -
+          (clamp(1.25rem, 4.5vw, 4rem) - clamp(1rem, 2vw, 1.75rem)) * (1 - var(--hero-shrink, 0))
+      );
+    }
   }
 
   .opening-frame {

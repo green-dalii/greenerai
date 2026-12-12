@@ -36,6 +36,8 @@ On our 600-utterance held-out set (200 Mandarin, 200 English, 200 code-switch, u
 - Code-switch CER (Whisper): **3.79%** vs teacher 5.75%, with English word recall **0.8467** vs teacher 0.7983
 - Speaker similarity to teacher (CAM++): **0.9445**
 
+![600-utterance held-out comparison: intelligibility error rates and UTMOS22 scores for the 8M student vs the 82M teacher](../../../assets/images/blog/paradee/fig_heldout_vs_teacher.png)
+
 Two detours that looked obvious on paper failed on disk and remain documented as rejected in the repository: `stage 3` (retraining the decoder on student-predicted features to close cascade mismatch) and experiment `R2` (short GAN fine-tuning of the decoder). Both degraded DTW and code-switch CER (+1.16 pp, English UTMOS down to 4.1975).
 
 The improvements that survived release gates were plainer: switching the Mandarin voice to `zf_023` in `v1.1`; retraining the text side in `v1.2` to cut Tone-3-judged-as-Tone-4 curve error from **17.90% to 5.79%** (audio-side 2.28% → 0.97%), while explicitly refusing to claim “better sounding” because small-sample blind listening did not clear our pre-registered audibility bar; and `v1.2.1`, which kept weights byte-identical while cutting pure-Mandarin peak RAM from 953 to 567 MB and trimming long-sentence join dead air from 810 to 150 ms.
@@ -63,4 +65,8 @@ Before shipping, a tone check caught both an evaluation bug and a genuine mechan
 
 Tracing the cause was illuminating. Short utterances have fewer syllables and narrower pitch spans, so their relative onset pitch sits higher even in teacher audio (not a corpus bug). During continuation, the decoder generalized that higher onset across all lengths. Comparing baseline and `v2` on the exact same text-side output showed bit-identical `f0_student` inputs (`100/100`) producing double the falling Tone-3 shapes (`28% → 56%`) in rendered audio. Cutting short utterances to one-quarter (`4,000 → 1,000`) made Tone-3 error worse (`14.60%`) — ruling out a simple dosage fix and showing the decoder had shifted its F0-to-waveform rendering law under the mixed data distribution.
 
-That is why `v1.2.1` remains shipped untouched today. Compressing a bilingual voice into 8.46 MB was a fun systems puzzle; the part that actually sharpened our engineering was catching our own instruments lying and holding back a promising checkpoint when the audio-side tone check pushed back.
+That is why the `v1.2.1` neural weights remain untouched today. What changed dramatically is the runtime around them: we shipped **`v2.0.0`, a zero-dependency pure Rust native runtime**.
+
+Earlier we noted honestly that the full Python pipeline took 374.7 MiB on disk and 567 MB peak RAM (1,570 MB on bilingual batches) because of `pypinyin`, `jieba`, `spaCy`, and `onnxruntime`. In `v2.0.0` (`native/`), both the bilingual G2P frontend and the inference graph now run in pure Rust: **16.7 MiB full-stack on disk** (`8.14 MB` zero-copy `.p8m` weights + `7.83 MB` mmap `paradee_g2p.bin` + `1.49 MB` CLI / `1.41 MB` C ABI), with **zero Python, zero ONNX Runtime, zero `espeak-ng`, and zero GPL**. Single-core speed on M1 Pro reaches **76.6× real time** (**50.4×** pure cross-platform Rust), with a **15.4 ms** cold load, **37.7 ms** cold-start streaming first packet, **55.6 MB** peak RSS, C ABI headers, and a zero-dependency stdlib Python wrapper.
+
+Compressing a bilingual voice into 8.46 MB was a fun systems puzzle; the part that actually sharpened our engineering was catching our own instruments lying, holding back a checkpoint when the tone check pushed back, and rewriting the whole deployment stack down to 16.7 MiB of dependency-free native code.

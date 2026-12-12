@@ -95,23 +95,33 @@ const firstConcept = w.concepts[0];
           }
         </div>
 
-        <!-- Main Split: Interactive Force-Directed Knowledge Graph + Provenance Inspector -->
+        <!-- Main Split: Interactive Force-Directed Entity/Concept Graph + Provenance Inspector -->
         <div class="mt-6 grid grid-cols-1 gap-0 border border-[var(--color-ink)] lg:grid-cols-12">
-          <!-- Left (7 cols): Live Obsidian Force-Directed Constellation -->
+          <!-- Left (7 cols): Live Obsidian Force-Directed Constellation (Entities + Concepts only) -->
           <div class="graph-stage lg:col-span-7">
             <canvas class="graph-canvas" data-wiki-canvas></canvas>
 
             <div class="graph-hud-top">
               <span class="font-mono text-[0.68rem] text-[var(--color-signal)] num-tab" data-wiki-count>
-                5 {w.nodesLabel} · 6 {w.edgesLabel}
+                8 {w.nodesLabel} (3 {w.entitiesLabel} · 5 {w.conceptsLabel}) · 11 {w.edgesLabel}
               </span>
               <span class="font-mono text-[0.68rem] text-[var(--color-obsidian-muted)]">
                 {w.vaultTag}
               </span>
             </div>
 
-            <div class="graph-hud-bottom">
+            <div class="graph-hud-bottom flex flex-wrap items-center justify-between gap-2">
               <span class="text-[0.72rem] text-[var(--color-obsidian-muted)]">{w.graphHint}</span>
+              <div class="flex items-center gap-3 font-mono text-[0.66rem]">
+                <span class="inline-flex items-center gap-1.5 text-[#34d399]">
+                  <span class="inline-block h-2 w-2 rounded-full bg-[#34d399]"></span>
+                  {w.conceptsLabel}
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-[#f59e0b]">
+                  <span class="inline-block h-2 w-2 rotate-45 bg-[#f59e0b]"></span>
+                  {w.entitiesLabel}
+                </span>
+              </div>
             </div>
           </div>
 
@@ -119,18 +129,25 @@ const firstConcept = w.concepts[0];
           <div class="inspector-pane lg:col-span-5">
             <div class="flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
               <span class="mono-label text-[var(--color-primary)]">{w.inspectorHeader}</span>
-              <span class="font-mono text-[0.68rem] text-[var(--color-muted)]">wiki/*.md</span>
+              <span class="font-mono text-[0.68rem] text-[var(--color-muted)]" data-insp-file>
+                {firstConcept.file}
+              </span>
             </div>
 
-            <!-- Concept Quick Selector Pills -->
-            <div class="mt-4 flex flex-wrap gap-1.5" data-concept-tabs>
+            <!-- Entity / Concept Quick Selector Pills -->
+            <div class="mt-4 flex flex-wrap gap-1.5 max-h-24 overflow-y-auto pr-1" data-concept-tabs>
               {
                 w.concepts.map((c, idx) => (
                   <button
                     type="button"
-                    class:list={['concept-pill', idx === 0 && 'is-active']}
+                    class:list={[
+                      'concept-pill',
+                      c.kind === 'entity' ? 'is-entity' : 'is-concept',
+                      idx === 0 && 'is-active',
+                    ]}
                     data-concept-tab={c.id}
                   >
+                    <span class="pill-dot" aria-hidden="true"></span>
                     {c.label}
                   </button>
                 ))
@@ -138,19 +155,37 @@ const firstConcept = w.concepts[0];
             </div>
 
             <!-- Selected Synthesized Entry -->
-            <div class="mt-6">
-              <h3 class="font-display text-[1.65rem] leading-snug text-[var(--color-ink)]" data-insp-title>
+            <div class="mt-5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="kind-badge" data-insp-kind>
+                  {firstConcept.kind === 'entity' ? w.entityKindLabel : w.conceptKindLabel}
+                </span>
+                <div class="flex flex-wrap gap-1" data-insp-aliases>
+                  {
+                    firstConcept.aliases.map((al) => (
+                      <span class="alias-tag">{al}</span>
+                    ))
+                  }
+                </div>
+              </div>
+              <h3 class="font-display text-[1.6rem] leading-snug text-[var(--color-ink)] mt-2.5" data-insp-title>
                 {firstConcept.label}
               </h3>
-              <p class="mt-3 text-sm leading-relaxed text-[var(--color-ink-2)]" data-insp-summary>
+              <p class="mt-2.5 text-sm leading-relaxed text-[var(--color-ink-2)]" data-insp-summary>
                 {firstConcept.summary}
               </p>
+
+              <!-- Graph [[wiki-links]] -->
+              <div class="mt-4">
+                <span class="mono-label text-[var(--color-muted)]">{w.linksHeader}</span>
+                <div class="mt-2 flex flex-wrap gap-1.5" data-insp-links></div>
+              </div>
             </div>
 
             <!-- Traceable Original Vault Citations -->
-            <div class="mt-7 border-t border-[var(--color-rule)] pt-5">
+            <div class="mt-6 border-t border-[var(--color-rule)] pt-4">
               <span class="mono-label text-[var(--color-muted)]">{w.citationsHeader}</span>
-              <div class="mt-3.5 flex flex-col gap-3" data-insp-citations>
+              <div class="mt-3 flex flex-col gap-2.5" data-insp-citations>
                 {
                   firstConcept.citations.map((cit) => (
                     <button type="button" class="cite-slip" data-cite-note={cit.noteId}>
@@ -177,7 +212,11 @@ const firstConcept = w.concepts[0];
             rawNotes: w.rawNotes,
             concepts: w.concepts,
             nodesLabel: w.nodesLabel,
+            entitiesLabel: w.entitiesLabel,
+            conceptsLabel: w.conceptsLabel,
             edgesLabel: w.edgesLabel,
+            entityKindLabel: w.entityKindLabel,
+            conceptKindLabel: w.conceptKindLabel,
           })}
         />
       </div>
@@ -190,6 +229,11 @@ const firstConcept = w.concepts[0];
   const canvas = document.querySelector<HTMLCanvasElement>('[data-wiki-canvas]');
   const jsonEl = document.querySelector<HTMLScriptElement>('[data-wiki-json]');
 
+  interface SatelliteSpec {
+    id: string;
+    kind: 'entity' | 'concept';
+    links: string[];
+  }
   interface RawNote {
     id: string;
     file: string;
@@ -198,6 +242,7 @@ const firstConcept = w.concepts[0];
     excerpt: string;
     initial?: boolean;
     concepts: string[];
+    satellites?: SatelliteSpec[];
   }
   interface Citation {
     noteId: string;
@@ -207,7 +252,10 @@ const firstConcept = w.concepts[0];
   }
   interface Concept {
     id: string;
+    kind: 'entity' | 'concept';
+    file: string;
     label: string;
+    aliases: string[];
     summary: string;
     citations: Citation[];
     related: string[];
@@ -216,7 +264,11 @@ const firstConcept = w.concepts[0];
     rawNotes: RawNote[];
     concepts: Concept[];
     nodesLabel: string;
+    entitiesLabel: string;
+    conceptsLabel: string;
     edgesLabel: string;
+    entityKindLabel: string;
+    conceptKindLabel: string;
   }
 
   const wData: WikiData | null = jsonEl ? JSON.parse(jsonEl.textContent || 'null') : null;
@@ -228,19 +280,23 @@ const firstConcept = w.concepts[0];
     const resetBtn = lab.querySelector<HTMLButtonElement>('[data-wiki-reset]');
     const countEl = lab.querySelector<HTMLElement>('[data-wiki-count]');
     const conceptTabBtns = Array.from(lab.querySelectorAll<HTMLButtonElement>('[data-concept-tab]'));
+    const inspFile = lab.querySelector<HTMLElement>('[data-insp-file]');
+    const inspKind = lab.querySelector<HTMLElement>('[data-insp-kind]');
+    const inspAliases = lab.querySelector<HTMLElement>('[data-insp-aliases]');
     const inspTitle = lab.querySelector<HTMLElement>('[data-insp-title]');
     const inspSummary = lab.querySelector<HTMLElement>('[data-insp-summary]');
+    const inspLinks = lab.querySelector<HTMLElement>('[data-insp-links]');
     const inspCitations = lab.querySelector<HTMLElement>('[data-insp-citations]');
 
     let cw = 700;
-    let ch = 460;
+    let ch = 480;
     let dpr = 1;
 
     const resize = () => {
       const r = canvas.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       cw = Math.max(300, r.width);
-      ch = Math.max(380, r.height);
+      ch = Math.max(420, r.height);
       canvas.width = Math.round(cw * dpr);
       canvas.height = Math.round(ch * dpr);
     };
@@ -249,7 +305,7 @@ const firstConcept = w.concepts[0];
 
     interface GNode {
       id: string;
-      kind: 'note' | 'concept';
+      kind: 'entity' | 'concept';
       label: string;
       x: number;
       y: number;
@@ -257,11 +313,13 @@ const firstConcept = w.concepts[0];
       vy: number;
       pulse: number;
       r: number;
+      isSatellite?: boolean;
+      primaryLink?: string;
     }
     interface GEdge {
       a: string;
       b: string;
-      kind: 'source' | 'concept';
+      kind: 'entity-concept' | 'concept' | 'satellite';
       progress: number;
     }
 
@@ -275,9 +333,31 @@ const firstConcept = w.concepts[0];
 
     const findNode = (id: string) => nodes.find((n) => n.id === id);
 
-    const ensureEdge = (a: string, b: string, kind: 'source' | 'concept') => {
+    const ensureEdge = (a: string, b: string) => {
+      if (a === b) return;
       const exists = edges.some((e) => (e.a === a && e.b === b) || (e.a === b && e.b === a));
-      if (!exists) edges.push({ a, b, kind, progress: 0 });
+      if (!exists) {
+        const na = findNode(a);
+        const nb = findNode(b);
+        const kind =
+          na?.isSatellite || nb?.isSatellite
+            ? 'satellite'
+            : na?.kind === 'concept' && nb?.kind === 'concept'
+              ? 'concept'
+              : 'entity-concept';
+        edges.push({ a, b, kind, progress: 0 });
+      }
+    };
+
+    const recomputeRadii = () => {
+      for (const n of nodes) {
+        if (n.isSatellite) {
+          n.r = n.kind === 'concept' ? 2.5 : 2.2;
+          continue;
+        }
+        const deg = edges.filter((e) => e.a === n.id || e.b === n.id).length;
+        n.r = n.kind === 'concept' ? Math.min(9.5, 5.5 + deg * 0.45) : Math.min(8.2, 4.8 + deg * 0.4);
+      }
     };
 
     const updateInspector = (conceptId: string) => {
@@ -293,8 +373,45 @@ const firstConcept = w.concepts[0];
         btn.classList.toggle('is-locked', !unlocked);
       });
 
+      if (inspFile) inspFile.textContent = c.file;
+      if (inspKind) {
+        inspKind.textContent = c.kind === 'entity' ? wData.entityKindLabel : wData.conceptKindLabel;
+        inspKind.classList.toggle('is-entity', c.kind === 'entity');
+      }
+      if (inspAliases) {
+        inspAliases.innerHTML = c.aliases
+          .map((al) => `<span class="alias-tag">${al}</span>`)
+          .join('');
+      }
       if (inspTitle) inspTitle.textContent = c.label;
       if (inspSummary) inspSummary.textContent = c.summary;
+
+      if (inspLinks) {
+        inspLinks.innerHTML = '';
+        const connected = c.related
+          .map((rid) => wData.concepts.find((x) => x.id === rid))
+          .filter((x): x is Concept => Boolean(x));
+        connected.forEach((rel) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isPresent = Boolean(findNode(rel.id));
+          btn.className = `wiki-link-pill ${rel.kind === 'entity' ? 'is-entity' : ''} ${
+            isPresent ? '' : 'is-pending'
+          }`;
+          btn.textContent = `[[${rel.label}]]`;
+          btn.addEventListener('click', () => {
+            if (!findNode(rel.id)) {
+              const provider = wData.rawNotes.find((n) => n.concepts.includes(rel.id));
+              if (provider) ingestNote(provider.id, false);
+            }
+            updateInspector(rel.id);
+            const gn = findNode(rel.id);
+            if (gn) gn.pulse = 1;
+          });
+          inspLinks.appendChild(btn);
+        });
+      }
+
       if (inspCitations) {
         inspCitations.innerHTML = '';
         const activeCits = c.citations.filter((cit) => ingested.has(cit.noteId));
@@ -314,19 +431,13 @@ const firstConcept = w.concepts[0];
           `;
           btn.addEventListener('click', () => {
             if (!ingested.has(cit.noteId)) ingestNote(cit.noteId, false);
-            const gn = findNode(cit.noteId);
-            if (gn) {
-              gn.pulse = 1.15;
-              hoveredId = gn.id;
-              window.setTimeout(() => {
-                if (hoveredId === gn.id) hoveredId = null;
-              }, 1400);
-            }
             const chip = lab.querySelector<HTMLElement>(`[data-raw-note="${cit.noteId}"]`);
             if (chip) {
               chip.classList.add('is-flash');
-              window.setTimeout(() => chip.classList.remove('is-flash'), 900);
+              window.setTimeout(() => chip.classList.remove('is-flash'), 1100);
             }
+            const curNode = findNode(c.id);
+            if (curNode) curNode.pulse = 1;
           });
           inspCitations.appendChild(btn);
         });
@@ -334,8 +445,11 @@ const firstConcept = w.concepts[0];
     };
 
     const syncCountsAndChips = () => {
+      recomputeRadii();
       if (countEl) {
-        countEl.textContent = `${nodes.length} ${wData.nodesLabel} · ${edges.length} ${wData.edgesLabel}`;
+        const entCount = nodes.filter((n) => n.kind === 'entity').length;
+        const conCount = nodes.filter((n) => n.kind === 'concept').length;
+        countEl.textContent = `${nodes.length} ${wData.nodesLabel} (${entCount} ${wData.entitiesLabel} · ${conCount} ${wData.conceptsLabel}) · ${edges.length} ${wData.edgesLabel}`;
       }
       noteBtns.forEach((btn) => {
         const id = btn.dataset.rawNote || '';
@@ -347,70 +461,103 @@ const firstConcept = w.concepts[0];
       updateInspector(selectedConceptId);
     };
 
+    /* Raw notes are strictly read-only sources: ingesting extracts ONLY Entities and Concepts into wiki/ */
     const ingestNote = (noteId: string, focusNew = true) => {
       if (ingested.has(noteId)) return;
-      const noteIdx = wData.rawNotes.findIndex((n) => n.id === noteId);
-      const note = wData.rawNotes[noteIdx];
+      const note = wData.rawNotes.find((n) => n.id === noteId);
       if (!note) return;
       ingested.add(noteId);
 
-      /* Deterministic clean outer orbital ring for source notes so clusters never tangle */
-      const noteAngle = -Math.PI * 0.78 + noteIdx * ((Math.PI * 2) / Math.max(4, wData.rawNotes.length));
-      const outerRx = cw * 0.36;
-      const outerRy = ch * 0.34;
-      const nx = cw * 0.5 + Math.cos(noteAngle) * outerRx;
-      const ny = ch * 0.5 + Math.sin(noteAngle) * outerRy;
+      let newlySpawned: string | null = null;
+      const conceptsList = wData.concepts.filter((x) => x.kind === 'concept');
+      const entitiesList = wData.concepts.filter((x) => x.kind === 'entity');
 
-      nodes.push({
-        id: note.id,
-        kind: 'note',
-        label: note.title,
-        x: nx,
-        y: ny,
-        vx: 0,
-        vy: 0,
-        pulse: 1,
-        r: 7,
+      note.concepts.forEach((cid) => {
+        const cObj = wData.concepts.find((x) => x.id === cid);
+        if (!cObj) return;
+        let gNode = findNode(cid);
+        if (!gNode) {
+          if (cObj.kind === 'concept') {
+            const idx = conceptsList.findIndex((x) => x.id === cid);
+            const angle = -Math.PI * 0.5 + idx * ((Math.PI * 2) / Math.max(1, conceptsList.length));
+            const rx = cw * 0.21;
+            const ry = ch * 0.2;
+            gNode = {
+              id: cid,
+              kind: 'concept',
+              label: cObj.label,
+              x: cw * 0.5 + Math.cos(angle) * rx,
+              y: ch * 0.5 + Math.sin(angle) * ry,
+              vx: 0,
+              vy: 0,
+              pulse: 1,
+              r: 10,
+            };
+          } else {
+            const idx = entitiesList.findIndex((x) => x.id === cid);
+            const angle = -Math.PI * 0.72 + idx * ((Math.PI * 2) / Math.max(1, entitiesList.length));
+            const rx = cw * 0.35;
+            const ry = ch * 0.33;
+            gNode = {
+              id: cid,
+              kind: 'entity',
+              label: cObj.label,
+              x: cw * 0.5 + Math.cos(angle) * rx,
+              y: ch * 0.5 + Math.sin(angle) * ry,
+              vx: 0,
+              vy: 0,
+              pulse: 1,
+              r: 9,
+            };
+          }
+          nodes.push(gNode);
+          if (!newlySpawned) newlySpawned = cid;
+        } else {
+          /* Enrich existing entity/concept node when another source note reinforces it */
+          gNode.pulse = 1.1;
+        }
       });
 
-      let newlySpawnedConcept: string | null = null;
+      /* Discover [[wiki-links]] among all currently extracted entities and concepts */
       note.concepts.forEach((cid) => {
-        const cIdx = wData.concepts.findIndex((x) => x.id === cid);
-        const cObj = wData.concepts[cIdx];
+        const cObj = wData.concepts.find((x) => x.id === cid);
         if (!cObj) return;
-        let cNode = findNode(cid);
-        if (!cNode) {
-          /* Inner diamond ring for Wiki Concept hubs */
-          const cAngle = -Math.PI * 0.5 + cIdx * ((Math.PI * 2) / Math.max(4, wData.concepts.length));
-          const innerRx = cw * 0.21;
-          const innerRy = ch * 0.2;
-          cNode = {
-            id: cid,
-            kind: 'concept',
-            label: cObj.label,
-            x: cw * 0.5 + Math.cos(cAngle) * innerRx,
-            y: ch * 0.5 + Math.sin(cAngle) * innerRy,
-            vx: 0,
-            vy: 0,
-            pulse: 1,
-            r: 12,
-          };
-          nodes.push(cNode);
-          newlySpawnedConcept = cid;
-        } else {
-          cNode.pulse = 1;
-          cNode.r = Math.min(17, cNode.r + 2.5);
-        }
-        ensureEdge(note.id, cid, 'source');
-
-        /* Auto-discover semantic bridges to other already-present concepts */
         cObj.related.forEach((relId) => {
-          if (findNode(relId)) ensureEdge(cid, relId, 'concept');
+          if (findNode(relId)) ensureEdge(cid, relId);
         });
       });
 
-      if (focusNew && newlySpawnedConcept) {
-        selectedConceptId = newlySpawnedConcept;
+      /* Spawn unlabeled secondary/satellite nodes around their parent concepts/entities */
+      const sats = note.satellites ?? [];
+      sats.forEach((sat, sIdx) => {
+        if (findNode(sat.id)) return;
+        const anchor = findNode(sat.links[0]);
+        const angle = sIdx * 1.65 + (note.id.length % 5) * 0.7;
+        const ax = anchor ? anchor.x : cw * 0.5;
+        const ay = anchor ? anchor.y : ch * 0.5;
+        nodes.push({
+          id: sat.id,
+          kind: sat.kind,
+          label: '',
+          x: Math.max(48, Math.min(cw - 48, ax + Math.cos(angle) * 56)),
+          y: Math.max(48, Math.min(ch - 54, ay + Math.sin(angle) * 56)),
+          vx: 0,
+          vy: 0,
+          pulse: 0.9,
+          r: sat.kind === 'concept' ? 4.2 : 3.8,
+          isSatellite: true,
+          primaryLink: sat.links[0],
+        });
+        sat.links.forEach((lid) => {
+          if (findNode(lid)) ensureEdge(sat.id, lid);
+        });
+        if (sIdx > 0 && findNode(sats[sIdx - 1].id)) {
+          ensureEdge(sat.id, sats[sIdx - 1].id);
+        }
+      });
+
+      if (focusNew && newlySpawned) {
+        selectedConceptId = newlySpawned;
       } else if (focusNew && note.concepts[0]) {
         selectedConceptId = note.concepts[0];
       }
@@ -520,11 +667,12 @@ const firstConcept = w.concepts[0];
       if (draggedNode) {
         const moved = Math.hypot(pos.x - pointerDownPos.x, pos.y - pointerDownPos.y);
         if (moved < 6) {
-          if (draggedNode.kind === 'concept') {
+          if (draggedNode.isSatellite && draggedNode.primaryLink) {
+            updateInspector(draggedNode.primaryLink);
+            const parent = findNode(draggedNode.primaryLink);
+            if (parent) parent.pulse = 1;
+          } else if (!draggedNode.isSatellite) {
             updateInspector(draggedNode.id);
-          } else {
-            const note = wData.rawNotes.find((n) => n.id === draggedNode?.id);
-            if (note?.concepts[0]) updateInspector(note.concepts[0]);
           }
           draggedNode.pulse = 1;
         }
@@ -535,21 +683,22 @@ const firstConcept = w.concepts[0];
 
     resetGraph();
 
-    /* Force-directed physics + obsidian constellation renderer */
+    /* Force-directed physics + obsidian constellation renderer (Entities + Concepts + Unlabeled Satellites) */
     const tick = () => {
       requestAnimationFrame(tick);
       if (!ctx) return;
 
-      /* 1. Strong node-node electrostatic repulsion so labels always breathe cleanly */
+      /* 1. Node-node electrostatic repulsion (strong between labeled hubs, gentle for unlabeled satellites) */
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j];
           const dx = b.x - a.x;
           const dy = b.y - a.y;
-          const d2 = dx * dx + dy * dy + 64;
+          const d2 = dx * dx + dy * dy + 110;
           const dist = Math.sqrt(d2);
-          const rep = 12800 / d2;
+          const repBase = a.isSatellite || b.isSatellite ? 3600 : 16800;
+          const rep = repBase / d2;
           const fx = (dx / dist) * rep;
           const fy = (dy / dist) * rep;
           if (a !== draggedNode) {
@@ -563,17 +712,17 @@ const firstConcept = w.concepts[0];
         }
       }
 
-      /* 2. Spring attraction along edges */
+      /* 2. Spring attraction along [[wiki-link]] edges */
       for (const e of edges) {
-        e.progress = Math.min(1, e.progress + 0.055);
+        e.progress = Math.min(1, e.progress + 0.06);
         const a = findNode(e.a);
         const b = findNode(e.b);
         if (!a || !b) continue;
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         const dist = Math.max(1, Math.hypot(dx, dy));
-        const targetLen = e.kind === 'concept' ? 190 : 145;
-        const k = 0.014;
+        const targetLen = e.kind === 'satellite' ? 68 : e.kind === 'concept' ? 148 : 128;
+        const k = e.kind === 'satellite' ? 0.022 : 0.015;
         const f = (dist - targetLen) * k;
         const fx = (dx / dist) * f;
         const fy = (dy / dist) * f;
@@ -591,15 +740,18 @@ const firstConcept = w.concepts[0];
       for (const n of nodes) {
         n.pulse *= 0.94;
         if (n === draggedNode) continue;
-        n.vx += (cw * 0.5 - n.x) * 0.0014;
-        n.vy += (ch * 0.5 - n.y) * 0.0018;
-        n.vx *= 0.84;
-        n.vy *= 0.84;
-        n.x = Math.max(76, Math.min(cw - 76, n.x + n.vx));
-        n.y = Math.max(66, Math.min(ch - 64, n.y + n.vy));
+        n.vx += (cw * 0.5 - n.x) * (n.isSatellite ? 0.001 : 0.0018);
+        n.vy += (ch * 0.5 - n.y) * (n.isSatellite ? 0.0012 : 0.0022);
+        n.vx *= 0.82;
+        n.vy *= 0.82;
+        const mx = n.isSatellite ? 28 : 72;
+        const myTop = n.isSatellite ? 42 : 58;
+        const myBot = n.isSatellite ? 46 : 68;
+        n.x = Math.max(mx, Math.min(cw - mx, n.x + n.vx));
+        n.y = Math.max(myTop, Math.min(ch - myBot, n.y + n.vy));
       }
 
-      /* 4. Render Obsidian Graph Canvas */
+      /* 4. Render Obsidian Tag-Coloured Graph Canvas */
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cw, ch);
 
@@ -628,43 +780,63 @@ const firstConcept = w.concepts[0];
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(x2, y2);
-        if (e.kind === 'concept') {
+        if (e.kind === 'satellite') {
+          ctx.setLineDash([]);
+          ctx.strokeStyle = isLit ? 'rgba(52, 211, 153, 0.45)' : 'rgba(244, 246, 243, 0.1)';
+          ctx.lineWidth = isLit ? 1.1 : 0.75;
+        } else if (e.kind === 'concept') {
           ctx.setLineDash([4, 4]);
-          ctx.strokeStyle = isLit ? 'rgba(52, 211, 153, 0.78)' : 'rgba(52, 211, 153, 0.24)';
+          ctx.strokeStyle = isLit ? 'rgba(52, 211, 153, 0.82)' : 'rgba(52, 211, 153, 0.25)';
           ctx.lineWidth = isLit ? 1.6 : 1;
         } else {
           ctx.setLineDash([]);
-          ctx.strokeStyle = isLit ? 'rgba(244, 246, 243, 0.65)' : 'rgba(244, 246, 243, 0.16)';
+          ctx.strokeStyle = isLit ? 'rgba(245, 158, 11, 0.72)' : 'rgba(244, 246, 243, 0.16)';
           ctx.lineWidth = isLit ? 1.5 : 1;
         }
         ctx.stroke();
         ctx.setLineDash([]);
       }
 
-      /* Nodes */
+      /* Nodes: Concepts (Emerald circles) & Entities (Amber diamonds), plus unlabeled satellites */
       for (const n of nodes) {
         const isSelected = n.id === selectedConceptId;
         const isHovered = n.id === hoveredId;
 
+        if (n.isSatellite) {
+          if (n.kind === 'concept') {
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+            ctx.fillStyle = isHovered ? '#6ee7b7' : 'rgba(52, 211, 153, 0.52)';
+            ctx.fill();
+          } else {
+            const sz = n.r;
+            ctx.save();
+            ctx.translate(n.x, n.y);
+            ctx.rotate(Math.PI / 4);
+            ctx.fillStyle = isHovered ? '#fbbf24' : 'rgba(245, 158, 11, 0.48)';
+            ctx.fillRect(-sz, -sz, sz * 2, sz * 2);
+            ctx.restore();
+          }
+          continue;
+        }
+
         /* Spawn / click radial pulse ring */
         if (n.pulse > 0.04) {
           ctx.beginPath();
-          ctx.arc(n.x, n.y, n.r + (1 - n.pulse) * 28, 0, Math.PI * 2);
+          ctx.arc(n.x, n.y, n.r + (1 - n.pulse) * 22, 0, Math.PI * 2);
           ctx.strokeStyle =
             n.kind === 'concept'
               ? `rgba(52, 211, 153, ${(n.pulse * 0.65).toFixed(2)})`
-              : `rgba(244, 246, 243, ${(n.pulse * 0.5).toFixed(2)})`;
-          ctx.lineWidth = 1.5;
+              : `rgba(245, 158, 11, ${(n.pulse * 0.65).toFixed(2)})`;
+          ctx.lineWidth = 1.2;
           ctx.stroke();
         }
 
         if (n.kind === 'concept') {
-          /* Glowing emerald Wiki Concept circle */
+          /* Emerald Wiki Concept circle */
           ctx.beginPath();
-          ctx.arc(n.x, n.y, n.r + (isSelected || isHovered ? 8 : 5), 0, Math.PI * 2);
-          ctx.fillStyle = isSelected
-            ? 'rgba(52, 211, 153, 0.22)'
-            : 'rgba(52, 211, 153, 0.08)';
+          ctx.arc(n.x, n.y, n.r + (isSelected || isHovered ? 5 : 2.8), 0, Math.PI * 2);
+          ctx.fillStyle = isSelected ? 'rgba(52, 211, 153, 0.22)' : 'rgba(52, 211, 153, 0.08)';
           ctx.fill();
 
           ctx.beginPath();
@@ -672,33 +844,41 @@ const firstConcept = w.concepts[0];
           ctx.fillStyle = isSelected ? '#34d399' : '#0c241b';
           ctx.fill();
           ctx.strokeStyle = isSelected || isHovered ? '#6ee7b7' : '#34d399';
-          ctx.lineWidth = isSelected ? 2 : 1.4;
+          ctx.lineWidth = isSelected ? 1.6 : 1.1;
           ctx.stroke();
-
-          ctx.font = '500 12px "Inter", "PingFang SC", sans-serif';
-          const tw = ctx.measureText(n.label).width;
-          ctx.fillStyle = 'rgba(7, 10, 8, 0.82)';
-          ctx.fillRect(n.x - tw * 0.5 - 6, n.y + n.r + 5, tw + 12, 18);
-          ctx.fillStyle = isSelected || isHovered ? '#ffffff' : 'rgba(244, 246, 243, 0.92)';
-          ctx.textAlign = 'center';
-          ctx.fillText(n.label, n.x, n.y + n.r + 18);
         } else {
-          /* Crisp ivory square for raw local Markdown Source Note */
-          const sz = n.r;
-          ctx.fillStyle = isHovered ? '#ffffff' : '#d8dfd9';
-          ctx.fillRect(n.x - sz, n.y - sz, sz * 2, sz * 2);
-          ctx.strokeStyle = '#070a08';
-          ctx.lineWidth = 1.5;
-          ctx.strokeRect(n.x - sz, n.y - sz, sz * 2, sz * 2);
+          /* Amber Wiki Entity diamond */
+          const sz = n.r * 1.04;
+          ctx.save();
+          ctx.translate(n.x, n.y);
+          ctx.rotate(Math.PI / 4);
+          ctx.fillStyle = isSelected ? 'rgba(245, 158, 11, 0.24)' : 'rgba(245, 158, 11, 0.09)';
+          const halo = sz + (isSelected || isHovered ? 4 : 2.2);
+          ctx.fillRect(-halo, -halo, halo * 2, halo * 2);
 
-          ctx.font = '400 11px "JetBrains Mono", "PingFang SC", monospace';
-          const tw = ctx.measureText(n.label).width;
-          ctx.fillStyle = 'rgba(7, 10, 8, 0.78)';
-          ctx.fillRect(n.x - tw * 0.5 - 5, n.y + sz + 4, tw + 10, 16);
-          ctx.fillStyle = isHovered ? '#f4f6f3' : 'rgba(165, 179, 171, 0.92)';
-          ctx.textAlign = 'center';
-          ctx.fillText(n.label, n.x, n.y + sz + 16);
+          ctx.fillStyle = isSelected ? '#f59e0b' : '#261a08';
+          ctx.fillRect(-sz, -sz, sz * 2, sz * 2);
+          ctx.strokeStyle = isSelected || isHovered ? '#fbbf24' : '#f59e0b';
+          ctx.lineWidth = isSelected ? 1.6 : 1.1;
+          ctx.strokeRect(-sz, -sz, sz * 2, sz * 2);
+          ctx.restore();
         }
+
+        ctx.font =
+          n.kind === 'concept'
+            ? '500 9.5px "Inter", "PingFang SC", sans-serif'
+            : '500 9px "Inter", "PingFang SC", sans-serif';
+        const tw = ctx.measureText(n.label).width;
+        ctx.fillStyle = 'rgba(7, 10, 8, 0.78)';
+        ctx.fillRect(n.x - tw * 0.5 - 3.5, n.y + n.r + 3.5, tw + 7, 13);
+        ctx.fillStyle =
+          isSelected || isHovered
+            ? '#ffffff'
+            : n.kind === 'concept'
+              ? 'rgba(244, 246, 243, 0.88)'
+              : 'rgba(253, 230, 138, 0.84)';
+        ctx.textAlign = 'center';
+        ctx.fillText(n.label, n.x, n.y + n.r + 13);
       }
     };
     tick();
@@ -812,13 +992,28 @@ const firstConcept = w.concepts[0];
   }
 
   .concept-pill {
-    padding: 0.3rem 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.6rem;
     border: 1px solid var(--color-rule);
     background: transparent;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     color: var(--color-muted);
     cursor: pointer;
     transition: all 0.2s ease;
+  }
+  .concept-pill .pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #10b981;
+    flex-shrink: 0;
+  }
+  .concept-pill.is-entity .pill-dot {
+    border-radius: 0;
+    transform: rotate(45deg);
+    background: #f59e0b;
   }
   .concept-pill:hover {
     border-color: var(--color-ink);
@@ -829,9 +1024,65 @@ const firstConcept = w.concepts[0];
     border-color: var(--color-primary);
     color: #ffffff;
   }
+  .concept-pill.is-active.is-entity {
+    background: #b45309;
+    border-color: #b45309;
+  }
+  .concept-pill.is-active .pill-dot {
+    background: #ffffff;
+  }
   .concept-pill.is-locked {
     border-style: dashed;
-    opacity: 0.68;
+    opacity: 0.62;
+  }
+
+  .kind-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+    background: rgba(4, 120, 87, 0.1);
+    color: var(--color-primary-deep);
+    border: 1px solid rgba(4, 120, 87, 0.25);
+  }
+  .kind-badge.is-entity {
+    background: rgba(245, 158, 11, 0.12);
+    color: #92400e;
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+  :global(.alias-tag) {
+    display: inline-flex;
+    padding: 0.14rem 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: var(--color-muted);
+    background: var(--color-paper-soft);
+    border: 1px solid var(--color-rule);
+  }
+  :global(.wiki-link-pill) {
+    padding: 0.22rem 0.52rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--color-primary-deep);
+    background: rgba(4, 120, 87, 0.07);
+    border: 1px solid rgba(4, 120, 87, 0.22);
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  :global(.wiki-link-pill.is-entity) {
+    color: #92400e;
+    background: rgba(245, 158, 11, 0.08);
+    border-color: rgba(245, 158, 11, 0.28);
+  }
+  :global(.wiki-link-pill:hover) {
+    border-color: var(--color-ink);
+    transform: translateY(-1px);
+  }
+  :global(.wiki-link-pill.is-pending) {
+    border-style: dashed;
+    opacity: 0.65;
   }
 
   .raw-note-chip.is-flash {

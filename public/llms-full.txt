@@ -7,13 +7,17 @@ Greener-Dalii (格润达理) is a small, high-density AI engineering and design 
 1. **AI Systems & Open Source (`greenerai.top`)**: On-device model distillation, zero-dependency routing, local-first knowledge tools, and autonomous agent simulation harnesses — published with reproducible code, benchmarks, and explicit limits.
 2. **Design Studio (`greenerdalii.top`)**: Brand systems, editorial typography, and interaction design — keeping model behavior and interface craft in the same hands.
 
-## Verified Open-Source Artifacts (Checked 2026-12-07 / Paradee-zh local repo updated 2026-12-08)
+## Verified Open-Source Artifacts (Updated 2026-12-11)
 
 ### 1. Paradee-zh (On-Device Bilingual TTS)
-- **Footprint**: 8.46 MB int8 ONNX (`paradee_int8.onnx`, 8,462,409 bytes) · 7.885M parameters (distilled from Kokoro-82M, building on upstream Paradee which lacked Chinese support)
-- **Speed**: 35–37× real time on 1 CPU thread (53–55× on 2 threads, Apple M1 Pro); deterministic byte-identical output; runs in-browser via onnxruntime-web
+- **Footprint**:
+  - **`v2.0.0` Pure Rust Native Runtime**: **16.7 MiB full-stack on disk** (`8.14 MB` zero-copy `.p8m` weights + `7.83 MB` mmap `paradee_g2p.bin` + `1.49 MB` CLI / `1.41 MB` C ABI) — zero Python, zero ONNX Runtime, zero spaCy/espeak-ng, zero GPL.
+  - **`v1.2.1` int8 ONNX**: 8.46 MB (`paradee_int8.onnx`, 8,462,409 bytes) · 7.885M parameters (distilled from Kokoro-82M, building on upstream Paradee which lacked Chinese support); runs offline in-browser via onnxruntime-web.
+- **Speed & Memory (Apple M1 Pro CPU)**:
+  - **`v2.0.0` Pure Rust**: **76.6× real time** (1 core, Apple Accelerate) / **50.4× real time** (100% cross-platform pure Rust); **15.4 ms** cold load (warm 5.8 ms); **37.7 ms** cold-start streaming first packet (`--stream-pcm`); **55.6 MB** peak RSS (single utterance) / **98 MB** (400-utterance bilingual batch); byte-identical output, C ABI, and zero-dependency stdlib Python wrapper (`scripts/paradee_native.py`).
+  - **`v1.2.1` ONNX**: 35–37× real time on 1 CPU thread (53–55× on 2 threads); 567 MB peak RAM in full Python G2P runtime (138.8 MiB runtime).
 - **Intelligibility (600-sentence held-out test)**: Mandarin CER 8.49% (teacher 8.84%) · English WER 3.31% (teacher 3.45%) · Code-switch CER 3.79% (teacher 5.75%) · Code-switch English recall 0.8467 (teacher 0.7983) · CAM++ speaker similarity 0.9445
-- **Honest Boundary**: Full Python G2P runtime takes 138.8 MiB on disk and ~567 MB peak RAM for pure Mandarin (use `synth_phonemes()` to drop G2P dependencies down to `onnxruntime` + `numpy`). On UTMOS22 Mandarin scores 3.57 vs 3.95 for the teacher, though Dec 2026 calibration showed UTMOS22 rates real human AISHELL-3 Mandarin at 2.478 (below the 8M model's 3.593) and correlates r = +0.977 with silence; a small blind A/B test between 8M and 82M split 3:3. Short-utterance prosody remains a known gap (`v2` short-utterance fine-tune was withheld after audio-side Tone-3 error jumped 4× from 2.96% to 11.96%).
+- **Honest Boundary**: On UTMOS22 Mandarin scores 3.57 vs 3.95 for the teacher, though Dec 2026 calibration showed UTMOS22 rates real human AISHELL-3 Mandarin at 2.478 (below the 8M model's 3.593) and correlates r = +0.977 with silence; a small blind A/B test between 8M and 82M split 3:3. Short-utterance prosody remains a known gap (`v2` short-utterance fine-tune was withheld after audio-side Tone-3 error jumped 4× from 2.96% to 11.96%).
 - **License & Links**: Apache-2.0 · https://green-dalii.github.io/paradee-zh/ · https://github.com/green-dalii/paradee-zh · https://huggingface.co/greenerdalii/paradee-zh-8m-bilingual
 
 ### 2. Shift-Router (Task-Level Model Router for Coding Agents)
